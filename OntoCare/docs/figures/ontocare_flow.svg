@@ -1,0 +1,333 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1800 1080" width="1800" height="1080">
+<defs>
+  <style>
+    text { font-family: "PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif; fill:#2f2f2f; }
+    .lab { font-size:28px; font-weight:700; }
+    .pt { font-size:17px; font-weight:600; }
+    .t { font-size:14px; font-weight:600; }
+    .s { font-size:12px; fill:#555; }
+    .xs { font-size:10.5px; fill:#777; }
+    .c { text-anchor:middle; } .e { text-anchor:end; } .b { font-weight:600; }
+    .pur { fill:#5b4691; }
+    .m { font-family:"Times New Roman","STIXGeneral",serif; font-size:17px; }
+    .mi { font-style:italic; }
+    .ln { stroke:#666; stroke-width:1.4; fill:none; }
+    .pl { stroke:#8a72b8; stroke-width:1.6; fill:none; stroke-dasharray:5 4; }
+  </style>
+  <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#666"/></marker>
+  <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a72b8"/></marker>
+
+  <!-- icons: 32x32, stroke = currentColor -->
+  <symbol id="i-chat" viewBox="-16 -16 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="-13" y="-11" width="26" height="17" rx="4"/><path d="M-6,6 L-9,12 L0,6"/></g><g fill="currentColor"><circle cx="-6" cy="-2.5" r="1.6"/><circle cx="0" cy="-2.5" r="1.6"/><circle cx="6" cy="-2.5" r="1.6"/></g></symbol>
+  <symbol id="i-search" viewBox="-16 -16 32 32"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="-3" cy="-3" r="8"/><line x1="3" y1="3" x2="11" y2="11"/></g></symbol>
+  <symbol id="i-graph" viewBox="-16 -16 32 32"><g stroke="currentColor" stroke-width="2"><line x1="-9" y1="8" x2="0" y2="-8"/><line x1="0" y1="-8" x2="9" y2="8"/><line x1="-9" y1="8" x2="9" y2="8"/><circle cx="0" cy="-8" r="4.2" fill="#fff"/><circle cx="-9" cy="8" r="4.2" fill="#fff"/><circle cx="9" cy="8" r="4.2" fill="currentColor"/></g></symbol>
+  <symbol id="i-fork" viewBox="-16 -16 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M0,12 V2 L-10,-8 M0,2 L10,-8 M0,2 V-10"/></g><g fill="currentColor"><circle cx="-10" cy="-9" r="2.8"/><circle cx="0" cy="-11" r="2.8"/><circle cx="10" cy="-9" r="2.8"/><circle cx="0" cy="12" r="2.8"/></g></symbol>
+  <symbol id="i-doc" viewBox="-16 -16 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M-9,-13 h12 l6,6 v20 h-18 z M3,-13 v6 h6"/><path d="M-5,3 l3,3 l6,-7"/></g></symbol>
+  <symbol id="i-funnel" viewBox="-16 -16 32 32"><path d="M-12,-10 h24 l-9,10 v9 l-6,3 v-12 z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-rank" viewBox="-16 -16 32 32"><g stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><line x1="-11" y1="-8" x2="11" y2="-8"/><line x1="-11" y1="0" x2="5" y2="0"/><line x1="-11" y1="8" x2="-1" y2="8"/></g></symbol>
+  <symbol id="i-pen" viewBox="-16 -16 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M-11,11 L-9,4 L5,-10 L10,-5 L-4,9 Z"/><line x1="2" y1="-7" x2="7" y2="-2"/></g></symbol>
+  <symbol id="i-shield" viewBox="-16 -16 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M0,-13 L11,-9 V-1 C11,6 6,10 0,13 C-6,10 -11,6 -11,-1 V-9 Z"/><path d="M-5,0 l3,3 l6,-6"/></g></symbol>
+  <symbol id="i-trace" viewBox="-16 -16 32 32"><g fill="currentColor"><circle cx="-10" cy="-8" r="2.2"/><circle cx="-10" cy="0" r="2.2"/><circle cx="-10" cy="8" r="2.2"/></g><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="-4" y1="-8" x2="11" y2="-8"/><line x1="-4" y1="0" x2="11" y2="0"/><line x1="-4" y1="8" x2="11" y2="8"/></g></symbol>
+  <symbol id="i-grid" viewBox="-16 -16 32 32"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="-12" y="-12" width="24" height="24" rx="3"/><path d="M-12,-4 h24 M-12,4 h24 M-4,-12 v24 M4,-12 v24"/></g><rect x="-4" y="-4" width="8" height="8" fill="currentColor"/></symbol>
+  <symbol id="i-target" viewBox="-16 -16 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle r="10"/><path d="M0,-15 v6 M0,9 v6 M-15,0 h6 M9,0 h6"/></g><circle r="3.5" fill="currentColor"/></symbol>
+  <symbol id="i-bulb" viewBox="-16 -16 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M-6,4 C-12,-1 -10,-13 0,-13 C10,-13 12,-1 6,4 V8 H-6 Z"/><path d="M-4,12 h8"/></g></symbol>
+  <symbol id="i-gate" viewBox="-16 -16 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M0,-13 L13,0 L0,13 L-13,0 Z"/><path d="M-5,0 l3,3 l6,-6"/></g></symbol>
+  <symbol id="i-up" viewBox="-16 -16 32 32"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M0,8 V-11 M-7,-4 L0,-11 L7,-4"/><path d="M-12,6 v6 h24 v-6"/></g></symbol>
+  <symbol id="i-sliders" viewBox="-16 -16 32 32"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="-12" y1="-7" x2="12" y2="-7"/><line x1="-12" y1="7" x2="12" y2="7"/><circle cx="-4" cy="-7" r="4" fill="#fff"/><circle cx="5" cy="7" r="4" fill="#fff"/></g></symbol>
+  <symbol id="i-book" viewBox="-16 -16 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M0,-8 C-4,-12 -9,-12 -13,-10 V10 C-9,8 -4,8 0,11 Z"/><path d="M0,-8 C4,-12 9,-12 13,-10 V10 C9,8 4,8 0,11"/></g></symbol>
+  <symbol id="i-loop" viewBox="-16 -16 32 32"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M-11,2 A11,11 0 0 1 9,-7"/><path d="M4,-9 L9,-7 L9,-12"/><path d="M11,-2 A11,11 0 0 1 -9,7"/><path d="M-4,9 L-9,7 L-9,12"/></g></symbol>
+  <symbol id="i-snow" viewBox="-16 -16 32 32"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M0,-13 V13 M-11.3,-6.5 L11.3,6.5 M-11.3,6.5 L11.3,-6.5"/><path d="M-3,-10 L0,-7 L3,-10 M-3,10 L0,7 L3,10" fill="none"/></g></symbol>
+  <symbol id="i-lock" viewBox="-16 -16 32 32"><path d="M-6,-2 v-5 a6,6 0 0 1 12,0 v5" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="-9" y="-2" width="18" height="14" rx="2.5" fill="currentColor"/></symbol>
+</defs>
+<rect width="1800" height="1080" fill="#ffffff"/>
+
+<!-- zoom wedge -->
+<polygon points="720,880 790,60 790,1040 720,1030" fill="#9b85c4" opacity="0.08"/>
+<line x1="720" y1="880" x2="790" y2="60" stroke="#9b85c4" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.7"/>
+<line x1="720" y1="1030" x2="790" y2="1040" stroke="#9b85c4" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.7"/>
+
+<!-- ================= PANEL a ================= -->
+<text x="36" y="46" class="lab">a</text>
+<text x="68" y="44" class="pt">OntoCare 售后客服：规则定动作，大模型写回复</text>
+
+<!-- pipeline strip -->
+<g>
+  <circle cx="95" cy="110" r="32" fill="#efefef" stroke="#a5a5a5" stroke-width="1.5"/>
+  <use href="#i-chat" x="77" y="92" width="36" height="36" color="#666"/>
+  <circle cx="240" cy="110" r="32" fill="#ddeaf6" stroke="#7ba3cc" stroke-width="1.5"/>
+  <use href="#i-search" x="222" y="92" width="36" height="36" color="#3f6e9e"/>
+  <circle cx="385" cy="110" r="32" fill="#fbe5cc" stroke="#e0a060" stroke-width="1.5"/>
+  <use href="#i-graph" x="367" y="92" width="36" height="36" color="#a8641c"/>
+  <circle cx="530" cy="110" r="32" fill="#ece4f5" stroke="#8a72b8" stroke-width="1.5"/>
+  <use href="#i-fork" x="512" y="92" width="36" height="36" color="#5b4691"/>
+  <circle cx="675" cy="110" r="32" fill="#dcefe2" stroke="#7db592" stroke-width="1.5"/>
+  <use href="#i-doc" x="657" y="92" width="36" height="36" color="#3a7a52"/>
+  <g class="ln" marker-end="url(#ar)">
+    <line x1="129" y1="110" x2="205" y2="110"/><line x1="274" y1="110" x2="350" y2="110"/>
+    <line x1="419" y1="110" x2="495" y2="110"/><line x1="564" y1="110" x2="640" y2="110"/>
+  </g>
+  <text x="95" y="166" class="t c">多渠道输入</text><text x="95" y="184" class="xs c">聊天 · 邮件 · 图片</text>
+  <text x="240" y="166" class="t c">实体与意图</text><text x="240" y="184" class="xs c">订单号 · SKU · 错误码</text>
+  <text x="385" y="166" class="t c">决策本体</text><text x="385" y="184" class="xs c">算出允许的动作</text>
+  <text x="530" y="166" class="t c">路由</text><text x="530" y="184" class="xs c">缓存 · 规则 · 知识问答</text>
+  <text x="675" y="166" class="t c">有据回复</text><text x="675" y="184" class="xs c">证据 + 引用 + 校验</text>
+</g>
+
+<!-- ontology card -->
+<path d="M385,192 L300,222" stroke="#e0a060" stroke-dasharray="3 3" fill="none"/>
+<rect x="40" y="222" width="330" height="420" rx="12" fill="#fffaf3" stroke="#e8c9a4"/>
+<text x="56" y="248" class="t">决策本体：状态 → 允许的动作</text>
+<!-- facts graph -->
+<line x1="205" y1="296" x2="110" y2="350" stroke="#9fb9d6" stroke-width="1.6"/>
+<line x1="205" y1="296" x2="300" y2="350" stroke="#c4c4c4" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="146" y="318" class="xs c">报错</text><text x="266" y="318" class="xs c">购买</text>
+<rect x="148" y="280" width="114" height="30" rx="15" fill="#ddeaf6" stroke="#7ba3cc"/>
+<text x="205" y="300" class="c b" font-size="12.5">S1 Pro 扫地机</text>
+<rect x="56" y="344" width="108" height="30" rx="15" fill="#ddeaf6" stroke="#7ba3cc"/>
+<text x="110" y="364" class="c" font-size="12.5">错误码 EB1L</text>
+<rect x="246" y="344" width="108" height="30" rx="15" fill="#f3f3f3" stroke="#aaa" stroke-dasharray="4 3"/>
+<text x="300" y="364" class="c" font-size="12.5" style="fill:#777">订单 · 未核实</text>
+<text x="56" y="272" class="xs">状态 s（来自订单库 / 本体）</text>
+<!-- rule arrow -->
+<line x1="205" y1="384" x2="205" y2="418" class="ln" marker-end="url(#ar)" stroke-width="1.8"/>
+<text x="216" y="405" class="s b" style="fill:#a8641c">确定性规则</text>
+<!-- actions -->
+<rect x="50" y="424" width="100" height="32" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+<text x="100" y="445" class="c b" font-size="12.5" style="fill:#15803d">✓ 排障指引</text>
+<rect x="158" y="424" width="100" height="32" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+<text x="208" y="445" class="c b" font-size="12.5" style="fill:#15803d">✓ 追问订单</text>
+<rect x="266" y="424" width="94" height="32" rx="8" fill="#fee2e2" stroke="#dc2626"/>
+<text x="313" y="445" class="c b" font-size="12.5" style="fill:#b91c1c">✗ 判定过保</text>
+<text x="205" y="476" class="xs c">订单未核实 → 禁止判定过保；安全风险 → 停用 + 人工</text>
+<!-- formula -->
+<rect x="56" y="494" width="298" height="58" rx="9" fill="#fbe5cc" stroke="#e0a060"/>
+<text x="205" y="530" class="c m"><tspan class="mi">A</tspan>(<tspan class="mi">s</tspan>) = { <tspan class="mi">a</tspan> ∈ 动作 | rule(<tspan class="mi">s</tspan>, <tspan class="mi">a</tspan>) = 允许 }</text>
+<text x="205" y="580" class="s c">大模型只能在 A(s) 内写回复，</text>
+<text x="205" y="598" class="s c">不能决定退款、换货、转接等动作</text>
+<text x="205" y="626" class="xs c">产品未确认 → 禁止一切售后动作 · 过保 → 只给付费维修</text>
+
+<!-- chat card -->
+<path d="M675,192 L600,222" stroke="#7db592" stroke-dasharray="3 3" fill="none"/>
+<rect x="390" y="222" width="330" height="420" rx="12" fill="#ffffff" stroke="#c9d3e0"/>
+<path d="M390,234 a12,12 0 0 1 12,-12 h306 a12,12 0 0 1 12,12 v16 h-330 z" fill="#f4f7fc"/>
+<line x1="390" y1="250" x2="720" y2="250" stroke="#e5eaf2"/>
+<circle cx="408" cy="236" r="4" fill="#ff6159"/><circle cx="421" cy="236" r="4" fill="#ffbd2e"/><circle cx="434" cy="236" r="4" fill="#28c941"/>
+<circle cx="560" cy="236" r="3.5" fill="#16a34a"/><text x="568" y="240" class="b" font-size="11.5" style="fill:#1b2a4a">安小克 · 智能客服</text>
+<!-- user bubble -->
+<rect x="478" y="264" width="230" height="44" rx="12" fill="#0a6cff"/>
+<text x="490" y="282" font-size="11.5" style="fill:#fff">S1 Pro 扫地机出现加水错误码</text>
+<text x="490" y="299" font-size="11.5" style="fill:#fff">EB1L，应该如何排查？</text>
+<!-- bot bubble -->
+<rect x="402" y="320" width="286" height="122" rx="12" fill="#f1f3f6"/>
+<g font-size="11.3" style="fill:#1b2a4a">
+  <text x="414" y="341" class="b" style="fill:#1b2a4a">这是 S1 Pro 的 EB1L 加清水异常：</text>
+  <text x="414" y="363">1. 检查清水箱出水口密封圈，加水至 MAX</text>
+  <text x="414" y="384">2. 清理机器人进水口，检查注水口橡胶塞</text>
+  <text x="414" y="405">3. 资料要求固件 ≥ 7.0.143，请确认版本</text>
+  <text x="414" y="428" style="fill:#0a6cff" class="b">[1]</text>
+</g>
+<text x="437" y="428" class="xs">← 引用可点开原文</text>
+<!-- chips under answer -->
+<rect x="402" y="452" width="118" height="24" rx="12" fill="#e8f1ff" stroke="#b9d3ff"/>
+<text x="461" y="468" class="c" font-size="11" style="fill:#0a6cff">本体轨迹 · 图谱 1</text>
+<rect x="528" y="452" width="96" height="24" rx="12" fill="#e8f1ff" stroke="#b9d3ff"/>
+<text x="576" y="468" class="c" font-size="11" style="fill:#0a6cff">[1] 资料原文</text>
+<text x="402" y="500" class="xs">猜你想问</text>
+<g font-size="11" text-anchor="middle">
+  <rect x="402" y="508" width="112" height="26" rx="8" fill="#f4f7fc" stroke="#d5deea"/><text x="458" y="525">试过了，还是不行</text>
+  <rect x="522" y="508" width="56" height="26" rx="8" fill="#f4f7fc" stroke="#d5deea"/><text x="550" y="525">解决了</text>
+  <rect x="586" y="508" width="104" height="26" rx="8" fill="#f4f7fc" stroke="#d5deea"/><text x="638" y="525">这一步怎么做？</text>
+</g>
+<rect x="402" y="548" width="236" height="32" rx="10" fill="#f4f7fc" stroke="#d5deea"/>
+<text x="414" y="569" font-size="11.5" style="fill:#9aa6b8">输入你的问题…</text>
+<rect x="644" y="548" width="64" height="32" rx="10" fill="#14213d"/>
+<text x="676" y="569" class="c b" font-size="12" style="fill:#fff">发送</text>
+<text x="555" y="608" class="xs c">3 段式回复 · 引用必须来自证据 · 校验不过回退规则回复</text>
+<text x="555" y="626" class="xs c" style="fill:#aaa">（演示页面真实回答，节选）</text>
+
+<!-- knowledge QA strip -->
+<rect x="40" y="668" width="680" height="180" rx="12" fill="#f7f3fc" stroke="#8a72b8" stroke-width="1.6" stroke-dasharray="6 4"/>
+<rect x="56" y="680" width="22" height="22" rx="11" fill="#8a72b8"/>
+<use href="#i-fork" x="59" y="683" width="16" height="16" color="#ffffff"/>
+<text x="86" y="697" class="t pur">知识问答路径</text><text x="186" y="697" class="xs">路由里唯一交给大模型找资料的分支 · RSI 只进化这里</text>
+<g>
+  <circle cx="130" cy="742" r="24" fill="#fff" stroke="#7ba3cc" stroke-width="1.6"/><use href="#i-funnel" x="116" y="728" width="28" height="28" color="#3f6e9e"/>
+  <circle cx="290" cy="742" r="24" fill="#fff" stroke="#e0a060" stroke-width="1.6"/><use href="#i-rank" x="276" y="728" width="28" height="28" color="#a8641c"/>
+  <circle cx="450" cy="742" r="24" fill="#fff" stroke="#7db592" stroke-width="1.6"/><use href="#i-pen" x="436" y="728" width="28" height="28" color="#3a7a52"/>
+  <circle cx="610" cy="742" r="24" fill="#fff" stroke="#d58a94" stroke-width="1.6"/><use href="#i-shield" x="596" y="728" width="28" height="28" color="#a54a57"/>
+  <g class="ln" marker-end="url(#ar)"><line x1="156" y1="742" x2="264" y2="742"/><line x1="316" y1="742" x2="424" y2="742"/><line x1="476" y1="742" x2="584" y2="742"/></g>
+  <text x="130" y="784" class="b c" font-size="12.5">词面召回</text>
+  <text x="290" y="784" class="b c" font-size="12.5">模型重排</text>
+  <text x="450" y="784" class="b c" font-size="12.5">生成<tspan class="xs" font-weight="400">（coverage + 回复）</tspan></text>
+  <text x="610" y="784" class="b c" font-size="12.5">守卫</text>
+</g>
+<text x="380" y="814" class="c m"><tspan class="mi">s</tspan><tspan font-size="12" baseline-shift="sub" class="mi">θ</tspan>(<tspan class="mi">q</tspan>, <tspan class="mi">d</tspan>) = cov · (<tspan class="mi">θ</tspan><tspan font-size="11" baseline-shift="sub">1</tspan> + <tspan class="mi">θ</tspan><tspan font-size="11" baseline-shift="sub">2</tspan> · prec) · (<tspan class="mi">θ</tspan><tspan font-size="11" baseline-shift="sub">3</tspan> + <tspan class="mi">θ</tspan><tspan font-size="11" baseline-shift="sub">4</tspan> · tcov) · (1 + <tspan class="mi">θ</tspan><tspan font-size="11" baseline-shift="sub">5</tspan> · <tspan class="mi">n</tspan><tspan font-size="11" baseline-shift="sub">bigram</tspan>)</text>
+<text x="380" y="836" class="xs c">召回打分：词覆盖 × 精度 × 标题覆盖 × 双字加成；θ 为 17 维打分参数，由 RSI 搜索</text>
+
+<!-- trace / promote between strip and RSI -->
+<line x1="340" y1="850" x2="340" y2="878" class="pl" marker-end="url(#ap)"/>
+<text x="332" y="869" class="xs e pur">trace</text>
+<line x1="420" y1="878" x2="420" y2="850" class="pl" marker-end="url(#ap)"/>
+<text x="428" y="869" class="xs pur">晋升</text>
+
+<!-- RSI block -->
+<rect x="40" y="880" width="680" height="150" rx="12" fill="#ece4f5" stroke="#8a72b8" stroke-width="2"/>
+<circle cx="110" cy="955" r="40" fill="#fff" stroke="#8a72b8" stroke-width="1.8"/>
+<use href="#i-loop" x="86" y="931" width="48" height="48" color="#5b4691"/>
+<text x="172" y="918" class="pur b" font-size="16">离线 RSI · harness 自进化</text>
+<text x="172" y="944" font-size="12.5">冻结大模型，每轮只改知识问答的 1 个外围组件</text>
+<g font-size="11.5">
+  <rect x="172" y="958" width="54" height="24" rx="6" fill="#fff" stroke="#8a72b8"/><text x="199" y="974" class="c">Trace</text>
+  <rect x="240" y="958" width="44" height="24" rx="6" fill="#fff" stroke="#8a72b8"/><text x="262" y="974" class="c">评测</text>
+  <rect x="298" y="958" width="44" height="24" rx="6" fill="#fff" stroke="#8a72b8"/><text x="320" y="974" class="c">归因</text>
+  <rect x="356" y="958" width="44" height="24" rx="6" fill="#fff" stroke="#8a72b8"/><text x="378" y="974" class="c">改进</text>
+  <rect x="414" y="958" width="44" height="24" rx="6" fill="#fff" stroke="#8a72b8"/><text x="436" y="974" class="c">门槛</text>
+  <rect x="472" y="958" width="44" height="24" rx="6" fill="#dcefe2" stroke="#7db592"/><text x="494" y="974" class="c">晋升</text>
+  <g stroke="#8a72b8" stroke-width="1.2" marker-end="url(#ap)"><line x1="226" y1="970" x2="238" y2="970"/><line x1="284" y1="970" x2="296" y2="970"/><line x1="342" y1="970" x2="354" y2="970"/><line x1="400" y1="970" x2="412" y2="970"/><line x1="458" y1="970" x2="470" y2="970"/></g>
+</g>
+<text x="172" y="1010" class="xs">规则与决策本体、评测集、裁判、门槛都不可变 · 不过门槛就回滚</text>
+<text x="704" y="1018" class="xs e pur">详见 b →</text>
+
+<!-- ================= PANEL b ================= -->
+<text x="790" y="46" class="lab">b</text>
+<text x="822" y="44" class="pt">离线 RSI：冻结大模型，只进化知识问答的 harness</text>
+<rect x="790" y="60" width="975" height="980" rx="14" fill="none" stroke="#9b85c4" stroke-width="1.6" stroke-dasharray="7 5"/>
+
+<!-- data card -->
+<rect x="808" y="78" width="196" height="150" rx="10" fill="#fafafa" stroke="#c4c4c4"/>
+<use href="#i-grid" x="818" y="86" width="22" height="22" color="#8a72b8"/>
+<text x="846" y="102" class="b" font-size="13">评测集 1559 条</text>
+<g font-size="10" text-anchor="middle" font-weight="600">
+  <text x="874" y="124" style="fill:#4a7bb0">train</text><text x="922" y="124" style="fill:#c07a2c">check</text><text x="970" y="124" style="fill:#777">holdout</text>
+</g>
+<g font-size="10.5">
+  <text x="826" y="142" class="b pur">A</text><text x="826" y="160" class="b pur">B</text><text x="826" y="178" class="b pur">C</text><text x="826" y="196" class="b pur">D</text>
+</g>
+<g>
+  <rect x="854" y="131" width="40" height="15" rx="3" fill="#a9c8e8"/><rect x="902" y="131" width="40" height="15" rx="3" fill="#f2c491"/><rect x="950" y="131" width="40" height="15" rx="3" fill="#cfcfcf"/>
+  <rect x="854" y="149" width="40" height="15" rx="3" fill="#dbe8f5"/><rect x="902" y="149" width="40" height="15" rx="3" fill="#fbebd8"/><rect x="950" y="149" width="40" height="15" rx="3" fill="#ececec"/>
+  <rect x="854" y="167" width="40" height="15" rx="3" fill="#d2e2f2"/><rect x="902" y="167" width="40" height="15" rx="3" fill="#f9e3c9"/><rect x="950" y="167" width="40" height="15" rx="3" fill="#e6e6e6"/>
+  <rect x="854" y="185" width="40" height="15" rx="3" fill="#bcd4ec"/><rect x="902" y="185" width="40" height="15" rx="3" fill="#f5d2ab"/><rect x="950" y="185" width="40" height="15" rx="3" fill="#d9d9d9"/>
+</g>
+<g font-size="10" text-anchor="middle">
+  <text x="874" y="142">313</text><text x="922" y="142">206</text><text x="970" y="142">150</text>
+  <text x="874" y="160">78</text><text x="922" y="160">32</text><text x="970" y="160">72</text>
+  <text x="874" y="178">96</text><text x="922" y="178">64</text><text x="970" y="178">80</text>
+  <text x="874" y="196">180</text><text x="922" y="196">136</text><text x="970" y="196">152</text>
+</g>
+<text x="906" y="218" class="xs c">＋ 真实邮件 50 · 施压集 83</text>
+<path d="M1004,150 C1050,150 1070,190 1093,192" class="ln" marker-end="url(#ar)"/>
+
+<!-- RSI loop -->
+<g class="pl" marker-end="url(#ap)" style="stroke-dasharray:none; stroke-width:2">
+  <path d="M1186.8,196.8 A200,200 0 0 1 1276.4,248.6"/>
+  <path d="M1328.2,338.2 A200,200 0 0 1 1328.2,441.8"/>
+  <path d="M1276.4,531.4 A200,200 0 0 1 1186.8,583.2"/>
+  <path d="M1083.2,583.2 A200,200 0 0 1 993.6,531.4"/>
+  <path d="M941.8,441.8 A200,200 0 0 1 941.8,338.2"/>
+</g>
+<path d="M993.6,248.6 A200,200 0 0 1 1083.2,196.8" class="pl" marker-end="url(#ap)"/>
+<text x="1012" y="206" class="xs pur">下一轮</text>
+
+<!-- frozen core -->
+<circle cx="1135" cy="390" r="78" fill="#eef1f5" stroke="#8a96a6" stroke-width="1.6"/>
+<use href="#i-snow" x="1117" y="328" width="36" height="36" color="#5c6b80"/>
+<text x="1135" y="386" class="c b" font-size="14">deepseek-flash</text>
+<text x="1135" y="405" class="c b" font-size="12" style="fill:#5c6b80">参数冻结</text>
+<text x="1135" y="424" class="xs c">生成 · 裁判 · 改进器</text>
+
+<!-- nodes -->
+<g stroke-width="2">
+  <circle cx="1135" cy="190" r="38" fill="#fff" stroke="#8a72b8"/>
+  <circle cx="1308.2" cy="290" r="38" fill="#fff" stroke="#8a72b8"/>
+  <circle cx="1308.2" cy="490" r="38" fill="#fff" stroke="#8a72b8"/>
+  <circle cx="1135" cy="590" r="38" fill="#ece4f5" stroke="#8a72b8"/>
+  <circle cx="961.8" cy="490" r="38" fill="#fff8e6" stroke="#d9a43a"/>
+  <circle cx="961.8" cy="290" r="38" fill="#e7f5ec" stroke="#7db592"/>
+</g>
+<use href="#i-trace" x="1115" y="170" width="40" height="40" color="#5b4691"/>
+<use href="#i-grid" x="1288.2" y="270" width="40" height="40" color="#5b4691"/>
+<use href="#i-target" x="1288.2" y="470" width="40" height="40" color="#5b4691"/>
+<use href="#i-bulb" x="1115" y="570" width="40" height="40" color="#5b4691"/>
+<use href="#i-gate" x="941.8" y="470" width="40" height="40" color="#b07d16"/>
+<use href="#i-up" x="941.8" y="270" width="40" height="40" color="#3a7a52"/>
+<!-- node labels -->
+<text x="1135" y="126" class="t c pur">① Trace</text>
+<text x="1135" y="143" class="xs c">逐阶段记录：PN → 检索 → 生成 → 守卫</text>
+<text x="1358" y="284" class="t pur">② 评测</text>
+<text x="1358" y="302" class="xs">组件 × 切片打分</text><text x="1358" y="317" class="xs">裁判 ≥ 5/7 合格</text>
+<text x="1358" y="484" class="t pur">③ 归因</text>
+<text x="1358" y="502" class="xs">反事实重放</text><text x="1358" y="517" class="xs">首个变对的阶段担责</text>
+<text x="1135" y="650" class="t c pur">④ 改进</text>
+<text x="1135" y="667" class="xs c">改进器读失败模式 + 经验库，提 1 个方案</text>
+<text x="912" y="484" class="t e" style="fill:#b07d16">⑤ 门槛</text>
+<text x="912" y="502" class="xs e">train / check</text><text x="912" y="517" class="xs e">不过就拒绝</text>
+<text x="912" y="284" class="t e" style="fill:#3a7a52">⑥ 晋升</text>
+<text x="912" y="302" class="xs e">写入服务文件</text><text x="912" y="317" class="xs e">回归失败就回滚</text>
+
+<!-- formula cards -->
+<g>
+  <rect x="1480" y="80" width="268" height="118" rx="10" fill="#fafafa" stroke="#c4c4c4"/>
+  <text x="1494" y="102" class="b pur" font-size="13">② 组件得分</text>
+  <text x="1614" y="146" class="c m"><tspan class="mi">S</tspan><tspan font-size="12" baseline-shift="sub" class="mi">c</tspan> = mean<tspan font-size="11" baseline-shift="sub"><tspan class="mi">k</tspan> ∈ 负责的切片</tspan> acc(<tspan class="mi">c</tspan>, <tspan class="mi">k</tspan>)</text>
+  <text x="1614" y="184" class="xs c">每个组件只在自己负责的格子打分，切片等权</text>
+
+  <rect x="1480" y="212" width="268" height="118" rx="10" fill="#fafafa" stroke="#c4c4c4"/>
+  <text x="1494" y="234" class="b pur" font-size="13">③ 归因</text>
+  <text x="1614" y="276" class="c m"><tspan class="mi">k</tspan>* = min { <tspan class="mi">k</tspan> | Replay(<tspan class="mi">o</tspan><tspan font-size="11" baseline-shift="sub">1..k</tspan>, <tspan class="mi">x</tspan>) 正确 }</text>
+  <text x="1614" y="302" class="xs c">o：该阶段的正确输出；换掉后重放后续阶段</text>
+  <text x="1614" y="318" class="xs c">组件内再按「类型 | 语言 | 错法」聚类</text>
+
+  <rect x="1480" y="344" width="268" height="118" rx="10" fill="#fafafa" stroke="#c4c4c4"/>
+  <text x="1494" y="366" class="b pur" font-size="13">③ 选本轮要改的组件</text>
+  <text x="1530" y="418" class="m"><tspan class="mi">c</tspan>* = arg max</text>
+  <text x="1598" y="436" class="m c mi" font-size="13">c</text>
+  <text x="1682" y="405" class="c m" font-size="15">1 − <tspan class="mi">S</tspan><tspan font-size="11" baseline-shift="sub">train</tspan>(<tspan class="mi">c</tspan>)</text>
+  <line x1="1634" y1="413" x2="1730" y2="413" stroke="#333" stroke-width="1.1"/>
+  <text x="1682" y="433" class="c m" font-size="15">1 + <tspan class="mi">r</tspan><tspan font-size="11" baseline-shift="sub">c</tspan></text>
+  <text x="1614" y="452" class="xs c">r：该组件连续被拒次数</text>
+
+  <rect x="1480" y="476" width="268" height="118" rx="10" fill="#fff8e8" stroke="#e3c27a"/>
+  <text x="1494" y="498" class="b" font-size="13" style="fill:#b07d16">⑤ 门槛（所有组件相同）</text>
+  <text x="1614" y="532" class="c m">LB<tspan font-size="11" baseline-shift="sub">90%</tspan>(Δ<tspan font-size="11" baseline-shift="sub">train</tspan>) &gt; 0</text>
+  <text x="1614" y="560" class="c m">Δ<tspan font-size="11" baseline-shift="sub">check</tspan> ≥ −0.01</text>
+  <text x="1614" y="582" class="xs c">配对 bootstrap 置信区间下界</text>
+</g>
+
+<!-- ④ components -->
+<line x1="1135" y1="676" x2="1135" y2="700" class="ln" marker-end="url(#ar)"/>
+<rect x="808" y="702" width="940" height="164" rx="12" fill="#fafafa" stroke="#c4c4c4"/>
+<text x="824" y="726" class="t pur">④ 可进化组件</text><text x="928" y="726" class="xs">只改措辞或参数，不改代码 · 每轮只改 1 个</text>
+<g>
+  <rect x="820" y="740" width="220" height="112" rx="10" fill="#eef4fb" stroke="#7ba3cc"/>
+  <circle cx="858" cy="796" r="26" fill="#fff" stroke="#7ba3cc" stroke-width="1.5"/><use href="#i-sliders" x="842" y="780" width="32" height="32" color="#3f6e9e"/>
+  <text x="896" y="776" class="t" style="fill:#3f6e9e">检索</text>
+  <text x="896" y="798" font-size="12">17 个打分参数 θ</text>
+  <text x="896" y="822" class="xs" font-style="italic">Agentic AutoRAG</text>
+
+  <rect x="1052" y="740" width="220" height="112" rx="10" fill="#fdf2e4" stroke="#e0a060"/>
+  <circle cx="1090" cy="796" r="26" fill="#fff" stroke="#e0a060" stroke-width="1.5"/><use href="#i-rank" x="1074" y="780" width="32" height="32" color="#a8641c"/>
+  <text x="1128" y="776" class="t" style="fill:#a8641c">重排</text>
+  <text x="1128" y="798" font-size="12">重排指令 + 候选数 k</text>
+  <text x="1128" y="822" class="xs" font-style="italic">GEPA · RankGPT</text>
+
+  <rect x="1284" y="740" width="220" height="112" rx="10" fill="#ecf7f0" stroke="#7db592"/>
+  <circle cx="1322" cy="796" r="26" fill="#fff" stroke="#7db592" stroke-width="1.5"/><use href="#i-book" x="1306" y="780" width="32" height="32" color="#3a7a52"/>
+  <text x="1360" y="776" class="t" style="fill:#3a7a52">生成</text>
+  <text x="1360" y="798" font-size="12">回复指令 + 经验手册</text>
+  <text x="1360" y="822" class="xs" font-style="italic">ACE · ≤ 15 条增量合并</text>
+
+  <rect x="1516" y="740" width="220" height="112" rx="10" fill="#fbecee" stroke="#d58a94"/>
+  <circle cx="1554" cy="796" r="26" fill="#fff" stroke="#d58a94" stroke-width="1.5"/><use href="#i-shield" x="1538" y="780" width="32" height="32" color="#a54a57"/>
+  <text x="1592" y="776" class="t" style="fill:#a54a57">守卫</text>
+  <text x="1592" y="798" font-size="12">措辞正则 ≤ 120 条</text>
+  <text x="1592" y="822" class="xs" font-style="italic">Perez et al. 红队数据</text>
+</g>
+
+<!-- immutable -->
+<rect x="808" y="886" width="940" height="56" rx="10" fill="#ededed" stroke="#9a9a9a"/>
+<use href="#i-lock" x="822" y="898" width="32" height="32" color="#666"/>
+<text x="862" y="919" class="b" font-size="13.5">不可变层</text>
+<text x="940" y="919" font-size="12.5" style="fill:#444">规则与决策本体 · 线别词表 · coverage 契约 · 查询改写 · 召回 + 重排结构 · 评测集 / 裁判 / 门槛</text>
+<text x="1278" y="980" class="s c">跑完后：holdout 与真实客诉邮件各读一次（95% CI），人工改动与自进化分开报告</text>
+</svg>

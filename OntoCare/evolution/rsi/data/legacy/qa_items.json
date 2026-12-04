@@ -1,0 +1,808 @@
+[
+ {
+  "id": "r-202:zh",
+  "split": "train",
+  "lang": "zh",
+  "pn": "T2353",
+  "text": "扫地机老是报7001，说被困住了，好像是卡在椅子底下。怎么才能避免？",
+  "gold": "r-202",
+  "evidence": [
+   "r-202"
+  ]
+ },
+ {
+  "id": "b-193:zh",
+  "split": "train",
+  "lang": "zh",
+  "pn": "T8170",
+  "text": "摄像头的录像莫名其妙就被删掉了，我没有删过，怎么回事？",
+  "gold": "b-193",
+  "evidence": [
+   "b-193"
+  ]
+ },
+ {
+  "id": "b-271:zh",
+  "split": "train",
+  "lang": "zh",
+  "pn": "T8170",
+  "text": "摄像头电池不接太阳能充电的话，一般能用多久？",
+  "gold": "b-271",
+  "evidence": [
+   "b-271",
+   "b-251",
+   "b-250"
+  ]
+ },
+ {
+  "id": "b-181:zh",
+  "split": "train",
+  "lang": "zh",
+  "pn": "T8170",
+  "text": "摄像头老是自己断电，WiFi也经常断开，怎么解决？",
+  "gold": "b-181",
+  "evidence": [
+   "b-181"
+  ]
+ },
+ {
+  "id": "b-3:zh",
+  "split": "train",
+  "lang": "zh",
+  "pn": "T8D04",
+  "text": "吸奶器和手机APP断开了，怎么都连不回去，要怎么办？",
+  "gold": "b-3",
+  "evidence": [
+   "b-3",
+   "b-18"
+  ]
+ },
+ {
+  "id": "r-234:zh",
+  "split": "train",
+  "lang": "zh",
+  "pn": "T2351",
+  "text": "扫地机报 1013 或者 1023，说左边或右边的轮子卡住了，让我挪一下位置。",
+  "gold": "r-234",
+  "evidence": [
+   "r-234"
+  ]
+ },
+ {
+  "id": "r-81:zh",
+  "split": "train",
+  "lang": "zh",
+  "pn": "T2353",
+  "text": "机器显示3222，说拖布卡住了，让清理一下，应该怎么弄？",
+  "gold": "r-81",
+  "evidence": [
+   "r-81"
+  ]
+ },
+ {
+  "id": "r-169:zh",
+  "split": "train",
+  "lang": "zh",
+  "pn": "T2352",
+  "text": "扫地机座子周围的地方从来没被扫到，看着挺脏的，这正常吗？",
+  "gold": "r-169",
+  "evidence": [
+   "r-169",
+   "r-162",
+   "r-37"
+  ]
+ },
+ {
+  "id": "r-50:zh",
+  "split": "train",
+  "lang": "zh",
+  "pn": "T2353",
+  "text": "机器提示6080或者6081，说污水抽吸风扇不工作，是不是坏了？",
+  "gold": "r-50",
+  "evidence": [
+   "r-50"
+  ]
+ },
+ {
+  "id": "r-225:zh",
+  "split": "train",
+  "lang": "zh",
+  "pn": "T2351",
+  "text": "基站一直提示6114，说吸尘风机还在降温，让过一会儿再试，现在该怎么弄？",
+  "gold": "r-225",
+  "evidence": [
+   "r-225"
+  ]
+ },
+ {
+  "id": "r-32:zh",
+  "split": "train",
+  "lang": "zh",
+  "pn": "T2353",
+  "text": "扫地机屏幕显示4040，说摄像头没有数据，是摄像头坏了吗？",
+  "gold": "r-32",
+  "evidence": [
+   "r-32"
+  ]
+ },
+ {
+  "id": "r-47:zh",
+  "split": "train",
+  "lang": "zh",
+  "pn": "T2353",
+  "text": "机器提示传感器异常，重启之后还是这样，是不是硬件坏了？",
+  "gold": "r-47",
+  "evidence": [
+   "r-40",
+   "r-47",
+   "r-29"
+  ]
+ },
+ {
+  "id": "r-568:en",
+  "split": "train",
+  "lang": "en",
+  "pn": "T2280",
+  "text": "The robot shows 7031, return failed. It can't get back to the dock even though it seems to find the dock.",
+  "gold": "r-568",
+  "evidence": [
+   "r-568",
+   "r-502"
+  ]
+ },
+ {
+  "id": "r-574:en",
+  "split": "train",
+  "lang": "en",
+  "pn": "T2280",
+  "text": "It's showing error 4010 for the laser sensor. I restarted it and the error is still there. Is the hardware broken?",
+  "gold": "r-574",
+  "evidence": [
+   "r-574"
+  ]
+ },
+ {
+  "id": "r-265:en",
+  "split": "train",
+  "lang": "en",
+  "pn": "T2351",
+  "text": "How do I use the eufy cleaning solution? I bought a bottle but don't know how to add it to the machine or how much to use.",
+  "gold": "r-265",
+  "evidence": [
+   "r-265",
+   "r-24"
+  ]
+ },
+ {
+  "id": "r-283:en",
+  "split": "train",
+  "lang": "en",
+  "pn": "T2351",
+  "text": "The base station is showing 6022 or 6023 for the dirty water pump. I restarted it but the error is still there. Do I need to send it in for repair?",
+  "gold": "r-283",
+  "evidence": [
+   "r-283"
+  ]
+ },
+ {
+  "id": "r-276:en",
+  "split": "train",
+  "lang": "en",
+  "pn": "T2351",
+  "text": "My robot shows error 1012 or 1022, saying a wheel module is faulty. What should I do?",
+  "gold": "r-276",
+  "evidence": [
+   "r-276"
+  ]
+ },
+ {
+  "id": "r-576:en",
+  "split": "train",
+  "lang": "en",
+  "pn": "T2280",
+  "text": "My robot keeps throwing error 4120, ultrasonic sensor error. I restarted it but it still happens. Now what?",
+  "gold": "r-576",
+  "evidence": [
+   "r-576"
+  ]
+ },
+ {
+  "id": "r-189:en",
+  "split": "train",
+  "lang": "en",
+  "pn": "T2353",
+  "text": "My robot shows 3202, saying the roller is stuck and to remove obstructions. How do I clear it?",
+  "gold": "r-189",
+  "evidence": [
+   "r-189"
+  ]
+ },
+ {
+  "id": "r-218:en",
+  "split": "train",
+  "lang": "en",
+  "pn": "T2351",
+  "text": "The base shows tip 6112, saying the dust bag is full or something is stuck. I swapped in a new bag and it still shows.",
+  "gold": "r-218",
+  "evidence": [
+   "r-218"
+  ]
+ },
+ {
+  "id": "r-62:en",
+  "split": "train",
+  "lang": "en",
+  "pn": "T2352",
+  "text": "I'm getting error 3021 saying the dirty water tank isn't seated. I've checked it several times and it's pushed all the way in, but it still shows the error. What should I do?",
+  "gold": "r-62",
+  "evidence": [
+   "r-62"
+  ]
+ },
+ {
+  "id": "b-155:en",
+  "split": "train",
+  "lang": "en",
+  "pn": "T8170",
+  "text": "Can this camera take a memory card? If the wifi drops, does it still record and save clips? If the solar panel stops working, will the battery keep it recording?",
+  "gold": "b-155",
+  "evidence": [
+   "b-131",
+   "b-155",
+   "b-251"
+  ]
+ },
+ {
+  "id": "r-147:en",
+  "split": "train",
+  "lang": "en",
+  "pn": "T2352",
+  "text": "After mopping, the mop pad and roller still feel soaked and never dry out. Is something wrong?",
+  "gold": "r-147",
+  "evidence": [
+   "r-147"
+  ]
+ },
+ {
+  "id": "b-90:en",
+  "split": "train",
+  "lang": "en",
+  "pn": "T8D04",
+  "text": "The breast pump barely gets any milk out, or the flow keeps going up and down. What could be wrong?",
+  "gold": "b-90",
+  "evidence": [
+   "b-90",
+   "b-24"
+  ]
+ },
+ {
+  "id": "b-208:zh",
+  "split": "check",
+  "lang": "zh",
+  "pn": "T8170",
+  "text": "我有一块太阳能板，能不能接到这个摄像头上用？",
+  "gold": "b-208",
+  "evidence": [
+   "b-281",
+   "b-160",
+   "b-208"
+  ]
+ },
+ {
+  "id": "b-183:zh",
+  "split": "check",
+  "lang": "zh",
+  "pn": "T8170",
+  "text": "摄像头插上充电没反应，灯也不亮，是不是坏了？",
+  "gold": "b-183",
+  "evidence": [
+   "b-183"
+  ]
+ },
+ {
+  "id": "r-263:zh",
+  "split": "check",
+  "lang": "zh",
+  "pn": "T2351",
+  "text": "扫地机提示 3110 或 3111，说左边或右边的拖布没装好，或者拖布垫掉了。",
+  "gold": "r-263",
+  "evidence": [
+   "r-263"
+  ]
+ },
+ {
+  "id": "b-98:zh",
+  "split": "check",
+  "lang": "zh",
+  "pn": "T8D04",
+  "text": "我的乳头弹性比较大，用吸奶器的时候会被拉得很长，这个吸奶器还能适配我吗？",
+  "gold": "b-98",
+  "evidence": [
+   "b-98"
+  ]
+ },
+ {
+  "id": "r-39:zh",
+  "split": "check",
+  "lang": "zh",
+  "pn": "T2352",
+  "text": "扫地机的伸缩边刷好像卡住了，屏幕上显示2235，边刷收不回去或者伸不出来，是不是坏了？",
+  "gold": "r-39",
+  "evidence": [
+   "r-39"
+  ]
+ },
+ {
+  "id": "b-38:zh",
+  "split": "check",
+  "lang": "zh",
+  "pn": "T8D04",
+  "text": "吸奶器突然完全没反应了，按键也按不动，充电也不亮灯，怎么办？",
+  "gold": "b-38",
+  "evidence": [
+   "b-115",
+   "b-38"
+  ]
+ },
+ {
+  "id": "r-23:zh",
+  "split": "check",
+  "lang": "zh",
+  "pn": "T2353",
+  "text": "扫地机连不上WiFi，配网的时候一直失败，或者连上了过一会儿又掉线。",
+  "gold": "r-23",
+  "evidence": [
+   "r-23"
+  ]
+ },
+ {
+  "id": "b-107:zh",
+  "split": "check",
+  "lang": "zh",
+  "pn": "T8D04",
+  "text": "吸奶器的喇叭口接触点坏掉了，是什么原因造成的？",
+  "gold": "b-107",
+  "evidence": [
+   "b-107"
+  ]
+ },
+ {
+  "id": "b-252:en",
+  "split": "check",
+  "lang": "en",
+  "pn": "T8170",
+  "text": "Is the solar panel that came with my camera different from the one you sell separately? Can I just buy any solar panel?",
+  "gold": "b-252",
+  "evidence": [
+   "b-252"
+  ]
+ },
+ {
+  "id": "r-73:en",
+  "split": "check",
+  "lang": "en",
+  "pn": "T2352",
+  "text": "My robot makes constant grinding noises while cleaning, seems to come from the main brush or side brush.",
+  "gold": "r-73",
+  "evidence": [
+   "r-73"
+  ]
+ },
+ {
+  "id": "r-52:en",
+  "split": "check",
+  "lang": "en",
+  "pn": "T2352",
+  "text": "The robot keeps showing 7040 and says it can't get off the dock. It tells me to check around the charger, but I don't see anything in the way and it just won't start cleaning.",
+  "gold": "r-52",
+  "evidence": [
+   "r-52"
+  ]
+ },
+ {
+  "id": "b-12:en",
+  "split": "check",
+  "lang": "en",
+  "pn": "T8D04",
+  "text": "Can I use my breast pump while it's charging?",
+  "gold": "b-12",
+  "evidence": [
+   "b-12"
+  ]
+ },
+ {
+  "id": "b-153:en",
+  "split": "check",
+  "lang": "en",
+  "pn": "T8170",
+  "text": "My security camera keeps showing offline and won't connect to my phone. How do I get it back online?",
+  "gold": "b-153",
+  "evidence": [
+   "b-164",
+   "b-153"
+  ]
+ },
+ {
+  "id": "r-89:en",
+  "split": "check",
+  "lang": "en",
+  "pn": "T2351",
+  "text": "I set it to vacuum only, but it's mopping too. Why is that?",
+  "gold": "r-89",
+  "evidence": [
+   "r-286",
+   "r-13",
+   "r-89"
+  ]
+ },
+ {
+  "id": "b-18:en",
+  "split": "check",
+  "lang": "en",
+  "pn": "T8D04",
+  "text": "My breast pump won't connect to the app on my phone. It doesn't show up when I search. What should I do?",
+  "gold": "b-18",
+  "evidence": [
+   "b-18",
+   "b-3"
+  ]
+ },
+ {
+  "id": "b-15:en",
+  "split": "check",
+  "lang": "en",
+  "pn": "T8D04",
+  "text": "How do I turn on the warming function on my pump, and how much battery does it use?",
+  "gold": "b-15",
+  "evidence": [
+   "b-15",
+   "b-6",
+   "b-125"
+  ]
+ },
+ {
+  "id": "r-56:zh",
+  "split": "holdout",
+  "lang": "zh",
+  "pn": "T2353",
+  "text": "机器一直报4091，说传感器被挡住了，我感觉右边的墙面传感器脏了，要怎么弄？",
+  "gold": "r-56",
+  "evidence": [
+   "r-56"
+  ]
+ },
+ {
+  "id": "b-10:zh",
+  "split": "holdout",
+  "lang": "zh",
+  "pn": "T8D04",
+  "text": "新的吸奶器拿到手要怎么消毒？每天用完怎么清洗？配件能不能放洗碗机或者微波炉里消毒？",
+  "gold": "b-10",
+  "evidence": [
+   "b-10",
+   "b-94",
+   "b-104"
+  ]
+ },
+ {
+  "id": "r-581:zh",
+  "split": "holdout",
+  "lang": "zh",
+  "pn": "T2280",
+  "text": "扫地机报错6012或6013，说喷水装置有故障，怎么解决？",
+  "gold": "r-581",
+  "evidence": [
+   "r-581"
+  ]
+ },
+ {
+  "id": "r-384:zh",
+  "split": "holdout",
+  "lang": "zh",
+  "pn": "T2080",
+  "text": "这块地以前铺过地毯，地毯已经拿走了，机器拖地的时候却跳过这块不拖，怎么办？",
+  "gold": "r-384",
+  "evidence": [
+   "r-384",
+   "r-383",
+   "r-125"
+  ]
+ },
+ {
+  "id": "r-180:zh",
+  "split": "holdout",
+  "lang": "zh",
+  "pn": "T2353",
+  "text": "设定的定时清扫时间到了，机器却没有开始工作，还显示7051。",
+  "gold": "r-180",
+  "evidence": [
+   "r-180"
+  ]
+ },
+ {
+  "id": "b-223:zh",
+  "split": "holdout",
+  "lang": "zh",
+  "pn": "T8170",
+  "text": "摄像头老是给我发一堆没用的提醒，路过的车、被风吹动的树叶都会报警，怎么才能减少这些误报？",
+  "gold": "b-223",
+  "evidence": [
+   "b-223"
+  ]
+ },
+ {
+  "id": "b-79:zh",
+  "split": "holdout",
+  "lang": "zh",
+  "pn": "T8D04",
+  "text": "吸奶器的奶瓶里还剩不少奶，怎么才能把最后一滴都倒出来？",
+  "gold": "b-79",
+  "evidence": [
+   "b-79"
+  ]
+ },
+ {
+  "id": "r-193:zh",
+  "split": "holdout",
+  "lang": "zh",
+  "pn": "T2352",
+  "text": "机器提示4011，说激光传感器被挡住了，可是我上面什么都没放，怎么回事？",
+  "gold": "r-193",
+  "evidence": [
+   "r-193"
+  ]
+ },
+ {
+  "id": "r-431:zh",
+  "split": "holdout",
+  "lang": "zh",
+  "pn": "T2080",
+  "text": "扫地机充完电之后没有接着上次的地方继续打扫，直接停了，是怎么回事？",
+  "gold": "r-431",
+  "evidence": [
+   "r-391",
+   "r-431",
+   "r-392"
+  ]
+ },
+ {
+  "id": "r-248:zh",
+  "split": "holdout",
+  "lang": "zh",
+  "pn": "T2351",
+  "text": "拖地的时候地毯被弄湿了，怎么才能避免？",
+  "gold": "r-248",
+  "evidence": [
+   "r-248",
+   "r-270"
+  ]
+ },
+ {
+  "id": "r-299:zh",
+  "split": "holdout",
+  "lang": "zh",
+  "pn": "T2080",
+  "text": "我想把充电底座挪个位置，机器人能不能直接连着底座一起挪？挪的时候要注意什么？",
+  "gold": "r-299",
+  "evidence": [
+   "r-474",
+   "r-364",
+   "r-299"
+  ]
+ },
+ {
+  "id": "r-428:zh",
+  "split": "holdout",
+  "lang": "zh",
+  "pn": "T2080",
+  "text": "机器一直报E10，说污水箱没装好，我明明已经装上了，还是报错。",
+  "gold": "r-428",
+  "evidence": [
+   "r-376",
+   "r-428"
+  ]
+ },
+ {
+  "id": "r-30:zh",
+  "split": "holdout",
+  "lang": "zh",
+  "pn": "T2352",
+  "text": "机器人报6012或者6013，说基站的清水泵故障，是不是坏了？",
+  "gold": "r-30",
+  "evidence": [
+   "r-30"
+  ]
+ },
+ {
+  "id": "r-285:zh",
+  "split": "holdout",
+  "lang": "zh",
+  "pn": "T2351",
+  "text": "拖地的时候拖布之间总留着很大的空隙，好多地方都拖不到，怎么调？",
+  "gold": "r-285",
+  "evidence": [
+   "r-286",
+   "r-285",
+   "r-270"
+  ]
+ },
+ {
+  "id": "r-200:zh",
+  "split": "holdout",
+  "lang": "zh",
+  "pn": "T2353",
+  "text": "机器外壳上老是吸一层灰，擦完又有了。表面是不是有静电？它光滑的表面特别容易吸灰。",
+  "gold": "r-200",
+  "evidence": [
+   "r-200"
+  ]
+ },
+ {
+  "id": "r-26:en",
+  "split": "holdout",
+  "lang": "en",
+  "pn": "T2352",
+  "text": "My machine keeps showing error 6040/6041/6042/6043/6045 and says the air dryer is abnormal. Restarting didn't help. What should I do?",
+  "gold": "r-26",
+  "evidence": [
+   "r-26"
+  ]
+ },
+ {
+  "id": "r-244:en",
+  "split": "holdout",
+  "lang": "en",
+  "pn": "T2351",
+  "text": "My robot vacuum's battery dies so fast now, and the runtime keeps getting shorter. Is the battery already worn out?",
+  "gold": "r-244",
+  "evidence": [
+   "r-244",
+   "r-16"
+  ]
+ },
+ {
+  "id": "r-532:en",
+  "split": "holdout",
+  "lang": "en",
+  "pn": "T2280",
+  "text": "My robot vacuum's battery dies really fast, it runs out in no time after one charge. What's wrong?",
+  "gold": "r-532",
+  "evidence": [
+   "r-532",
+   "r-503"
+  ]
+ },
+ {
+  "id": "b-199:en",
+  "split": "holdout",
+  "lang": "en",
+  "pn": "T8170",
+  "text": "My camera won't charge, or won't fully charge, through its USB-C port. Why is that?",
+  "gold": "b-199",
+  "evidence": [
+   "b-199"
+  ]
+ },
+ {
+  "id": "r-410:en",
+  "split": "holdout",
+  "lang": "en",
+  "pn": "T2080",
+  "text": "The base station shows EB11, saying clean water is low. I filled it but it still says low. What's wrong?",
+  "gold": "r-410",
+  "evidence": [
+   "r-410"
+  ]
+ },
+ {
+  "id": "r-203:en",
+  "split": "holdout",
+  "lang": "en",
+  "pn": "T2353",
+  "text": "Why is there so much less dirty water in the waste tank than the clean water I used? Is something wrong?",
+  "gold": "r-203",
+  "evidence": [
+   "r-203"
+  ]
+ },
+ {
+  "id": "r-110:en",
+  "split": "holdout",
+  "lang": "en",
+  "pn": "T2351",
+  "text": "It keeps showing 7000 and says it's trapped. It always gets stuck under the same chair leg and can't get out.",
+  "gold": "r-110",
+  "evidence": [
+   "r-110"
+  ]
+ },
+ {
+  "id": "r-331:en",
+  "split": "holdout",
+  "lang": "en",
+  "pn": "T2080",
+  "text": "Does this robot actually know when it's on a carpet, and will it change its cleaning mode by itself?",
+  "gold": "r-331",
+  "evidence": [
+   "r-331",
+   "r-288"
+  ]
+ },
+ {
+  "id": "r-561:en",
+  "split": "holdout",
+  "lang": "en",
+  "pn": "T2280",
+  "text": "My robot shows 7024 saying positioning failed and I need to rebuild the map. What's going on?",
+  "gold": "r-561",
+  "evidence": [
+   "r-561"
+  ]
+ },
+ {
+  "id": "r-99:en",
+  "split": "holdout",
+  "lang": "en",
+  "pn": "T2351",
+  "text": "After the firmware update my robot went offline, and the progress bar is stuck somewhere between 0 and 50 percent, or at 95 percent.",
+  "gold": "r-99",
+  "evidence": [
+   "r-99"
+  ]
+ },
+ {
+  "id": "r-592:en",
+  "split": "holdout",
+  "lang": "en",
+  "pn": "T2280",
+  "text": "The base station's cleaning tray seems to have an abnormal water level, and the robot gives error 6031. How do I fix this?",
+  "gold": "r-592",
+  "evidence": [
+   "r-592"
+  ]
+ },
+ {
+  "id": "r-571:en",
+  "split": "holdout",
+  "lang": "en",
+  "pn": "T2280",
+  "text": "My robot throws error 2110, 2111 or 2113 about the roller brush. How do I deal with it?",
+  "gold": "r-571",
+  "evidence": [
+   "r-571"
+  ]
+ },
+ {
+  "id": "r-11:en",
+  "split": "holdout",
+  "lang": "en",
+  "pn": "T2353",
+  "text": "The robot keeps showing offline in the app even though my home internet is fine. Why?",
+  "gold": "r-11",
+  "evidence": [
+   "r-11"
+  ]
+ },
+ {
+  "id": "r-166:en",
+  "split": "holdout",
+  "lang": "en",
+  "pn": "T2352",
+  "text": "What cleaning solution should I use for my robot mop? Can I put hardwood floor cleaner in the water tank?",
+  "gold": "r-166",
+  "evidence": [
+   "r-166"
+  ]
+ },
+ {
+  "id": "r-171:en",
+  "split": "holdout",
+  "lang": "en",
+  "pn": "T2353",
+  "text": "Can I run the robot vacuum on another floor where there's no docking station? It won't start cleaning there.",
+  "gold": "r-171",
+  "evidence": [
+   "r-171"
+  ]
+ }
+]

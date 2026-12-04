@@ -1,0 +1,4 @@
+17:32:16 start: matrix of the starting harness
+17:33:42 1 rerank rejected not better Δtrain -0.0141 CI [-0.025, -0.0037] Δcheck None +3/-13
+17:35:28 2 rerank rejected not better Δtrain -0.0514 CI [-0.0655, -0.0373] Δcheck None +0/-31
+17:35:35 3 rerank rejected model call failed: model call failed: HTTPError: HTTP Error 402: Payment Required Δtrain 0.0 CI [0.0, 0.0] Δcheck None —

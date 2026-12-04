@@ -2,6 +2,9 @@
 from pathlib import Path
 import re
 import json
+import os
+
+VECTOR = os.getenv('ONTOCARE_VECTOR') == '1'  # vector bypass, see vector_index.py
 
 PATH = Path(__file__).parent / 'docs/knowledge/long_tail/长尾场景策略库.md'
 DATA_DIR = Path(__file__).parent / 'knowledge/long_tail'
@@ -30,18 +33,30 @@ def product_guide(item):
     return item.get('product_specific', item['id'] in {'long-tail-eval-002','long-tail-eval-004'} or item['id'] in {'long-tail-'+str(n).zfill(3) for n in (25,39,40,41,42,43,44,45,46)})
 
 
-def retrieve(text, limit=3, pn=None):
+def retrieve(text, limit=3, pn=None, vector=None):
+    """Keyword matches first; with the vector bypass on, similar strategies fill the remaining slots.
+
+    Both channels share the product-line filter. Vector hits are copies tagged channel/score for the trace.
+    """
     explicit = re.findall(r'(?i)T[A-Z0-9]{4}', text)
     active_pns = {p.upper() for p in explicit} or ({pn.upper()} if pn else set())
-    text=re.sub(r'\s+','',text).casefold()
+    def line_ok(item):
+        return not item.get('pn') or bool(active_pns.intersection(item['pn'].upper().split(';')))
+    compact=re.sub(r'\s+','',text).casefold()
     scored=[]
     for item in ENTRIES.values():
-        if item.get('pn') and not active_pns.intersection(item['pn'].upper().split(';')):
+        if not line_ok(item):
             continue
-        matches=[k for k in item['keywords'] if re.sub(r'\s+','',k).casefold() in text]
+        matches=[k for k in item['keywords'] if re.sub(r'\s+','',k).casefold() in compact]
         if matches:
             scored.append((max(map(len,matches)),item))
-    return [item for _,item in sorted(scored,key=lambda p:-p[0])[:limit]]
+    hits=[item for _,item in sorted(scored,key=lambda p:-p[0])[:limit]]
+    if (VECTOR if vector is None else vector) and len(hits) < limit and text.strip():
+        import vector_index
+        taken={i['id'] for i in hits}
+        for ident,score in vector_index.search(text, ENTRIES, lambda i: i['id'] not in taken and line_ok(i), limit-len(hits)):
+            hits.append({**ENTRIES[ident],'channel':'vector','score':round(score,3)})
+    return hits
 
 
 def citation(item):
@@ -56,6 +71,8 @@ def fallback(items, lang):
 
 def direct_answer(items, case, language):
     for item in items:
+        if item.get('channel') == 'vector':  # a similarity guess never triggers a fixed reply
+            continue
         if item.get('condition') == 'privacy_request' and language in item.get('direct_answers', {}):
             return {'reply': item['direct_answers'][language], 'source': citation(item)}
     return None

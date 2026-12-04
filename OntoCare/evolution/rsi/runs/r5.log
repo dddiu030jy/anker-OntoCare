@@ -1,0 +1,20 @@
+17:42:54 start: trace + matrix of the starting harness
+17:42:55 order ['retrieval', 'guard', 'context'] {'retrieval': 0.226, 'guard': 0.213, 'generation': 0.088}
+17:47:53 retrieval 1 rejected B got worse on check Δtrain 0.0843 CI [0.0497, 0.1181] Δcheck 0.0562 +22/-4 · +15/-5
+17:53:12 retrieval 2 rejected B got worse on check Δtrain 0.0987 CI [0.0531, 0.1434] Δcheck 0.1055 +32/-7 · +21/-4
+17:55:26 retrieval 3 rejected B got worse on check Δtrain 0.1029 CI [0.0657, 0.1391] Δcheck 0.0331 +23/-4 · +8/-2
+17:58:46 retrieval 4 rejected not better Δtrain -0.0624 CI [-0.1206, -0.0093] Δcheck None +17/-31
+18:03:22 retrieval 5 rejected B got worse on check Δtrain 0.0809 CI [0.0445, 0.1188] Δcheck 0.0842 +22/-8 · +17/-4
+18:06:19 retrieval 6 rejected B got worse on check Δtrain 0.1113 CI [0.0706, 0.1535] Δcheck 0.0992 +31/-6 · +20/-4
+18:31:38 guard 1 accepted  Δtrain 0.3205 CI [0.2534, 0.3882] Δcheck 0.1722 +36/-11 · +17/-11
+18:34:28 guard 2 accepted  Δtrain 0.138 CI [0.0854, 0.1942] Δcheck 0.0478 +18/-0 · +6/-0
+18:38:15 guard 3 accepted  Δtrain 0.1012 CI [0.0415, 0.1609] Δcheck 0.0706 +16/-11 · +10/-3
+18:39:38 guard 4 rejected gain within noise Δtrain 0.0022 CI [-0.0177, 0.0256] Δcheck None +1/-3
+18:41:55 guard 5 rejected immutable: a pattern has 561 characters, more than 500; split long alternations into several patterns Δtrain 0.0 CI [0.0, 0.0] Δcheck None —
+18:59:37 context 1 rejected gain within noise Δtrain 0.0331 CI [-0.0277, 0.0929] Δcheck None +9/-8
+19:02:02 context 2 accepted  Δtrain 0.0498 CI [0.0079, 0.0914] Δcheck 0.0937 +7/-2 · +5/-0
+19:04:37 context 3 accepted  Δtrain 0.0721 CI [0.027, 0.1161] Δcheck 0.0444 +8/-3 · +5/-5
+19:06:23 context 4 rejected gain within noise Δtrain 0.0206 CI [-0.0046, 0.0487] Δcheck None +3/-0
+19:08:22 context 5 accepted  Δtrain 0.0498 CI [0.0106, 0.0905] Δcheck 0.0532 +7/-1 · +6/-5
+19:09:37 context 6 rejected gain within noise Δtrain 0.0233 CI [-0.0186, 0.0687] Δcheck None +7/-5
+19:22:48 done; live log and report at evolution/rsi/runs/r5/live.md

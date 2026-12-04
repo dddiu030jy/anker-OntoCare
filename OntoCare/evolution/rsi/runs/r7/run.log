@@ -1,0 +1,10 @@
+11:18:35 start: matrix of the starting harness
+11:22:35 1 guard accepted  Δtrain 0.2829 CI [0.215, 0.3432] Δcheck 0.25 +38/-44 · +23/-25
+11:25:43 2 guard rejected immutable: a pattern is longer than 500 characters; split long alternations into several patterns Δtrain 0.0 CI [0.0, 0.0] Δcheck None —
+11:29:44 3 guard accepted  Δtrain 0.0575 CI [0.0037, 0.1126] Δcheck 0.0306 +36/-6 · +18/-3
+11:33:36 4 guard rejected immutable: a pattern is longer than 500 characters; split long alternations into several patterns Δtrain 0.0 CI [0.0, 0.0] Δcheck None —
+11:38:24 5 guard rejected immutable: a pattern is longer than 500 characters; split long alternations into several patterns Δtrain 0.0 CI [0.0, 0.0] Δcheck None —
+11:43:40 6 guard rejected immutable: a pattern is longer than 500 characters; split long alternations into several patterns Δtrain 0.0 CI [0.0, 0.0] Δcheck None —
+11:46:51 7 guard rejected immutable: 121 patterns, more than 120 Δtrain 0.0 CI [0.0, 0.0] Δcheck None —
+11:53:12 8 guard rejected immutable: a pattern is longer than 500 characters; split long alternations into several patterns Δtrain 0.0 CI [0.0, 0.0] Δcheck None —
+11:53:12 done; live log at evolution/rsi/runs/r7/live.md

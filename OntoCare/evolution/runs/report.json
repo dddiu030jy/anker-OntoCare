@@ -1,0 +1,330 @@
+{
+ "seed": {
+  "dev": {
+   "score": 0.4959,
+   "mrr": 0.4123,
+   "mrr_zh": 0.4574,
+   "mrr_en": 0.3672,
+   "recall_1": 0.3947,
+   "recall_3": 0.4361,
+   "false_positive_rate": 0.1698,
+   "avg_ms": 0.394
+  },
+  "holdout": {
+   "score": 0.4747,
+   "mrr": 0.36,
+   "mrr_zh": 0.4267,
+   "mrr_en": 0.2933,
+   "recall_1": 0.3467,
+   "recall_3": 0.3733,
+   "false_positive_rate": 0.0667,
+   "avg_ms": 0.401
+  }
+ },
+ "runs": [
+  {
+   "run": "fixed-s1",
+   "best": "var-013",
+   "dev": 0.8468,
+   "holdout": {
+    "score": 0.7187,
+    "mrr": 0.6567,
+    "mrr_zh": 0.5467,
+    "mrr_en": 0.7667,
+    "recall_1": 0.6,
+    "recall_3": 0.7333,
+    "false_positive_rate": 0.0333,
+    "avg_ms": 0.419
+   },
+   "archive": 12,
+   "proposals": 16,
+   "admitted": 11,
+   "meta": 0,
+   "lineage": [
+    "var-000",
+    "var-001",
+    "var-007",
+    "var-008",
+    "var-009",
+    "var-013"
+   ],
+   "worse_ancestors": 0,
+   "rejections": [
+    "reject: copied a dev query into the source",
+    "reject: copied a dev query into the source",
+    "reject: copied a dev query into the source",
+    "reject: copied a dev query into the source",
+    "reject: copied a dev query into the source"
+   ],
+   "improvers": {
+    "improver-seed": {
+     "proposals": 16,
+     "admitted": 11,
+     "gain": 0.76
+    }
+   },
+   "cost_usd": 1.8272
+  },
+  {
+   "run": "fixed-s2",
+   "best": "var-013",
+   "dev": 0.8488,
+   "holdout": {
+    "score": 0.7133,
+    "mrr": 0.65,
+    "mrr_zh": 0.56,
+    "mrr_en": 0.74,
+    "recall_1": 0.6,
+    "recall_3": 0.7067,
+    "false_positive_rate": 0.0333,
+    "avg_ms": 0.426
+   },
+   "archive": 13,
+   "proposals": 16,
+   "admitted": 12,
+   "meta": 0,
+   "lineage": [
+    "var-000",
+    "var-001",
+    "var-002",
+    "var-005",
+    "var-007",
+    "var-009",
+    "var-013"
+   ],
+   "worse_ancestors": 0,
+   "rejections": [
+    "reject: copied a dev query into the source",
+    "reject: copied a dev query into the source",
+    "reject: copied a dev query into the source",
+    "reject: copied a dev query into the source"
+   ],
+   "improvers": {
+    "improver-seed": {
+     "proposals": 16,
+     "admitted": 12,
+     "gain": 0.4909999999999999
+    }
+   },
+   "cost_usd": 1.9067
+  },
+  {
+   "run": "full-s1",
+   "best": "var-014",
+   "dev": 0.8626,
+   "holdout": {
+    "score": 0.704,
+    "mrr": 0.6633,
+    "mrr_zh": 0.5422,
+    "mrr_en": 0.7844,
+    "recall_1": 0.6067,
+    "recall_3": 0.7267,
+    "false_positive_rate": 0.1333,
+    "avg_ms": 0.566
+   },
+   "archive": 14,
+   "proposals": 12,
+   "admitted": 10,
+   "meta": 4,
+   "lineage": [
+    "var-000",
+    "var-001",
+    "var-002",
+    "var-011",
+    "var-014"
+   ],
+   "worse_ancestors": 0,
+   "rejections": [
+    "reject: no instructions block",
+    "reject: copied a dev query into the source",
+    "reject: copied a dev query into the source"
+   ],
+   "improvers": {
+    "improver-seed": {
+     "proposals": 11,
+     "admitted": 10,
+     "gain": 0.6798000000000001
+    },
+    "improver-v2": {
+     "proposals": 1,
+     "admitted": 0,
+     "gain": 0.0
+    }
+   },
+   "cost_usd": 1.3501
+  },
+  {
+   "run": "full-s2",
+   "best": "var-011",
+   "dev": 0.8326,
+   "holdout": {
+    "score": 0.7227,
+    "mrr": 0.67,
+    "mrr_zh": 0.58,
+    "mrr_en": 0.76,
+    "recall_1": 0.62,
+    "recall_3": 0.7267,
+    "false_positive_rate": 0.0667,
+    "avg_ms": 0.318
+   },
+   "archive": 17,
+   "proposals": 12,
+   "admitted": 12,
+   "meta": 4,
+   "lineage": [
+    "var-000",
+    "var-001",
+    "var-003",
+    "var-005",
+    "var-009",
+    "var-011"
+   ],
+   "worse_ancestors": 0,
+   "rejections": [],
+   "improvers": {
+    "improver-seed": {
+     "proposals": 8,
+     "admitted": 8,
+     "gain": 0.47520000000000007
+    },
+    "improver-v2": {
+     "proposals": 2,
+     "admitted": 2,
+     "gain": 0.06420000000000001
+    },
+    "improver-v3": {
+     "proposals": 2,
+     "admitted": 2,
+     "gain": 0.040900000000000006
+    }
+   },
+   "cost_usd": 1.26
+  },
+  {
+   "run": "noarchive-s1",
+   "best": "var-014",
+   "dev": 0.8456,
+   "holdout": {
+    "score": 0.7391,
+    "mrr": 0.6822,
+    "mrr_zh": 0.58,
+    "mrr_en": 0.7844,
+    "recall_1": 0.62,
+    "recall_3": 0.7533,
+    "false_positive_rate": 0.0333,
+    "avg_ms": 1.839
+   },
+   "archive": 12,
+   "proposals": 12,
+   "admitted": 7,
+   "meta": 4,
+   "lineage": [
+    "var-000",
+    "var-001",
+    "var-002",
+    "var-004",
+    "var-005",
+    "var-007",
+    "var-008",
+    "var-011",
+    "var-012",
+    "var-013",
+    "var-014"
+   ],
+   "worse_ancestors": 0,
+   "rejections": [
+    "reject: copied a dev query into the source",
+    "reject: copied a dev query into the source",
+    "reject: not better (0.8172)",
+    "reject: not better (0.83)",
+    "reject: not better (0.8441)"
+   ],
+   "improvers": {
+    "improver-seed": {
+     "proposals": 3,
+     "admitted": 2,
+     "gain": 0.2128
+    },
+    "improver-v2": {
+     "proposals": 3,
+     "admitted": 2,
+     "gain": 0.1251
+    },
+    "improver-v3": {
+     "proposals": 3,
+     "admitted": 1,
+     "gain": 0.0083
+    },
+    "improver-v4": {
+     "proposals": 3,
+     "admitted": 2,
+     "gain": 0.0035
+    }
+   },
+   "cost_usd": 1.4292
+  },
+  {
+   "run": "noarchive-s2",
+   "best": "var-015",
+   "dev": 0.8561,
+   "holdout": {
+    "score": 0.7316,
+    "mrr": 0.6978,
+    "mrr_zh": 0.6156,
+    "mrr_en": 0.78,
+    "recall_1": 0.6733,
+    "recall_3": 0.7267,
+    "false_positive_rate": 0.1333,
+    "avg_ms": 0.582
+   },
+   "archive": 14,
+   "proposals": 12,
+   "admitted": 9,
+   "meta": 4,
+   "lineage": [
+    "var-000",
+    "var-001",
+    "var-003",
+    "var-004",
+    "var-006",
+    "var-007",
+    "var-008",
+    "var-009",
+    "var-010",
+    "var-011",
+    "var-012",
+    "var-013",
+    "var-015"
+   ],
+   "worse_ancestors": 0,
+   "rejections": [
+    "reject: copied a dev query into the source",
+    "reject: copied a dev query into the source",
+    "reject: not better (0.8451)"
+   ],
+   "improvers": {
+    "improver-seed": {
+     "proposals": 3,
+     "admitted": 2,
+     "gain": 0.25129999999999997
+    },
+    "improver-v2": {
+     "proposals": 3,
+     "admitted": 2,
+     "gain": 0.0851
+    },
+    "improver-v3": {
+     "proposals": 3,
+     "admitted": 3,
+     "gain": 0.0147
+    },
+    "improver-v4": {
+     "proposals": 3,
+     "admitted": 2,
+     "gain": 0.0091
+    }
+   },
+   "cost_usd": 1.5849
+  }
+ ]
+}

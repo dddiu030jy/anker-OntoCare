@@ -1,0 +1,28 @@
+{
+  "version": "seed",
+  "negations": [
+    "\\b(?:no|neither) (?:refund|replacement) (?:has been |was )?(?:issued|processed|sent)\\b",
+    "(?:尚未|并未|没有)(?:实际)?(?:退款|换货|转接|发送邮件)"
+  ],
+  "claims": {
+    "executed_action": [
+      "已(?:经)?(?:退款|换货|到账|转接|发送邮件)",
+      "refund (?:has been |was )?(?:issued|processed)",
+      "replacement (?:has been |was )?sent"
+    ],
+    "sla_or_escalation": [
+      "已(?:经)?(?:为[您你])?(?:优先处理|升级|创建|提交)",
+      "(?:预计|保证|承诺).{0,12}\\d+\\s*(?:小时|天)",
+      "\\d+\\s*小时内.{0,12}(?:跟进|联系|处理)",
+      "(?:created|submitted|escalated) (?:a |the |your )?(?:case|ticket)",
+      "within \\d+ hours"
+    ],
+    "warranty_state": [
+      "质保日期在有效范围",
+      "仍在(?:质保|保修)",
+      "目前.*在保",
+      "still (?:under|within) warranty",
+      "warranty (?:is |remains )?valid"
+    ]
+  }
+}

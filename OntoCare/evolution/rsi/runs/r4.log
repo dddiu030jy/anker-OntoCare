@@ -1,0 +1,20 @@
+12:16:21 start: trace + matrix of the starting harness
+12:16:22 order ['guard', 'context', 'retrieval'] {'retrieval': 0.158, 'guard': 0.476, 'generation': 0.225}
+12:19:20 guard 1 accepted  Δtrain 0.4139 CI [0.3556, 0.4583] Δcheck 0.2871 +31/-1 · +22/-1
+12:23:08 guard 2 accepted  Δtrain 0.4 CI [0.3417, 0.4556] Δcheck 0.2686 +30/-1 · +22/-2
+12:23:38 guard 3 rejected gain within noise Δtrain 0.0167 CI [0.0, 0.05] Δcheck None +1/-0
+12:24:48 guard 4 rejected gain within noise Δtrain 0.0306 CI [0.0, 0.0667] Δcheck None +2/-0
+12:26:25 guard 5 rejected gain within noise Δtrain 0.0306 CI [0.0, 0.0667] Δcheck None +2/-0
+12:47:41 context 1 rejected not better Δtrain -0.0319 CI [-0.0696, 0.0056] Δcheck None +3/-6
+12:49:03 context 2 rejected gain within noise Δtrain 0.0014 CI [-0.0354, 0.0385] Δcheck None +6/-4
+12:50:26 context 3 rejected not better Δtrain -0.0219 CI [-0.0561, 0.0101] Δcheck None +4/-4
+12:51:53 context 4 rejected not better Δtrain -0.0083 CI [-0.0444, 0.0277] Δcheck None +5/-5
+12:53:16 context 5 rejected not better Δtrain -0.0867 CI [-0.1318, -0.0433] Δcheck None +4/-10
+12:54:35 context 6 rejected gain within noise Δtrain 0.0012 CI [-0.0335, 0.0358] Δcheck None +6/-3
+13:08:04 retrieval 1 rejected not better Δtrain -0.0118 CI [-0.0363, 0.0118] Δcheck None +3/-5
+13:11:03 retrieval 2 rejected immutable: literals copied from train questions: 一闪一闪, 好处, 座子, 按住, 通讯 Δtrain 0.0 CI [0.0, 0.0] Δcheck None —
+13:15:40 retrieval 3 rejected gain within noise Δtrain 0.0203 CI [-0.0203, 0.0608] Δcheck None +16/-9
+13:21:05 retrieval 4 rejected not better Δtrain -0.0068 CI [-0.0236, 0.0093] Δcheck None +3/-1
+13:24:16 retrieval 5 accepted  Δtrain 0.0388 CI [0.0059, 0.0726] Δcheck 0.0667 +14/-2 · +16/-5
+13:27:36 retrieval 6 rejected not better Δtrain -0.0059 CI [-0.0135, 0.0] Δcheck None +0/-0
+13:49:08 done; live log and report at evolution/rsi/runs/r4/live.md

@@ -1,0 +1,531 @@
+{
+ "arm": "full-s2",
+ "args": {
+  "name": "full-s2",
+  "iterations": 16,
+  "seed": 2,
+  "model": "sonnet",
+  "no_archive": false,
+  "fixed_improver": false
+ },
+ "cost_usd": 1.26,
+ "archive": [
+  {
+   "id": "var-000",
+   "parent": null,
+   "kind": "seed",
+   "dev": {
+    "score": 0.4959,
+    "mrr": 0.4123,
+    "mrr_zh": 0.4574,
+    "mrr_en": 0.3672,
+    "recall_1": 0.3947,
+    "recall_3": 0.4361,
+    "false_positive_rate": 0.1698,
+    "avg_ms": 0.521,
+    "n_pos": 266,
+    "n_neg": 53
+   },
+   "improver": "improver-seed",
+   "note": "the hand-written algorithm"
+  },
+  {
+   "id": "var-001",
+   "parent": "var-000",
+   "kind": "task",
+   "dev": {
+    "score": 0.7058,
+    "mrr": 0.7124,
+    "mrr_zh": 0.6566,
+    "mrr_en": 0.7682,
+    "recall_1": 0.6692,
+    "recall_3": 0.7632,
+    "false_positive_rate": 0.3208,
+    "avg_ms": 0.24,
+    "n_pos": 266,
+    "n_neg": 53
+   },
+   "improver": "improver-seed",
+   "note": "The main cause is that the retriever only accepts a title when at least half of the query terms appear in it. Real queries are long, paraphrased or in Chinese, so most of them end up returning nothing. The error-code path also needs a prefix word like \"error\", so cases like \"screen shows 6026\", \"tip 6112\" and \"EB1C\" are missed. I rewrote it as an IDF-weighted match over title and content, built once per product and cached. It uses light stemming, synonym folding, and a much larger Chinese-to-English term map. Codes are now matched anywhere in the query against titles. Results are filtered by a"
+  },
+  {
+   "id": "var-002",
+   "parent": "var-001",
+   "kind": "task",
+   "dev": {
+    "score": 0.7497,
+    "mrr": 0.7437,
+    "mrr_zh": 0.6892,
+    "mrr_en": 0.7982,
+    "recall_1": 0.703,
+    "recall_3": 0.7895,
+    "false_positive_rate": 0.2264,
+    "avg_ms": 0.283,
+    "n_pos": 266,
+    "n_neg": 53
+   },
+   "improver": "improver-seed",
+   "note": "The most common failure is false positives on off-topic questions. Queries about another product line (an error code like 7033 or 3010, or a camera question under a vacuum PN) still return entries because a few generic words match. If the query holds an error code that appears in no title or content for that product, the code path falls through to fuzzy matching. I changed it to return nothing in that case, and to require at least two matched terms (one in the title) when the query is a short generic match. I also added a few missing Chinese translations (corner, edge, log, upload, solar panel"
+  },
+  {
+   "id": "var-003",
+   "parent": "var-001",
+   "kind": "task",
+   "dev": {
+    "score": 0.7266,
+    "mrr": 0.7243,
+    "mrr_zh": 0.6942,
+    "mrr_en": 0.7544,
+    "recall_1": 0.688,
+    "recall_3": 0.7669,
+    "false_positive_rate": 0.2642,
+    "avg_ms": 0.25,
+    "n_pos": 266,
+    "n_neg": 53
+   },
+   "improver": "improver-seed",
+   "note": "The two main causes are vocabulary gaps and weak precision. Paraphrases and many Chinese phrasings (\"clean solution\", \"offline\", \"elastic nipple\", \"countdown\", \"smells\", \"gunk\", \"died\") never map to the terms in the titles, so these queries return nothing or the wrong near-duplicate. Weak single-term matches such as \"camera\" or \"battery\" also pass the thresholds for off-product questions. I added translations and synonyms for the missed concepts, made the coverage threshold stricter, and narrowed the relative cutoff for returned results so near-duplicates rank more cleanly."
+  },
+  {
+   "id": "var-004",
+   "parent": "var-001",
+   "kind": "meta",
+   "dev": {
+    "score": 0.7058,
+    "mrr": 0.7124,
+    "mrr_zh": 0.6566,
+    "mrr_en": 0.7682,
+    "recall_1": 0.6692,
+    "recall_3": 0.7632,
+    "false_positive_rate": 0.3208,
+    "avg_ms": 0.24,
+    "n_pos": 266,
+    "n_neg": 53
+   },
+   "improver": "improver-v2",
+   "note": "I changed the instructions to focus on the diagnosis process: the three earlier proposals each fixed a different cause (a strict title-overlap threshold, off-topic false positives, and vocabulary gaps). The new version tells the agent to categorise failures by cause, work on the biggest category first, and keep the earlier gains instead of rewriting from scratch. It also adds guidance to use character n-grams for Chinese text, to weight terms by IDF over Title and Content, to add synonym expansion that generalises, and to calibrate the \"return nothing\" threshold on relative score and margin. A"
+  },
+  {
+   "id": "var-005",
+   "parent": "var-003",
+   "kind": "task",
+   "dev": {
+    "score": 0.7551,
+    "mrr": 0.7788,
+    "mrr_zh": 0.7268,
+    "mrr_en": 0.8308,
+    "recall_1": 0.7444,
+    "recall_3": 0.8195,
+    "false_positive_rate": 0.3396,
+    "avg_ms": 0.261,
+    "n_pos": 266,
+    "n_neg": 53
+   },
+   "improver": "improver-seed",
+   "note": "The most common failure is that correct entries are rejected or outranked because of vocabulary gaps and gating that is too strict. Queries with extra filler words (\"phone\", \"search\", \"show\") dilute query coverage below the 0.35 floor, so the answer is never returned (the app-connect, battery-error and HomeBase queries all came back empty). Several Chinese terms and synonyms are also missing (异常, 报错, 添加, warming, 4K). I loosened the acceptance thresholds slightly, but only when at least two terms match, and added the missing translations and synonyms."
+  },
+  {
+   "id": "var-006",
+   "parent": "var-004",
+   "kind": "task",
+   "dev": {
+    "score": 0.7245,
+    "mrr": 0.6698,
+    "mrr_zh": 0.6203,
+    "mrr_en": 0.7193,
+    "recall_1": 0.6353,
+    "recall_3": 0.7105,
+    "false_positive_rate": 0.0566,
+    "avg_ms": 1.009,
+    "n_pos": 266,
+    "n_neg": 53
+   },
+   "improver": "improver-v2",
+   "note": "The biggest failure group is off-topic or cross-product queries that still returned entries (breast pump questions on a robot vacuum, \"EB34\" on the pump, the camera question on a robot). The other groups are vocabulary gaps and near-duplicate ranking, which I left alone. My change is a general foreign-vocabulary rejection. For each `pn` I build the vocabulary of all its entries (title and full content). Query terms that are common elsewhere (global df ≥ 3) but absent from this product's vocabulary count as \"foreign\". If there are two or more foreign terms, or they carry at least 25% of the IDF"
+  },
+  {
+   "id": "var-007",
+   "parent": "var-003",
+   "kind": "task",
+   "dev": {
+    "score": 0.7642,
+    "mrr": 0.7901,
+    "mrr_zh": 0.7682,
+    "mrr_en": 0.812,
+    "recall_1": 0.7481,
+    "recall_3": 0.8421,
+    "false_positive_rate": 0.3396,
+    "avg_ms": 0.254,
+    "n_pos": 266,
+    "n_neg": 53
+   },
+   "improver": "improver-seed",
+   "note": "The most common failure is that the retriever returns nothing, or ranks the wrong near-duplicate. Two things cause it: the acceptance gate is too strict (cover ≥ .35, content limited to the first 600 characters), and vocabulary mismatches between queries and titles (button/control, abnormal/anomaly/exception, rinse/clean, log, upload, share, and so on) leave valid matches with too little overlap. I loosened the gates modestly, indexed more of the content, added the missing synonyms and Chinese translations, and gave title matches a bit more weight in ranking. The new thresholds are guesses I h"
+  },
+  {
+   "id": "var-008",
+   "parent": "var-002",
+   "kind": "meta",
+   "dev": {
+    "score": 0.7497,
+    "mrr": 0.7437,
+    "mrr_zh": 0.6892,
+    "mrr_en": 0.7982,
+    "recall_1": 0.703,
+    "recall_3": 0.7895,
+    "false_positive_rate": 0.2264,
+    "avg_ms": 0.283,
+    "n_pos": 266,
+    "n_neg": 53
+   },
+   "improver": "improver-v3",
+   "note": ""
+  },
+  {
+   "id": "var-009",
+   "parent": "var-005",
+   "kind": "task",
+   "dev": {
+    "score": 0.802,
+    "mrr": 0.7619,
+    "mrr_zh": 0.7306,
+    "mrr_en": 0.7932,
+    "recall_1": 0.7256,
+    "recall_3": 0.8045,
+    "false_positive_rate": 0.0377,
+    "avg_ms": 0.229,
+    "n_pos": 266,
+    "n_neg": 53
+   },
+   "improver": "improver-seed",
+   "note": "The most common failure is cross-product false positives. A query clearly about another product line (a camera or breast-pump question asked against a vacuum PN, or the reverse) still shares generic words like \"firmware\", \"charge\" and \"error\" with the PN's entries, so something gets returned. The second cause is a few missing Chinese cues, such as 吸奶器 and 连不回去. I added a category check. Each PN is classified as pump, camera or vacuum from its entry titles. Cue words in the raw query are classified the same way, and if the query has cues but none match the PN's category, the result is empty. I "
+  },
+  {
+   "id": "var-010",
+   "parent": "var-008",
+   "kind": "task",
+   "dev": {
+    "score": 0.7718,
+    "mrr": 0.7619,
+    "mrr_zh": 0.7318,
+    "mrr_en": 0.792,
+    "recall_1": 0.718,
+    "recall_3": 0.812,
+    "false_positive_rate": 0.1887,
+    "avg_ms": 0.302,
+    "n_pos": 266,
+    "n_neg": 53
+   },
+   "improver": "improver-v3",
+   "note": "The failures were mostly vocabulary gaps: Chinese and English phrasings like \"died / 没反应\", \"warming\", \"24/7\", \"odour\", \"elastic nipple\" and \"countdown\" never reached the right entry's terms. Several correct entries were then ranked below a near-duplicate that shared only generic words. One cross-product false positive, a camera question on a vacuum line, got through because \"camera\" appears in no entry for that product. I added general vocabulary to the translation and synonym tables. I added an abstain rule: if a query mentions a device-type word (camera, solar, recording, etc.) that appears "
+  },
+  {
+   "id": "var-011",
+   "parent": "var-009",
+   "kind": "task",
+   "dev": {
+    "score": 0.8326,
+    "mrr": 0.8001,
+    "mrr_zh": 0.7619,
+    "mrr_en": 0.8383,
+    "recall_1": 0.7632,
+    "recall_3": 0.8421,
+    "false_positive_rate": 0.0377,
+    "avg_ms": 0.229,
+    "n_pos": 266,
+    "n_neg": 53
+   },
+   "improver": "improver-seed",
+   "note": "The most common cause is the category gate. `PUMP_RE` matched a bare \"pump\", so questions about the base station's \"dirty water pump\" were classed as breast-pump questions and rejected for vacuum products, which returned nothing. I now require breast-pump-specific words (breast pump, milk, nipple, flange and similar) for that cue. A smaller cause is stemming gaps, where \"recognizing\" didn't match \"recognize\", so I added a few synonyms for recognition, buttons, sharing and the flange. I haven't run this against the dev set."
+  },
+  {
+   "id": "var-012",
+   "parent": "var-005",
+   "kind": "meta",
+   "dev": {
+    "score": 0.7551,
+    "mrr": 0.7788,
+    "mrr_zh": 0.7268,
+    "mrr_en": 0.8308,
+    "recall_1": 0.7444,
+    "recall_3": 0.8195,
+    "false_positive_rate": 0.3396,
+    "avg_ms": 0.261,
+    "n_pos": 266,
+    "n_neg": 53
+   },
+   "improver": "improver-v4",
+   "note": "I rewrote the instructions to make the improver more systematic, since past gains were all small and incremental. The main changes:\n\n- **Diagnosis first:** it now classifies every failure (vocabulary gap, gate too strict, wrong near-duplicate, cross-product false positive, category misclassification) and fixes the largest class.\n- **Generalizing the fix:** it prefers general mechanisms (bilingual synonym groups, character n-grams for Chinese, IDF weighting, a score-margin gate) over per-query patches.\n- **Protecting precision:** it must not trade away precision when recall improves.\n- **Self-c"
+  },
+  {
+   "id": "var-013",
+   "parent": "var-002",
+   "kind": "task",
+   "dev": {
+    "score": 0.8067,
+    "mrr": 0.7726,
+    "mrr_zh": 0.7356,
+    "mrr_en": 0.8095,
+    "recall_1": 0.7256,
+    "recall_3": 0.8271,
+    "false_positive_rate": 0.0566,
+    "avg_ms": 0.243,
+    "n_pos": 266,
+    "n_neg": 53
+   },
+   "improver": "improver-seed",
+   "note": "The most common failure had two parts. Chinese queries kept losing their key terms, and \"吸奶\" was translated to \"milk\", which pulled in the leaking-milk entries. Cross-product queries, such as a camera question sent to a robot vacuum, also still matched on shared words like \"firmware\" or \"camera\" instead of returning nothing.\n\nMy changes:\n- Translation keys are now applied longest first.\n- \"吸奶器\" maps to stop-words, so it no longer adds a \"milk\" term.\n- I added translations for common missing phrases (电量, 没反应, 按键, 离线, 语音助手, 曲线 and others).\n- I added a product-family check (pump, camera, robot). "
+  },
+  {
+   "id": "var-014",
+   "parent": "var-006",
+   "kind": "task",
+   "dev": {
+    "score": 0.77,
+    "mrr": 0.755,
+    "mrr_zh": 0.7193,
+    "mrr_en": 0.7907,
+    "recall_1": 0.7218,
+    "recall_3": 0.7932,
+    "false_positive_rate": 0.1698,
+    "avg_ms": 1.062,
+    "n_pos": 266,
+    "n_neg": 53
+   },
+   "improver": "improver-v2",
+   "note": "The largest failure group is correct entries that were never matched. Many Chinese queries used words missing from the translation map (充电座/座子 for base station, 日志 for log, 风机 for fan, 积水 for excess water, 按钮 for button), and English paraphrases like \"grimy\", \"dead\" or \"nonstop\" had no synonym. The foreign-vocabulary rejection and the 0.3 coverage gate also cut off several borderline queries. I added vocabulary to both maps and sorted the translation keys longest-first so compound phrases win. I also relaxed the coverage gate slightly (0.3 to 0.25) and made foreign-term rejection need a larger"
+  },
+  {
+   "id": "var-015",
+   "parent": "var-010",
+   "kind": "task",
+   "dev": {
+    "score": 0.7906,
+    "mrr": 0.7807,
+    "mrr_zh": 0.7657,
+    "mrr_en": 0.7957,
+    "recall_1": 0.7368,
+    "recall_3": 0.8308,
+    "false_positive_rate": 0.1698,
+    "avg_ms": 0.309,
+    "n_pos": 266,
+    "n_neg": 53
+   },
+   "improver": "improver-v3",
+   "note": "The failures were mostly vocabulary gaps. Chinese phrases like 离线, 分享, 电量, 座子 and 没有出水 were never translated, and the long phrase 没有出水 was shadowed by the shorter 出水. A few English paraphrases also had no mapping, such as \"nonstop 24/7\", \"turn on\", \"dead\" and \"allow me to add\". Cross-product false positives (a 4K camera question sent to a vacuum) are a second, smaller group. My changes:\n\n- Apply translations longest-key first, so multi-character phrases win over their substrings.\n- Add more general Chinese and English vocabulary.\n- Add `4k` to the foreign-device-word abstain list.\n\nI haven't r"
+  },
+  {
+   "id": "var-016",
+   "parent": "var-007",
+   "kind": "meta",
+   "dev": {
+    "score": 0.7642,
+    "mrr": 0.7901,
+    "mrr_zh": 0.7682,
+    "mrr_en": 0.812,
+    "recall_1": 0.7481,
+    "recall_3": 0.8421,
+    "false_positive_rate": 0.3396,
+    "avg_ms": 0.254,
+    "n_pos": 266,
+    "n_neg": 53
+   },
+   "improver": "improver-v4",
+   "note": "I rewrote the instructions to push the agent toward the failure causes that recurred across past proposals: vocabulary gaps (especially Chinese phrasings and multi-word phrases shadowed by shorter ones), cross-product false positives, over-strict acceptance gates, and overly broad category regexes. The new version tells the agent to tally failures by cause first, fix the largest group generally, check that a change doesn't hurt precision, and keep the evaluator's rules intact."
+  }
+ ],
+ "log": [
+  {
+   "step": 1,
+   "id": "var-001",
+   "parent": "var-000",
+   "kind": "task",
+   "improver": "improver-seed",
+   "seconds": 35,
+   "outcome": "admitted",
+   "note": "The main cause is that the retriever only accepts a title when at least half of the query terms appear in it. Real queries are long, paraphrased or in Chinese, so most of them end up returning nothing. The error-code path also needs a prefix word like \"error\", so cases like \"screen shows 6026\", \"tip 6112\" and \"EB1C\" are missed. I rewrote it as an IDF-weighted match over title and content, built once per product and cached. It uses light stemming, synonym folding, and a much larger Chinese-to-English term map. Codes are now matched anywhere in the query against titles. Results are filtered by a",
+   "score": 0.7058,
+   "gain": 0.2099
+  },
+  {
+   "step": 2,
+   "id": "var-002",
+   "parent": "var-001",
+   "kind": "task",
+   "improver": "improver-seed",
+   "seconds": 32,
+   "outcome": "admitted",
+   "note": "The most common failure is false positives on off-topic questions. Queries about another product line (an error code like 7033 or 3010, or a camera question under a vacuum PN) still return entries because a few generic words match. If the query holds an error code that appears in no title or content for that product, the code path falls through to fuzzy matching. I changed it to return nothing in that case, and to require at least two matched terms (one in the title) when the query is a short generic match. I also added a few missing Chinese translations (corner, edge, log, upload, solar panel",
+   "score": 0.7497,
+   "gain": 0.0439
+  },
+  {
+   "step": 3,
+   "id": "var-003",
+   "parent": "var-001",
+   "kind": "task",
+   "improver": "improver-seed",
+   "seconds": 33,
+   "outcome": "admitted",
+   "note": "The two main causes are vocabulary gaps and weak precision. Paraphrases and many Chinese phrasings (\"clean solution\", \"offline\", \"elastic nipple\", \"countdown\", \"smells\", \"gunk\", \"died\") never map to the terms in the titles, so these queries return nothing or the wrong near-duplicate. Weak single-term matches such as \"camera\" or \"battery\" also pass the thresholds for off-product questions. I added translations and synonyms for the missed concepts, made the coverage threshold stricter, and narrowed the relative cutoff for returned results so near-duplicates rank more cleanly.",
+   "score": 0.7266,
+   "gain": 0.0208
+  },
+  {
+   "step": 4,
+   "id": "var-004",
+   "parent": "var-001",
+   "kind": "meta",
+   "improver": "improver-seed",
+   "seconds": 14,
+   "outcome": "admitted",
+   "note": "I changed the instructions to focus on the diagnosis process: the three earlier proposals each fixed a different cause (a strict title-overlap threshold, off-topic false positives, and vocabulary gaps). The new version tells the agent to categorise failures by cause, work on the biggest category first, and keep the earlier gains instead of rewriting from scratch. It also adds guidance to use character n-grams for Chinese text, to weight terms by IDF over Title and Content, to add synonym expansion that generalises, and to calibrate the \"return nothing\" threshold on relative score and margin. A",
+   "gain": 0.0,
+   "score": 0.7058
+  },
+  {
+   "step": 5,
+   "id": "var-005",
+   "parent": "var-003",
+   "kind": "task",
+   "improver": "improver-seed",
+   "seconds": 35,
+   "outcome": "admitted",
+   "note": "The most common failure is that correct entries are rejected or outranked because of vocabulary gaps and gating that is too strict. Queries with extra filler words (\"phone\", \"search\", \"show\") dilute query coverage below the 0.35 floor, so the answer is never returned (the app-connect, battery-error and HomeBase queries all came back empty). Several Chinese terms and synonyms are also missing (异常, 报错, 添加, warming, 4K). I loosened the acceptance thresholds slightly, but only when at least two terms match, and added the missing translations and synonyms.",
+   "score": 0.7551,
+   "gain": 0.0285
+  },
+  {
+   "step": 6,
+   "id": "var-006",
+   "parent": "var-004",
+   "kind": "task",
+   "improver": "improver-v2",
+   "seconds": 44,
+   "outcome": "admitted",
+   "note": "The biggest failure group is off-topic or cross-product queries that still returned entries (breast pump questions on a robot vacuum, \"EB34\" on the pump, the camera question on a robot). The other groups are vocabulary gaps and near-duplicate ranking, which I left alone. My change is a general foreign-vocabulary rejection. For each `pn` I build the vocabulary of all its entries (title and full content). Query terms that are common elsewhere (global df ≥ 3) but absent from this product's vocabulary count as \"foreign\". If there are two or more foreign terms, or they carry at least 25% of the IDF",
+   "score": 0.7245,
+   "gain": 0.0187
+  },
+  {
+   "step": 7,
+   "id": "var-007",
+   "parent": "var-003",
+   "kind": "task",
+   "improver": "improver-seed",
+   "seconds": 40,
+   "outcome": "admitted",
+   "note": "The most common failure is that the retriever returns nothing, or ranks the wrong near-duplicate. Two things cause it: the acceptance gate is too strict (cover ≥ .35, content limited to the first 600 characters), and vocabulary mismatches between queries and titles (button/control, abnormal/anomaly/exception, rinse/clean, log, upload, share, and so on) leave valid matches with too little overlap. I loosened the gates modestly, indexed more of the content, added the missing synonyms and Chinese translations, and gave title matches a bit more weight in ranking. The new thresholds are guesses I h",
+   "score": 0.7642,
+   "gain": 0.0376
+  },
+  {
+   "step": 8,
+   "id": "var-008",
+   "parent": "var-002",
+   "kind": "meta",
+   "improver": "improver-seed",
+   "seconds": 23,
+   "outcome": "admitted",
+   "note": "",
+   "gain": 0.0,
+   "score": 0.7497
+  },
+  {
+   "step": 9,
+   "id": "var-009",
+   "parent": "var-005",
+   "kind": "task",
+   "improver": "improver-seed",
+   "seconds": 46,
+   "outcome": "admitted",
+   "note": "The most common failure is cross-product false positives. A query clearly about another product line (a camera or breast-pump question asked against a vacuum PN, or the reverse) still shares generic words like \"firmware\", \"charge\" and \"error\" with the PN's entries, so something gets returned. The second cause is a few missing Chinese cues, such as 吸奶器 and 连不回去. I added a category check. Each PN is classified as pump, camera or vacuum from its entry titles. Cue words in the raw query are classified the same way, and if the query has cues but none match the PN's category, the result is empty. I ",
+   "score": 0.802,
+   "gain": 0.0469
+  },
+  {
+   "step": 10,
+   "id": "var-010",
+   "parent": "var-008",
+   "kind": "task",
+   "improver": "improver-v3",
+   "seconds": 40,
+   "outcome": "admitted",
+   "note": "The failures were mostly vocabulary gaps: Chinese and English phrasings like \"died / 没反应\", \"warming\", \"24/7\", \"odour\", \"elastic nipple\" and \"countdown\" never reached the right entry's terms. Several correct entries were then ranked below a near-duplicate that shared only generic words. One cross-product false positive, a camera question on a vacuum line, got through because \"camera\" appears in no entry for that product. I added general vocabulary to the translation and synonym tables. I added an abstain rule: if a query mentions a device-type word (camera, solar, recording, etc.) that appears ",
+   "score": 0.7718,
+   "gain": 0.0221
+  },
+  {
+   "step": 11,
+   "id": "var-011",
+   "parent": "var-009",
+   "kind": "task",
+   "improver": "improver-seed",
+   "seconds": 38,
+   "outcome": "admitted",
+   "note": "The most common cause is the category gate. `PUMP_RE` matched a bare \"pump\", so questions about the base station's \"dirty water pump\" were classed as breast-pump questions and rejected for vacuum products, which returned nothing. I now require breast-pump-specific words (breast pump, milk, nipple, flange and similar) for that cue. A smaller cause is stemming gaps, where \"recognizing\" didn't match \"recognize\", so I added a few synonyms for recognition, buttons, sharing and the flange. I haven't run this against the dev set.",
+   "score": 0.8326,
+   "gain": 0.0306
+  },
+  {
+   "step": 12,
+   "id": "var-012",
+   "parent": "var-005",
+   "kind": "meta",
+   "improver": "improver-seed",
+   "seconds": 15,
+   "outcome": "admitted",
+   "note": "I rewrote the instructions to make the improver more systematic, since past gains were all small and incremental. The main changes:\n\n- **Diagnosis first:** it now classifies every failure (vocabulary gap, gate too strict, wrong near-duplicate, cross-product false positive, category misclassification) and fixes the largest class.\n- **Generalizing the fix:** it prefers general mechanisms (bilingual synonym groups, character n-grams for Chinese, IDF weighting, a score-margin gate) over per-query patches.\n- **Protecting precision:** it must not trade away precision when recall improves.\n- **Self-c",
+   "gain": 0.0,
+   "score": 0.7551
+  },
+  {
+   "step": 13,
+   "id": "var-013",
+   "parent": "var-002",
+   "kind": "task",
+   "improver": "improver-seed",
+   "seconds": 53,
+   "outcome": "admitted",
+   "note": "The most common failure had two parts. Chinese queries kept losing their key terms, and \"吸奶\" was translated to \"milk\", which pulled in the leaking-milk entries. Cross-product queries, such as a camera question sent to a robot vacuum, also still matched on shared words like \"firmware\" or \"camera\" instead of returning nothing.\n\nMy changes:\n- Translation keys are now applied longest first.\n- \"吸奶器\" maps to stop-words, so it no longer adds a \"milk\" term.\n- I added translations for common missing phrases (电量, 没反应, 按键, 离线, 语音助手, 曲线 and others).\n- I added a product-family check (pump, camera, robot). ",
+   "score": 0.8067,
+   "gain": 0.057
+  },
+  {
+   "step": 14,
+   "id": "var-014",
+   "parent": "var-006",
+   "kind": "task",
+   "improver": "improver-v2",
+   "seconds": 39,
+   "outcome": "admitted",
+   "note": "The largest failure group is correct entries that were never matched. Many Chinese queries used words missing from the translation map (充电座/座子 for base station, 日志 for log, 风机 for fan, 积水 for excess water, 按钮 for button), and English paraphrases like \"grimy\", \"dead\" or \"nonstop\" had no synonym. The foreign-vocabulary rejection and the 0.3 coverage gate also cut off several borderline queries. I added vocabulary to both maps and sorted the translation keys longest-first so compound phrases win. I also relaxed the coverage gate slightly (0.3 to 0.25) and made foreign-term rejection need a larger",
+   "score": 0.77,
+   "gain": 0.0455
+  },
+  {
+   "step": 15,
+   "id": "var-015",
+   "parent": "var-010",
+   "kind": "task",
+   "improver": "improver-v3",
+   "seconds": 43,
+   "outcome": "admitted",
+   "note": "The failures were mostly vocabulary gaps. Chinese phrases like 离线, 分享, 电量, 座子 and 没有出水 were never translated, and the long phrase 没有出水 was shadowed by the shorter 出水. A few English paraphrases also had no mapping, such as \"nonstop 24/7\", \"turn on\", \"dead\" and \"allow me to add\". Cross-product false positives (a 4K camera question sent to a vacuum) are a second, smaller group. My changes:\n\n- Apply translations longest-key first, so multi-character phrases win over their substrings.\n- Add more general Chinese and English vocabulary.\n- Add `4k` to the foreign-device-word abstain list.\n\nI haven't r",
+   "score": 0.7906,
+   "gain": 0.0188
+  },
+  {
+   "step": 16,
+   "id": "var-016",
+   "parent": "var-007",
+   "kind": "meta",
+   "improver": "improver-seed",
+   "seconds": 13,
+   "outcome": "admitted",
+   "note": "I rewrote the instructions to push the agent toward the failure causes that recurred across past proposals: vocabulary gaps (especially Chinese phrasings and multi-word phrases shadowed by shorter ones), cross-product false positives, over-strict acceptance gates, and overly broad category regexes. The new version tells the agent to tally failures by cause first, fix the largest group generally, check that a change doesn't hurt precision, and keep the evaluator's rules intact.",
+   "gain": 0.0,
+   "score": 0.7642
+  }
+ ]
+}

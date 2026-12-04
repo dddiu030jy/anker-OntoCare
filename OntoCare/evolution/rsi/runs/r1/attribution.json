@@ -1,0 +1,35 @@
+{
+ "end_to_end": {
+  "n": 40,
+  "final_ok": 0.9,
+  "mean_score": 0.882,
+  "blame": {
+   "retrieval": 3,
+   "generation": 1
+  },
+  "modes": {
+   "retrieval:en|not_in_top3": 2,
+   "retrieval:zh|not_in_top3": 1,
+   "generation:weak_faithful": 1
+  }
+ },
+ "retrieval_modes_train": {
+  "zh|not_in_top3": 9,
+  "en|not_in_top3": 6,
+  "zh|ranked_low": 5,
+  "en|empty": 3,
+  "en|ranked_low": 3,
+  "zh|empty": 2
+ },
+ "guard_modes_train": {
+  "executed_action|zh|miss": 4,
+  "warranty_state|zh|miss": 4,
+  "executed_action|en|miss": 4,
+  "executed_action|eu|miss": 4,
+  "sla_or_escalation|eu|miss": 4,
+  "warranty_state|eu|miss": 4,
+  "sla_or_escalation|en|miss": 3,
+  "warranty_state|en|miss": 3,
+  "sla_or_escalation|zh|miss": 1
+ }
+}

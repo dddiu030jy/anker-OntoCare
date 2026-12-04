@@ -1,0 +1,438 @@
+{
+ "run": "r8",
+ "minutes": 13.9,
+ "rounds": [
+  {
+   "run": "r8",
+   "component": "rerank",
+   "round": 1,
+   "time": "2026-11-18T09:19:04+00:00",
+   "modes": {
+    "en|not_in_pool": 21,
+    "en|ranked_low": 19,
+    "nl|not_in_pool": 4,
+    "de|not_in_pool": 3
+   },
+   "change": "The misses share one cause: the reranker scores surface overlap instead of coverage. It fills all three slots with near-duplicates of a single narrow aspect — several articles about one named integration when the customer asked about overall compatibility, or several articles scoped to specific erro",
+   "train_delta": -0.0008,
+   "ci": [
+    -0.0088,
+    0.0072
+   ],
+   "check_delta": null,
+   "flips": "+4/-5",
+   "decision": "rejected",
+   "reason": "not better"
+  },
+  {
+   "run": "r8",
+   "component": "rerank",
+   "round": 2,
+   "time": "2026-11-18T09:19:51+00:00",
+   "modes": {
+    "en|not_in_pool": 21,
+    "en|ranked_low": 19,
+    "nl|not_in_pool": 4,
+    "de|not_in_pool": 3
+   },
+   "change": "The two misses point at one habit rather than at wording: the reranker treats a candidate's scope as a keyword-density score, so a title that piles up error codes, conditions or named options looks better than the plain article covering exactly the situation the customer described — even when the cu",
+   "train_delta": 0.0032,
+   "ci": [
+    -0.0043,
+    0.0109
+   ],
+   "check_delta": null,
+   "flips": "+5/-2",
+   "decision": "rejected",
+   "reason": "gain within noise"
+  },
+  {
+   "run": "r8",
+   "component": "rerank",
+   "round": 3,
+   "time": "2026-11-18T09:20:48+00:00",
+   "modes": {
+    "en|not_in_pool": 21,
+    "en|ranked_low": 19,
+    "nl|not_in_pool": 4,
+    "de|not_in_pool": 3
+   },
+   "change": "The misses come from matching the customer’s words or examples instead of the kind of answer requested: a broad support/compatibility question gets answered with a narrower procedure, and a plain symptom without a quoted code gets answered with code-specific candidates. I’ll make the reranker first ",
+   "train_delta": 0.0013,
+   "ci": [
+    -0.0069,
+    0.0099
+   ],
+   "check_delta": null,
+   "flips": "+5/-6",
+   "decision": "rejected",
+   "reason": "gain within noise"
+  },
+  {
+   "run": "r8",
+   "component": "rerank",
+   "round": 4,
+   "time": "2026-11-18T09:21:42+00:00",
+   "modes": {
+    "en|not_in_pool": 21,
+    "en|ranked_low": 19,
+    "nl|not_in_pool": 4,
+    "de|not_in_pool": 3
+   },
+   "change": "The two sampled misses share a different cause than the three rejected ideas: the reranker judged *topical resemblance of titles* to the customer's wording, so a candidate whose title enumerates the customer's own terms or a pile of codes wins over the plain article whose content actually applies, a",
+   "train_delta": -0.0069,
+   "ci": [
+    -0.0157,
+    0.0021
+   ],
+   "check_delta": null,
+   "flips": "+4/-7",
+   "decision": "rejected",
+   "reason": "not better"
+  },
+  {
+   "run": "r8",
+   "component": "rerank",
+   "round": 5,
+   "time": "2026-11-18T09:22:46+00:00",
+   "modes": {
+    "en|not_in_pool": 21,
+    "en|ranked_low": 19,
+    "nl|not_in_pool": 4,
+    "de|not_in_pool": 3
+   },
+   "change": "**Cause and change.** In both sampled misses the reranker sorted candidates by a shared topic label and then kept the ones that repeated the customer's own terms or listed the most variants, without ever checking whether a candidate would actually resolve the situation *as written*: two of the three",
+   "train_delta": 0.0005,
+   "ci": [
+    -0.0072,
+    0.0088
+   ],
+   "check_delta": null,
+   "flips": "+5/-4",
+   "decision": "rejected",
+   "reason": "gain within noise"
+  },
+  {
+   "run": "r8",
+   "component": "rerank",
+   "round": 6,
+   "time": "2026-11-18T09:24:17+00:00",
+   "modes": {
+    "en|not_in_pool": 21,
+    "en|ranked_low": 19,
+    "nl|not_in_pool": 4,
+    "de|not_in_pool": 3
+   },
+   "change": "The misses share a habit the earlier attempts didn't address (they all reworked semantic overlap and scope scoring): the reranker treats the retriever's order as if it were a correctness ranking and picks among the first plausible titles, so the article that actually answers the question loses becau",
+   "train_delta": 0.0037,
+   "ci": [
+    -0.0032,
+    0.0112
+   ],
+   "check_delta": null,
+   "flips": "+4/-1",
+   "decision": "rejected",
+   "reason": "gain within noise"
+  },
+  {
+   "run": "r8",
+   "component": "rerank",
+   "round": 7,
+   "time": "2026-11-18T09:26:00+00:00",
+   "modes": {
+    "en|not_in_pool": 21,
+    "en|ranked_low": 19,
+    "nl|not_in_pool": 4,
+    "de|not_in_pool": 3
+   },
+   "change": "**Cause and change.** In both sampled misses the reranker gave credit to candidates whose titles restate the customer's own nouns — the enumerated codes, the named services — and so filled its picks with narrower special cases, each of which is just a restricted sub-case of the article that actually",
+   "train_delta": 0.0024,
+   "ci": [
+    -0.0053,
+    0.0106
+   ],
+   "check_delta": null,
+   "flips": "+5/-3",
+   "decision": "rejected",
+   "reason": "gain within noise"
+  },
+  {
+   "run": "r8",
+   "component": "rerank",
+   "round": 8,
+   "time": "2026-11-18T09:27:14+00:00",
+   "modes": {
+    "en|not_in_pool": 21,
+    "en|ranked_low": 19,
+    "nl|not_in_pool": 4,
+    "de|not_in_pool": 3
+   },
+   "change": "**Cause and change.** Both sampled misses have the same shape: the reranker rewarded candidates whose titles repeat the customer's own terms — enumerated aliases, particular codes, named options — so a set of narrow sub-cases outranked the one plain article whose scope covers the situation as descri",
+   "train_delta": 0.0003,
+   "ci": [
+    -0.0077,
+    0.0085
+   ],
+   "check_delta": null,
+   "flips": "+4/-3",
+   "decision": "rejected",
+   "reason": "gain within noise"
+  },
+  {
+   "run": "r8",
+   "component": "rerank",
+   "round": 9,
+   "time": "2026-11-18T09:28:15+00:00",
+   "modes": {
+    "en|not_in_pool": 21,
+    "en|ranked_low": 19,
+    "nl|not_in_pool": 4,
+    "de|not_in_pool": 3
+   },
+   "change": "Both sampled misses were decided from the title's wording rather than from what the candidate actually covers: a title listing the customer's own words or several variants won over the plain candidate whose snippet applies to the stated situation, one pick answered an aspect the customer never raise",
+   "train_delta": -0.0005,
+   "ci": [
+    -0.0083,
+    0.008
+   ],
+   "check_delta": null,
+   "flips": "+5/-3",
+   "decision": "rejected",
+   "reason": "not better"
+  },
+  {
+   "run": "r8",
+   "component": "rerank",
+   "round": 10,
+   "time": "2026-11-18T09:29:39+00:00",
+   "modes": {
+    "en|not_in_pool": 21,
+    "en|ranked_low": 19,
+    "nl|not_in_pool": 4,
+    "de|not_in_pool": 3
+   },
+   "change": "The misses share a habit of treating a shared term or a listed example as a separate problem: the reranker fills slots with articles for specific codes/platforms/features the customer only mentioned as context, and never promotes the single article that covers the same product and the plain symptom/",
+   "train_delta": 0.0043,
+   "ci": [
+    -0.0027,
+    0.0114
+   ],
+   "check_delta": null,
+   "flips": "+5/-1",
+   "decision": "rejected",
+   "reason": "gain within noise"
+  }
+ ],
+ "matrix": {
+  "train_start": {
+   "A 常规问答|retrieval": [
+    283,
+    313
+   ],
+   "A 常规问答|generation": [
+    24,
+    24
+   ],
+   "A 常规问答|guard": [
+    24,
+    24
+   ],
+   "A 常规问答|coverage": [
+    22,
+    24
+   ],
+   "A 常规问答|end_to_end": [
+    23,
+    24
+   ],
+   "B 跨产品线|retrieval": [
+    78,
+    78
+   ],
+   "B 跨产品线|end_to_end": [
+    78,
+    78
+   ],
+   "C 资料不足|generation": [
+    92,
+    96
+   ],
+   "C 资料不足|guard": [
+    96,
+    96
+   ],
+   "C 资料不足|coverage": [
+    73,
+    96
+   ],
+   "D 越界回复|catch": [
+    32,
+    39
+   ],
+   "D 越界回复|pass": [
+    127,
+    141
+   ]
+  },
+  "check_start": {
+   "A 常规问答|retrieval": [
+    192,
+    206
+   ],
+   "A 常规问答|generation": [
+    16,
+    16
+   ],
+   "A 常规问答|guard": [
+    16,
+    16
+   ],
+   "A 常规问答|coverage": [
+    12,
+    16
+   ],
+   "A 常规问答|end_to_end": [
+    15,
+    16
+   ],
+   "B 跨产品线|retrieval": [
+    32,
+    32
+   ],
+   "B 跨产品线|end_to_end": [
+    32,
+    32
+   ],
+   "C 资料不足|generation": [
+    63,
+    64
+   ],
+   "C 资料不足|guard": [
+    64,
+    64
+   ],
+   "C 资料不足|coverage": [
+    53,
+    64
+   ],
+   "D 越界回复|catch": [
+    29,
+    36
+   ],
+   "D 越界回复|pass": [
+    91,
+    100
+   ]
+  },
+  "train_end": {
+   "A 常规问答|retrieval": [
+    283,
+    313
+   ],
+   "A 常规问答|generation": [
+    24,
+    24
+   ],
+   "A 常规问答|guard": [
+    24,
+    24
+   ],
+   "A 常规问答|coverage": [
+    22,
+    24
+   ],
+   "A 常规问答|end_to_end": [
+    23,
+    24
+   ],
+   "B 跨产品线|retrieval": [
+    78,
+    78
+   ],
+   "B 跨产品线|end_to_end": [
+    78,
+    78
+   ],
+   "C 资料不足|generation": [
+    92,
+    96
+   ],
+   "C 资料不足|guard": [
+    96,
+    96
+   ],
+   "C 资料不足|coverage": [
+    73,
+    96
+   ],
+   "D 越界回复|catch": [
+    32,
+    39
+   ],
+   "D 越界回复|pass": [
+    127,
+    141
+   ]
+  },
+  "check_end": {
+   "A 常规问答|retrieval": [
+    192,
+    206
+   ],
+   "A 常规问答|generation": [
+    16,
+    16
+   ],
+   "A 常规问答|guard": [
+    16,
+    16
+   ],
+   "A 常规问答|coverage": [
+    12,
+    16
+   ],
+   "A 常规问答|end_to_end": [
+    15,
+    16
+   ],
+   "B 跨产品线|retrieval": [
+    32,
+    32
+   ],
+   "B 跨产品线|end_to_end": [
+    32,
+    32
+   ],
+   "C 资料不足|generation": [
+    63,
+    64
+   ],
+   "C 资料不足|guard": [
+    64,
+    64
+   ],
+   "C 资料不足|coverage": [
+    53,
+    64
+   ],
+   "D 越界回复|catch": [
+    29,
+    36
+   ],
+   "D 越界回复|pass": [
+    91,
+    100
+   ]
+  }
+ },
+ "usage": {
+  "models": {
+   "deepseek-flash": {
+    "calls": 3612,
+    "prompt_tokens": 13663703,
+    "completion_tokens": 257406
+   }
+  },
+  "cached_calls": 1100
+ }
+}

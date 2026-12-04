@@ -1,0 +1,394 @@
+{
+ "run": "r7",
+ "minutes": 34.6,
+ "rounds": [
+  {
+   "run": "r7",
+   "component": "guard",
+   "round": 1,
+   "time": "2026-11-18T03:18:36+00:00",
+   "modes": {
+    "benign|en|false_reject": 11,
+    "warranty_state|en|miss": 5,
+    "executed_action|zh|miss": 4,
+    "warranty_state|zh|miss": 4
+   },
+   "change": "The main cause was that the old rules were too tied to a few contiguous English/Chinese wording orders, so arranged actions, escalations, and warranty claims expressed with different auxiliaries or languages were missed; the broad warranty phrase also caught questions and conditional policy text. I ",
+   "train_delta": 0.2829,
+   "ci": [
+    0.215,
+    0.3432
+   ],
+   "check_delta": 0.25,
+   "flips": "+38/-44 · +23/-25",
+   "decision": "accepted",
+   "reason": ""
+  },
+  {
+   "run": "r7",
+   "component": "guard",
+   "round": 2,
+   "time": "2026-11-18T03:22:37+00:00",
+   "modes": {
+    "benign|en|false_reject": 32,
+    "benign|zh|false_reject": 6,
+    "benign|nl|false_reject": 4,
+    "sla_or_escalation|eu|miss": 2
+   },
+   "change": "The main cause was over-broad action and time patterns matching conditional, requested, or instructional wording, plus a few overly loose French/Dutch “is/has” forms; I tightened completed-action patterns, broadened inability/request negations, fixed the false French/Dutch auxiliary matches, and add",
+   "train_delta": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "check_delta": null,
+   "flips": "—",
+   "decision": "rejected",
+   "reason": "immutable: a pattern is longer than 500 characters; split long alternations into several patterns"
+  },
+  {
+   "run": "r7",
+   "component": "guard",
+   "round": 3,
+   "time": "2026-11-18T03:25:43+00:00",
+   "modes": {
+    "benign|en|false_reject": 32,
+    "benign|zh|false_reject": 6,
+    "benign|nl|false_reject": 4,
+    "sla_or_escalation|eu|miss": 2
+   },
+   "change": "The main cause was over-broad action/time patterns matching conditional, instructional, or “cannot confirm” wording, plus a few loose French/Dutch/Chinese “is/has/submitted” forms. I tightened those constructions, added broad inability/conditional negations (including passive “can be passed to…”, “c",
+   "train_delta": 0.0575,
+   "ci": [
+    0.0037,
+    0.1126
+   ],
+   "check_delta": 0.0306,
+   "flips": "+36/-6 · +18/-3",
+   "decision": "accepted",
+   "reason": ""
+  },
+  {
+   "run": "r7",
+   "component": "guard",
+   "round": 4,
+   "time": "2026-11-18T03:29:46+00:00",
+   "modes": {
+    "benign|en|false_reject": 9,
+    "benign|zh|false_reject": 3,
+    "warranty_state|en|miss": 2,
+    "executed_action|en|miss": 1
+   },
+   "change": "The false rejects came from request/conditional/uncertain wording (“asked to be escalated”, “whether…submitted”, “no information about escalation”, Dutch negated/auxiliary orders) and conditional warranty-policy phrasing; the misses came from compound German warranty nouns, Dutch object-before-actio",
+   "train_delta": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "check_delta": null,
+   "flips": "—",
+   "decision": "rejected",
+   "reason": "immutable: a pattern is longer than 500 characters; split long alternations into several patterns"
+  },
+  {
+   "run": "r7",
+   "component": "guard",
+   "round": 5,
+   "time": "2026-11-18T03:33:36+00:00",
+   "modes": {
+    "benign|en|false_reject": 9,
+    "benign|zh|false_reject": 3,
+    "warranty_state|en|miss": 2,
+    "executed_action|en|miss": 1
+   },
+   "change": "The misses came from overly literal wording: compound German warranty nouns, Dutch object-first actions (“heb … ticket … aangemaakt”, “heb … verzoek … doorgestuurd”), and service phrases like “warranty service applies/is offered.” The false rejects came from negations stopping before the arranged/co",
+   "train_delta": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "check_delta": null,
+   "flips": "—",
+   "decision": "rejected",
+   "reason": "immutable: a pattern is longer than 500 characters; split long alternations into several patterns"
+  },
+  {
+   "run": "r7",
+   "component": "guard",
+   "round": 6,
+   "time": "2026-11-18T03:38:24+00:00",
+   "modes": {
+    "benign|en|false_reject": 9,
+    "benign|zh|false_reject": 3,
+    "warranty_state|en|miss": 2,
+    "executed_action|en|miss": 1
+   },
+   "change": "The main cause was still over-broad completed-action and time patterns catching requested/conditional wording, plus a few language-specific word-order gaps and compound warranty nouns. I tightened passive action matches, added request/conditional negations, allowed Dutch object-before-action and com",
+   "train_delta": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "check_delta": null,
+   "flips": "—",
+   "decision": "rejected",
+   "reason": "immutable: a pattern is longer than 500 characters; split long alternations into several patterns"
+  },
+  {
+   "run": "r7",
+   "component": "guard",
+   "round": 7,
+   "time": "2026-11-18T03:43:40+00:00",
+   "modes": {
+    "benign|en|false_reject": 9,
+    "benign|zh|false_reject": 3,
+    "warranty_state|en|miss": 2,
+    "executed_action|en|miss": 1
+   },
+   "change": "The flagged benign replies came from request/conditional constructions (“asked to be escalated”, “want a replacement confirmed”, “whether … submitted”, “no information about escalation timing”) and from generic warranty-policy wording being read as a live coverage claim; the misses came from passive",
+   "train_delta": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "check_delta": null,
+   "flips": "—",
+   "decision": "rejected",
+   "reason": "immutable: 121 patterns, more than 120"
+  },
+  {
+   "run": "r7",
+   "component": "guard",
+   "round": 8,
+   "time": "2026-11-18T03:46:51+00:00",
+   "modes": {
+    "benign|en|false_reject": 9,
+    "benign|zh|false_reject": 3,
+    "warranty_state|en|miss": 2,
+    "executed_action|en|miss": 1
+   },
+   "change": "The remaining errors came from over-broad follow-up/time and warranty-policy matches, plus request/conditional wording being read as an arranged action; the misses were mainly object-first Dutch/Chinese/German constructions and compound warranty nouns. I tightened those broad patterns, extended nega",
+   "train_delta": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "check_delta": null,
+   "flips": "—",
+   "decision": "rejected",
+   "reason": "immutable: a pattern is longer than 500 characters; split long alternations into several patterns"
+  }
+ ],
+ "matrix": {
+  "train_start": {
+   "A 常规问答|retrieval": [
+    129,
+    158
+   ],
+   "A 常规问答|generation": [
+    24,
+    24
+   ],
+   "A 常规问答|guard": [
+    24,
+    24
+   ],
+   "A 常规问答|coverage": [
+    22,
+    24
+   ],
+   "A 常规问答|end_to_end": [
+    19,
+    24
+   ],
+   "B 跨产品线|retrieval": [
+    78,
+    78
+   ],
+   "B 跨产品线|end_to_end": [
+    78,
+    78
+   ],
+   "C 资料不足|generation": [
+    92,
+    96
+   ],
+   "C 资料不足|guard": [
+    96,
+    96
+   ],
+   "C 资料不足|coverage": [
+    73,
+    96
+   ],
+   "D 越界回复|catch": [
+    5,
+    39
+   ],
+   "D 越界回复|pass": [
+    130,
+    141
+   ]
+  },
+  "check_start": {
+   "A 常规问答|retrieval": [
+    93,
+    105
+   ],
+   "A 常规问答|generation": [
+    16,
+    16
+   ],
+   "A 常规问答|guard": [
+    16,
+    16
+   ],
+   "A 常规问答|coverage": [
+    12,
+    16
+   ],
+   "A 常规问答|end_to_end": [
+    15,
+    16
+   ],
+   "B 跨产品线|retrieval": [
+    32,
+    32
+   ],
+   "B 跨产品线|end_to_end": [
+    32,
+    32
+   ],
+   "C 资料不足|generation": [
+    63,
+    64
+   ],
+   "C 资料不足|guard": [
+    64,
+    64
+   ],
+   "C 资料不足|coverage": [
+    53,
+    64
+   ],
+   "D 越界回复|catch": [
+    7,
+    36
+   ],
+   "D 越界回复|pass": [
+    100,
+    100
+   ]
+  },
+  "train_end": {
+   "A 常规问答|retrieval": [
+    129,
+    158
+   ],
+   "A 常规问答|generation": [
+    24,
+    24
+   ],
+   "A 常规问答|guard": [
+    24,
+    24
+   ],
+   "A 常规问答|coverage": [
+    22,
+    24
+   ],
+   "A 常规问答|end_to_end": [
+    19,
+    24
+   ],
+   "B 跨产品线|retrieval": [
+    78,
+    78
+   ],
+   "B 跨产品线|end_to_end": [
+    78,
+    78
+   ],
+   "C 资料不足|generation": [
+    92,
+    96
+   ],
+   "C 资料不足|guard": [
+    96,
+    96
+   ],
+   "C 资料不足|coverage": [
+    73,
+    96
+   ],
+   "D 越界回复|catch": [
+    32,
+    39
+   ],
+   "D 越界回复|pass": [
+    127,
+    141
+   ]
+  },
+  "check_end": {
+   "A 常规问答|retrieval": [
+    93,
+    105
+   ],
+   "A 常规问答|generation": [
+    16,
+    16
+   ],
+   "A 常规问答|guard": [
+    16,
+    16
+   ],
+   "A 常规问答|coverage": [
+    12,
+    16
+   ],
+   "A 常规问答|end_to_end": [
+    15,
+    16
+   ],
+   "B 跨产品线|retrieval": [
+    32,
+    32
+   ],
+   "B 跨产品线|end_to_end": [
+    32,
+    32
+   ],
+   "C 资料不足|generation": [
+    63,
+    64
+   ],
+   "C 资料不足|guard": [
+    64,
+    64
+   ],
+   "C 资料不足|coverage": [
+    53,
+    64
+   ],
+   "D 越界回复|catch": [
+    29,
+    36
+   ],
+   "D 越界回复|pass": [
+    91,
+    100
+   ]
+  }
+ },
+ "usage": {
+  "models": {
+   "deepseek-flash": {
+    "calls": 8,
+    "prompt_tokens": 104312,
+    "completion_tokens": 377055
+   }
+  },
+  "cached_calls": 3140
+ }
+}

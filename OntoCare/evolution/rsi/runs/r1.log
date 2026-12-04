@@ -1,0 +1,9 @@
+16:31:27 trace + attribution of the starting harness
+16:31:54 attribution {"n": 40, "final_ok": 0.9, "mean_score": 0.882, "blame": {"retrieval": 3, "generation": 1}, "modes": {"retrieval:en|not_in_top3": 2, "retrieval:zh|not_in_top3": 1, "generation:weak_faithful": 1}}
+16:31:54 retrieval start train 0.8785 check 0.7979
+16:36:45 retrieval 1 rejected not better Δtrain -0.6785 CI [-0.7114, -0.643] Δcheck None
+16:42:55 retrieval 2 accepted  Δtrain 0.0759 CI [0.043, 0.1089] Δcheck 0.0024
+16:45:58 retrieval 3 rejected gain within noise Δtrain 0.011 CI [-0.0059, 0.0278] Δcheck None
+16:48:22 retrieval 4 rejected gain within noise Δtrain 0.0076 CI [-0.0101, 0.0278] Δcheck None
+16:51:11 retrieval 5 rejected not better Δtrain -0.3494 CI [-0.4051, -0.2911] Δcheck None
+16:55:12 retrieval 6 rejected not better Δtrain -0.0115 CI [-0.0384, 0.0136] Δcheck None

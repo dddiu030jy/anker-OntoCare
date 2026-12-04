@@ -1,0 +1,629 @@
+{
+ "threshold": 0.65,
+ "dev_sweep": [
+  {
+   "threshold": 0.4,
+   "vector_R@1": 0.39285714285714285,
+   "vector_R@3": 0.5892857142857143,
+   "vector_R@3_hard": 0.6074074074074074,
+   "vector_R@1_hard": 0.4,
+   "vector_neg_fire": 0.9698275862068966,
+   "vector_neg_new_fire": 0.5948275862068966,
+   "vector_neg_new_fire_strategy": 0.3232758620689655,
+   "vector_R@3_zh": 0.75,
+   "vector_R@3_en": 0.42857142857142855,
+   "hybrid_R@1": 0.43452380952380953,
+   "hybrid_R@3": 0.6309523809523809,
+   "hybrid_R@3_hard": 0.6,
+   "hybrid_R@1_hard": 0.37037037037037035,
+   "hybrid_neg_fire": 0.9827586206896551,
+   "hybrid_neg_new_fire": 0.5948275862068966,
+   "hybrid_neg_new_fire_strategy": 0.3232758620689655,
+   "hybrid_R@3_zh": 0.8214285714285714,
+   "hybrid_R@3_en": 0.44047619047619047
+  },
+  {
+   "threshold": 0.425,
+   "vector_R@1": 0.39285714285714285,
+   "vector_R@3": 0.5833333333333334,
+   "vector_R@3_hard": 0.6074074074074074,
+   "vector_R@1_hard": 0.4,
+   "vector_neg_fire": 0.9353448275862069,
+   "vector_neg_new_fire": 0.5732758620689655,
+   "vector_neg_new_fire_strategy": 0.2974137931034483,
+   "vector_R@3_zh": 0.75,
+   "vector_R@3_en": 0.4166666666666667,
+   "hybrid_R@1": 0.43452380952380953,
+   "hybrid_R@3": 0.6309523809523809,
+   "hybrid_R@3_hard": 0.6,
+   "hybrid_R@1_hard": 0.37037037037037035,
+   "hybrid_neg_fire": 0.9612068965517241,
+   "hybrid_neg_new_fire": 0.5732758620689655,
+   "hybrid_neg_new_fire_strategy": 0.2974137931034483,
+   "hybrid_R@3_zh": 0.8214285714285714,
+   "hybrid_R@3_en": 0.44047619047619047
+  },
+  {
+   "threshold": 0.45,
+   "vector_R@1": 0.39285714285714285,
+   "vector_R@3": 0.5833333333333334,
+   "vector_R@3_hard": 0.6074074074074074,
+   "vector_R@1_hard": 0.4,
+   "vector_neg_fire": 0.853448275862069,
+   "vector_neg_new_fire": 0.521551724137931,
+   "vector_neg_new_fire_strategy": 0.23275862068965517,
+   "vector_R@3_zh": 0.75,
+   "vector_R@3_en": 0.4166666666666667,
+   "hybrid_R@1": 0.43452380952380953,
+   "hybrid_R@3": 0.6309523809523809,
+   "hybrid_R@3_hard": 0.6,
+   "hybrid_R@1_hard": 0.37037037037037035,
+   "hybrid_neg_fire": 0.9094827586206896,
+   "hybrid_neg_new_fire": 0.521551724137931,
+   "hybrid_neg_new_fire_strategy": 0.23275862068965517,
+   "hybrid_R@3_zh": 0.8214285714285714,
+   "hybrid_R@3_en": 0.44047619047619047
+  },
+  {
+   "threshold": 0.475,
+   "vector_R@1": 0.3869047619047619,
+   "vector_R@3": 0.5773809523809523,
+   "vector_R@3_hard": 0.6,
+   "vector_R@1_hard": 0.3925925925925926,
+   "vector_neg_fire": 0.7456896551724138,
+   "vector_neg_new_fire": 0.4525862068965517,
+   "vector_neg_new_fire_strategy": 0.17672413793103448,
+   "vector_R@3_zh": 0.75,
+   "vector_R@3_en": 0.40476190476190477,
+   "hybrid_R@1": 0.42857142857142855,
+   "hybrid_R@3": 0.625,
+   "hybrid_R@3_hard": 0.5925925925925926,
+   "hybrid_R@1_hard": 0.362962962962963,
+   "hybrid_neg_fire": 0.8405172413793104,
+   "hybrid_neg_new_fire": 0.4525862068965517,
+   "hybrid_neg_new_fire_strategy": 0.17672413793103448,
+   "hybrid_R@3_zh": 0.8214285714285714,
+   "hybrid_R@3_en": 0.42857142857142855
+  },
+  {
+   "threshold": 0.5,
+   "vector_R@1": 0.3869047619047619,
+   "vector_R@3": 0.5654761904761905,
+   "vector_R@3_hard": 0.5925925925925926,
+   "vector_R@1_hard": 0.3925925925925926,
+   "vector_neg_fire": 0.6336206896551724,
+   "vector_neg_new_fire": 0.375,
+   "vector_neg_new_fire_strategy": 0.11206896551724138,
+   "vector_R@3_zh": 0.7261904761904762,
+   "vector_R@3_en": 0.40476190476190477,
+   "hybrid_R@1": 0.42857142857142855,
+   "hybrid_R@3": 0.6190476190476191,
+   "hybrid_R@3_hard": 0.5851851851851851,
+   "hybrid_R@1_hard": 0.362962962962963,
+   "hybrid_neg_fire": 0.7629310344827587,
+   "hybrid_neg_new_fire": 0.375,
+   "hybrid_neg_new_fire_strategy": 0.11206896551724138,
+   "hybrid_R@3_zh": 0.8095238095238095,
+   "hybrid_R@3_en": 0.42857142857142855
+  },
+  {
+   "threshold": 0.525,
+   "vector_R@1": 0.3869047619047619,
+   "vector_R@3": 0.5654761904761905,
+   "vector_R@3_hard": 0.5925925925925926,
+   "vector_R@1_hard": 0.3925925925925926,
+   "vector_neg_fire": 0.47413793103448276,
+   "vector_neg_new_fire": 0.28448275862068967,
+   "vector_neg_new_fire_strategy": 0.08189655172413793,
+   "vector_R@3_zh": 0.7261904761904762,
+   "vector_R@3_en": 0.40476190476190477,
+   "hybrid_R@1": 0.42857142857142855,
+   "hybrid_R@3": 0.6190476190476191,
+   "hybrid_R@3_hard": 0.5851851851851851,
+   "hybrid_R@1_hard": 0.362962962962963,
+   "hybrid_neg_fire": 0.6724137931034483,
+   "hybrid_neg_new_fire": 0.28448275862068967,
+   "hybrid_neg_new_fire_strategy": 0.08189655172413793,
+   "hybrid_R@3_zh": 0.8095238095238095,
+   "hybrid_R@3_en": 0.42857142857142855
+  },
+  {
+   "threshold": 0.55,
+   "vector_R@1": 0.375,
+   "vector_R@3": 0.5178571428571429,
+   "vector_R@3_hard": 0.5555555555555556,
+   "vector_R@1_hard": 0.3851851851851852,
+   "vector_neg_fire": 0.3922413793103448,
+   "vector_neg_new_fire": 0.22844827586206898,
+   "vector_neg_new_fire_strategy": 0.06465517241379311,
+   "vector_R@3_zh": 0.6666666666666666,
+   "vector_R@3_en": 0.36904761904761907,
+   "hybrid_R@1": 0.4226190476190476,
+   "hybrid_R@3": 0.5892857142857143,
+   "hybrid_R@3_hard": 0.5481481481481482,
+   "hybrid_R@1_hard": 0.35555555555555557,
+   "hybrid_neg_fire": 0.6163793103448276,
+   "hybrid_neg_new_fire": 0.22844827586206898,
+   "hybrid_neg_new_fire_strategy": 0.06465517241379311,
+   "hybrid_R@3_zh": 0.7738095238095238,
+   "hybrid_R@3_en": 0.40476190476190477
+  },
+  {
+   "threshold": 0.575,
+   "vector_R@1": 0.375,
+   "vector_R@3": 0.5059523809523809,
+   "vector_R@3_hard": 0.5407407407407407,
+   "vector_R@1_hard": 0.3851851851851852,
+   "vector_neg_fire": 0.28448275862068967,
+   "vector_neg_new_fire": 0.15948275862068967,
+   "vector_neg_new_fire_strategy": 0.05172413793103448,
+   "vector_R@3_zh": 0.6547619047619048,
+   "vector_R@3_en": 0.35714285714285715,
+   "hybrid_R@1": 0.4226190476190476,
+   "hybrid_R@3": 0.5773809523809523,
+   "hybrid_R@3_hard": 0.5333333333333333,
+   "hybrid_R@1_hard": 0.35555555555555557,
+   "hybrid_neg_fire": 0.5474137931034483,
+   "hybrid_neg_new_fire": 0.15948275862068967,
+   "hybrid_neg_new_fire_strategy": 0.05172413793103448,
+   "hybrid_R@3_zh": 0.7619047619047619,
+   "hybrid_R@3_en": 0.39285714285714285
+  },
+  {
+   "threshold": 0.6,
+   "vector_R@1": 0.3630952380952381,
+   "vector_R@3": 0.47023809523809523,
+   "vector_R@3_hard": 0.5037037037037037,
+   "vector_R@1_hard": 0.37037037037037035,
+   "vector_neg_fire": 0.22844827586206898,
+   "vector_neg_new_fire": 0.1206896551724138,
+   "vector_neg_new_fire_strategy": 0.03879310344827586,
+   "vector_R@3_zh": 0.6309523809523809,
+   "vector_R@3_en": 0.30952380952380953,
+   "hybrid_R@1": 0.4107142857142857,
+   "hybrid_R@3": 0.5476190476190477,
+   "hybrid_R@3_hard": 0.4962962962962963,
+   "hybrid_R@1_hard": 0.34074074074074073,
+   "hybrid_neg_fire": 0.5086206896551724,
+   "hybrid_neg_new_fire": 0.1206896551724138,
+   "hybrid_neg_new_fire_strategy": 0.03879310344827586,
+   "hybrid_R@3_zh": 0.7380952380952381,
+   "hybrid_R@3_en": 0.35714285714285715
+  },
+  {
+   "threshold": 0.625,
+   "vector_R@1": 0.35714285714285715,
+   "vector_R@3": 0.44642857142857145,
+   "vector_R@3_hard": 0.4740740740740741,
+   "vector_R@1_hard": 0.362962962962963,
+   "vector_neg_fire": 0.14655172413793102,
+   "vector_neg_new_fire": 0.06465517241379311,
+   "vector_neg_new_fire_strategy": 0.017241379310344827,
+   "vector_R@3_zh": 0.6071428571428571,
+   "vector_R@3_en": 0.2857142857142857,
+   "hybrid_R@1": 0.40476190476190477,
+   "hybrid_R@3": 0.5297619047619048,
+   "hybrid_R@3_hard": 0.4740740740740741,
+   "hybrid_R@1_hard": 0.3333333333333333,
+   "hybrid_neg_fire": 0.4525862068965517,
+   "hybrid_neg_new_fire": 0.06465517241379311,
+   "hybrid_neg_new_fire_strategy": 0.017241379310344827,
+   "hybrid_R@3_zh": 0.7261904761904762,
+   "hybrid_R@3_en": 0.3333333333333333
+  },
+  {
+   "threshold": 0.65,
+   "vector_R@1": 0.34523809523809523,
+   "vector_R@3": 0.4166666666666667,
+   "vector_R@3_hard": 0.43703703703703706,
+   "vector_R@1_hard": 0.34814814814814815,
+   "vector_neg_fire": 0.09482758620689655,
+   "vector_neg_new_fire": 0.04310344827586207,
+   "vector_neg_new_fire_strategy": 0.017241379310344827,
+   "vector_R@3_zh": 0.5833333333333334,
+   "vector_R@3_en": 0.25,
+   "hybrid_R@1": 0.39285714285714285,
+   "hybrid_R@3": 0.5,
+   "hybrid_R@3_hard": 0.43703703703703706,
+   "hybrid_R@1_hard": 0.31851851851851853,
+   "hybrid_neg_fire": 0.43103448275862066,
+   "hybrid_neg_new_fire": 0.04310344827586207,
+   "hybrid_neg_new_fire_strategy": 0.017241379310344827,
+   "hybrid_R@3_zh": 0.7023809523809523,
+   "hybrid_R@3_en": 0.2976190476190476
+  },
+  {
+   "threshold": 0.675,
+   "vector_R@1": 0.3333333333333333,
+   "vector_R@3": 0.3869047619047619,
+   "vector_R@3_hard": 0.4,
+   "vector_R@1_hard": 0.3333333333333333,
+   "vector_neg_fire": 0.06465517241379311,
+   "vector_neg_new_fire": 0.034482758620689655,
+   "vector_neg_new_fire_strategy": 0.008620689655172414,
+   "vector_R@3_zh": 0.5595238095238095,
+   "vector_R@3_en": 0.21428571428571427,
+   "hybrid_R@1": 0.38095238095238093,
+   "hybrid_R@3": 0.47023809523809523,
+   "hybrid_R@3_hard": 0.4,
+   "hybrid_R@1_hard": 0.3037037037037037,
+   "hybrid_neg_fire": 0.4224137931034483,
+   "hybrid_neg_new_fire": 0.034482758620689655,
+   "hybrid_neg_new_fire_strategy": 0.008620689655172414,
+   "hybrid_R@3_zh": 0.6785714285714286,
+   "hybrid_R@3_en": 0.2619047619047619
+  },
+  {
+   "threshold": 0.7,
+   "vector_R@1": 0.26785714285714285,
+   "vector_R@3": 0.2976190476190476,
+   "vector_R@3_hard": 0.3111111111111111,
+   "vector_R@1_hard": 0.2740740740740741,
+   "vector_neg_fire": 0.05603448275862069,
+   "vector_neg_new_fire": 0.02586206896551724,
+   "vector_neg_new_fire_strategy": 0.0,
+   "vector_R@3_zh": 0.47619047619047616,
+   "vector_R@3_en": 0.11904761904761904,
+   "hybrid_R@1": 0.3333333333333333,
+   "hybrid_R@3": 0.39880952380952384,
+   "hybrid_R@3_hard": 0.3111111111111111,
+   "hybrid_R@1_hard": 0.24444444444444444,
+   "hybrid_neg_fire": 0.41379310344827586,
+   "hybrid_neg_new_fire": 0.02586206896551724,
+   "hybrid_neg_new_fire_strategy": 0.0,
+   "hybrid_R@3_zh": 0.5952380952380952,
+   "hybrid_R@3_en": 0.20238095238095238
+  },
+  {
+   "threshold": 0.725,
+   "vector_R@1": 0.22023809523809523,
+   "vector_R@3": 0.23214285714285715,
+   "vector_R@3_hard": 0.22962962962962963,
+   "vector_R@1_hard": 0.21481481481481482,
+   "vector_neg_fire": 0.04741379310344827,
+   "vector_neg_new_fire": 0.021551724137931036,
+   "vector_neg_new_fire_strategy": 0.0,
+   "vector_R@3_zh": 0.36904761904761907,
+   "vector_R@3_en": 0.09523809523809523,
+   "hybrid_R@1": 0.2916666666666667,
+   "hybrid_R@3": 0.3333333333333333,
+   "hybrid_R@3_hard": 0.22962962962962963,
+   "hybrid_R@1_hard": 0.1925925925925926,
+   "hybrid_neg_fire": 0.40948275862068967,
+   "hybrid_neg_new_fire": 0.021551724137931036,
+   "hybrid_neg_new_fire_strategy": 0.0,
+   "hybrid_R@3_zh": 0.4880952380952381,
+   "hybrid_R@3_en": 0.17857142857142858
+  },
+  {
+   "threshold": 0.75,
+   "vector_R@1": 0.18452380952380953,
+   "vector_R@3": 0.19047619047619047,
+   "vector_R@3_hard": 0.17777777777777778,
+   "vector_R@1_hard": 0.17037037037037037,
+   "vector_neg_fire": 0.02586206896551724,
+   "vector_neg_new_fire": 0.01293103448275862,
+   "vector_neg_new_fire_strategy": 0.0,
+   "vector_R@3_zh": 0.34523809523809523,
+   "vector_R@3_en": 0.03571428571428571,
+   "hybrid_R@1": 0.2619047619047619,
+   "hybrid_R@3": 0.2916666666666667,
+   "hybrid_R@3_hard": 0.17777777777777778,
+   "hybrid_R@1_hard": 0.15555555555555556,
+   "hybrid_neg_fire": 0.40086206896551724,
+   "hybrid_neg_new_fire": 0.01293103448275862,
+   "hybrid_neg_new_fire_strategy": 0.0,
+   "hybrid_R@3_zh": 0.4642857142857143,
+   "hybrid_R@3_en": 0.11904761904761904
+  },
+  {
+   "threshold": 0.775,
+   "vector_R@1": 0.13690476190476192,
+   "vector_R@3": 0.13690476190476192,
+   "vector_R@3_hard": 0.1259259259259259,
+   "vector_R@1_hard": 0.1259259259259259,
+   "vector_neg_fire": 0.008620689655172414,
+   "vector_neg_new_fire": 0.008620689655172414,
+   "vector_neg_new_fire_strategy": 0.0,
+   "vector_R@3_zh": 0.2619047619047619,
+   "vector_R@3_en": 0.011904761904761904,
+   "hybrid_R@1": 0.23214285714285715,
+   "hybrid_R@3": 0.25,
+   "hybrid_R@3_hard": 0.1259259259259259,
+   "hybrid_R@1_hard": 0.11851851851851852,
+   "hybrid_neg_fire": 0.39655172413793105,
+   "hybrid_neg_new_fire": 0.008620689655172414,
+   "hybrid_neg_new_fire_strategy": 0.0,
+   "hybrid_R@3_zh": 0.40476190476190477,
+   "hybrid_R@3_en": 0.09523809523809523
+  },
+  {
+   "threshold": 0.8,
+   "vector_R@1": 0.08928571428571429,
+   "vector_R@3": 0.08928571428571429,
+   "vector_R@3_hard": 0.0962962962962963,
+   "vector_R@1_hard": 0.0962962962962963,
+   "vector_neg_fire": 0.004310344827586207,
+   "vector_neg_new_fire": 0.004310344827586207,
+   "vector_neg_new_fire_strategy": 0.0,
+   "vector_R@3_zh": 0.16666666666666666,
+   "vector_R@3_en": 0.011904761904761904,
+   "hybrid_R@1": 0.20833333333333334,
+   "hybrid_R@3": 0.2261904761904762,
+   "hybrid_R@3_hard": 0.0962962962962963,
+   "hybrid_R@1_hard": 0.08888888888888889,
+   "hybrid_neg_fire": 0.3922413793103448,
+   "hybrid_neg_new_fire": 0.004310344827586207,
+   "hybrid_neg_new_fire_strategy": 0.0,
+   "hybrid_R@3_zh": 0.35714285714285715,
+   "hybrid_R@3_en": 0.09523809523809523
+  }
+ ],
+ "sizes": {
+  "dev_pos": 168,
+  "dev_neg": 232,
+  "test_pos": 292,
+  "test_hard": 208,
+  "test_neg": 437
+ },
+ "test": {
+  "keyword": {
+   "R@1": 0.19863013698630136,
+   "R@3": 0.21575342465753425,
+   "R@3_hard": 0.0,
+   "R@1_hard": 0.0,
+   "neg_fire": 0.3340961098398169,
+   "neg_new_fire": 0.0,
+   "neg_new_fire_strategy": 0.0,
+   "R@3_zh": 0.2602739726027397,
+   "R@3_en": 0.17123287671232876
+  },
+  "vector": {
+   "R@1": 0.3698630136986301,
+   "R@3": 0.476027397260274,
+   "R@3_hard": 0.5048076923076923,
+   "R@1_hard": 0.39903846153846156,
+   "neg_fire": 0.08695652173913043,
+   "neg_new_fire": 0.032036613272311214,
+   "neg_new_fire_strategy": 0.002288329519450801,
+   "R@3_zh": 0.6164383561643836,
+   "R@3_en": 0.3356164383561644
+  },
+  "hybrid": {
+   "R@1": 0.4383561643835616,
+   "R@3": 0.5753424657534246,
+   "R@3_hard": 0.5048076923076923,
+   "R@1_hard": 0.33653846153846156,
+   "neg_fire": 0.36613272311212813,
+   "neg_new_fire": 0.032036613272311214,
+   "neg_new_fire_strategy": 0.002288329519450801,
+   "R@3_zh": 0.7191780821917808,
+   "R@3_en": 0.4315068493150685
+  }
+ },
+ "test_ci95": {
+  "hybrid-keyword r1": {
+   "diff": 0.23972602739726026,
+   "low": 0.1917808219178082,
+   "high": 0.2910958904109589
+  },
+  "hybrid-keyword r3": {
+   "diff": 0.3595890410958904,
+   "low": 0.3013698630136986,
+   "high": 0.4143835616438356
+  },
+  "hybrid-keyword r3_hard": {
+   "diff": 0.5048076923076923,
+   "low": 0.4375,
+   "high": 0.5673076923076923
+  },
+  "hybrid neg_new_fire": {
+   "diff": 0.032036613272311214,
+   "low": 0.016018306636155607,
+   "high": 0.05034324942791762
+  },
+  "hybrid neg_new_fire_strategy": {
+   "diff": 0.002288329519450801,
+   "low": 0.0,
+   "high": 0.006864988558352402
+  }
+ },
+ "sample_misses": [
+  {
+   "q": "我的摄像头看直播时画面老是卡住，一卡一卡的，声音也不连贯，能帮我看看是怎么回事吗？",
+   "gold": "long-tail-json-C014",
+   "hybrid": [
+    "long-tail-json-C001",
+    "long-tail-MM-LT-022",
+    "long-tail-MM-LT-014"
+   ]
+  },
+  {
+   "q": "The live view from my camera keeps freezing and stuttering, and the audio cuts out too. Can you help me figure out why?",
+   "gold": "long-tail-json-C014",
+   "hybrid": []
+  },
+  {
+   "q": "扫地机现在吸力特别弱，几乎吸不起来东西，App 上显示风扇相关的错误，重启过一次也没用。",
+   "gold": "long-tail-json-R039",
+   "hybrid": [
+    "long-tail-json-R075",
+    "long-tail-json-R035",
+    "long-tail-json-R070"
+   ]
+  },
+  {
+   "q": "My robot vacuum has almost no suction now—it barely picks anything up. The app shows a fan-related error, and restarting it once didn't help.",
+   "gold": "long-tail-json-R039",
+   "hybrid": []
+  },
+  {
+   "q": "My base station keeps showing an error related to the wastewater or dust collection part, and the robot just stops after docking.",
+   "gold": "long-tail-json-R027",
+   "hybrid": []
+  },
+  {
+   "q": "扫地机走着走着轮子好像卡住了，原地不动，App 上提示轮子相关的错误，我看了下好像有头发缠着。",
+   "gold": "long-tail-json-R021",
+   "hybrid": [
+    "long-tail-json-R007"
+   ]
+  },
+  {
+   "q": "My robot's wheels seem to get stuck while it's cleaning—it just stops in place. The app shows a wheel-related error, and I see some hair wrapped around them.",
+   "gold": "long-tail-json-R021",
+   "hybrid": []
+  },
+  {
+   "q": "My robot stopped as soon as it started filling clean water, showed some error code on the screen and the task just ended. What's going on?",
+   "gold": "long-tail-bilingual-R077",
+   "hybrid": [
+    "long-tail-045"
+   ]
+  },
+  {
+   "q": "My S1 Pro stopped mid-clean with a message saying something's wrong with the sensor. I restarted it and it's still the same.",
+   "gold": "long-tail-bilingual-R079",
+   "hybrid": [
+    "long-tail-eval-002"
+   ]
+  },
+  {
+   "q": "我之前发过一张差不多的故障照片，那次按你们说的弄好了，这次能不能直接用上次那个办法？",
+   "gold": "long-tail-MM-LT-035",
+   "hybrid": []
+  },
+  {
+   "q": "I sent a similar photo of the problem before and your fix worked last time. Can I just use the same solution again this time?",
+   "gold": "long-tail-MM-LT-035",
+   "hybrid": []
+  },
+  {
+   "q": "The light on my device is blinking really fast. I took a few photos with my phone—can you tell how fast it's blinking from those?",
+   "gold": "long-tail-MM-LT-015",
+   "hybrid": []
+  },
+  {
+   "q": "At night the camera feed is really dark and I can barely see anything. Is something set up wrong?",
+   "gold": "long-tail-json-C004",
+   "hybrid": []
+  },
+  {
+   "q": "My robot vacuum throws a laser sensor error when it starts and won't move. I restarted it once but it's still happening.",
+   "gold": "long-tail-json-R040",
+   "hybrid": []
+  },
+  {
+   "q": "The base station keeps failing to fill with water, and it errors out whenever I start a mopping run.",
+   "gold": "long-tail-json-R002",
+   "hybrid": []
+  }
+ ],
+ "sample_new_fires": [
+  {
+   "q": "怎么把摄像头分享给家里人一起用？",
+   "pn": "T8170",
+   "hybrid": [
+    "long-tail-json-C001"
+   ]
+  },
+  {
+   "q": "吸奶器的充电盒有没有过充保护？充满了还一直插着，会不会把电池弄坏？",
+   "pn": "T8D04",
+   "hybrid": [
+    "long-tail-json-B004",
+    "long-tail-json-B017",
+    "long-tail-bilingual-QA005"
+   ]
+  },
+  {
+   "q": "hoe krijg ik de laatste melk uit het reservoir van mijn kolf?",
+   "pn": "T8D04",
+   "hybrid": [
+    "long-tail-json-B015",
+    "long-tail-json-B013"
+   ]
+  },
+  {
+   "q": "laser sensor cover stuck, error 4130, won't spring back when pressed down",
+   "pn": "T2353",
+   "hybrid": [
+    "long-tail-json-R015"
+   ]
+  },
+  {
+   "q": "The robot keeps going into the no-go zone I drew on the map and shows error 7010. Why isn't the zone working?",
+   "pn": "T2353",
+   "hybrid": [
+    "long-tail-json-R004"
+   ]
+  },
+  {
+   "q": "robot won't connect to wifi, is it the password? can I talk to a person",
+   "pn": "T2351",
+   "hybrid": [
+    "long-tail-040",
+    "long-tail-json-R046"
+   ]
+  },
+  {
+   "q": "拖地模式下滚筒拖布一直是干的，没有出水，是不是水泵坏了？",
+   "pn": "T2080",
+   "hybrid": [
+    "long-tail-MM-LT-030",
+    "long-tail-041"
+   ]
+  },
+  {
+   "q": "The robot keeps showing E52, saying the sensor is abnormal and the task ended. It still happens after a restart. Any fix",
+   "pn": "T2080",
+   "hybrid": [
+    "long-tail-bilingual-R079"
+   ]
+  },
+  {
+   "q": "planification échouée code 5015 batterie faible alors que chargée",
+   "pn": "T2280",
+   "hybrid": [
+    "long-tail-bilingual-QA005"
+   ]
+  },
+  {
+   "q": "Bonjour, la mise à jour du firmware de mon appareil échoue à chaque fois. J'ai pourtant respecté les conditions indiquée",
+   "pn": "T2352",
+   "hybrid": [
+    "long-tail-046"
+   ]
+  },
+  {
+   "q": "Nombre del producto: SoloCam S340\nNúmero de parte del producto: T8170\nNúmero de serie: \nTipo de problema: Issue\nDescripc",
+   "pn": "T8170",
+   "hybrid": [
+    "long-tail-json-C009",
+    "long-tail-json-C008"
+   ]
+  },
+  {
+   "q": "Product Name: SoloCam S340\nProduct PN: T8170\nProduct SN: \nProblem Type: Issue\nProblem Code: \nProblem Push: \nProblem Desc",
+   "pn": "T8170",
+   "hybrid": [
+    "long-tail-json-C012"
+   ]
+  },
+  {
+   "q": "Product Name: Omni E28\nProduct PN: T2353\nProduct SN: \nProblem Type: ERROR\nProblem Code: \nProblem Push: \nProblem Descript",
+   "pn": "T2352",
+   "hybrid": [
+    "long-tail-json-R013",
+    "long-tail-json-R012"
+   ]
+  },
+  {
+   "q": "Product Name: SoloCam S340\nProduct PN: T8170\nProduct SN: \nProblem Type: App usage issue\nProblem Code: \nProblem Push: \nPr",
+   "pn": "T8170",
+   "hybrid": [
+    "long-tail-json-C003"
+   ]
+  }
+ ]
+}

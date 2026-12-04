@@ -12,3 +12,13 @@ benchmark/output/
 
 # Owner-provided judging connection; included explicitly by the release packager.
 demo_api_config.json
+
+# Experiment model connection for evolution/; never committed.
+evolution/llm_config.json
+
+# macOS
+.DS_Store
+
+# RSI loop: model-call cache
+evolution/rsi/cache.sqlite
+.cache/

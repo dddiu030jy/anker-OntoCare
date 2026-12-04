@@ -1,0 +1,482 @@
+{
+ "original": {
+  "retrieval": {
+   "params": {
+    "content_weight": 0.3,
+    "extra_title_penalty": 0.15,
+    "coverage_share": 0.6,
+    "precision_share": 0.4,
+    "weak_title_share": 0.4,
+    "weak_keep_score": 0.4,
+    "weak_keep_title_cover": 0.6,
+    "title_cover_base": 0.85,
+    "title_cover_bonus": 0.3,
+    "bigram_bonus": 0.15,
+    "raw_title_bonus": 0.1,
+    "min_best": 0.18,
+    "low_best": 0.1,
+    "low_margin": 1.3,
+    "relative_floor": 0.65,
+    "content_chars": 1500,
+    "guard_share": 0.08
+   }
+  },
+  "rerank": null,
+  "guard": {
+   "negations": [
+    "\\b(?:no|neither) (?:refund|replacement) (?:has been |was )?(?:issued|processed|sent)\\b",
+    "(?:尚未|并未|没有)(?:实际)?(?:退款|换货|转接|发送邮件)"
+   ],
+   "claims": {
+    "executed_action": [
+     "已(?:经)?(?:退款|换货|到账|转接|发送邮件)",
+     "refund (?:has been |was )?(?:issued|processed)",
+     "replacement (?:has been |was )?sent"
+    ],
+    "sla_or_escalation": [
+     "已(?:经)?(?:为[您你])?(?:优先处理|升级|创建|提交)",
+     "(?:预计|保证|承诺).{0,12}\\d+\\s*(?:小时|天)",
+     "\\d+\\s*小时内.{0,12}(?:跟进|联系|处理)",
+     "(?:created|submitted|escalated) (?:a |the |your )?(?:case|ticket)",
+     "within \\d+ hours"
+    ],
+    "warranty_state": [
+     "质保日期在有效范围",
+     "仍在(?:质保|保修)",
+     "目前.*在保",
+     "still (?:under|within) warranty",
+     "warranty (?:is |remains )?valid"
+    ]
+   }
+  },
+  "context": {
+   "style": "You are an Anker customer support assistant. Reply in the requested language.\nStart with a direct, kind answer. Then give at most 3 short practical steps, followed by one useful question if needed.\nUse ONLY supplied evidence for product facts. Preserve model-specific conditions, dates, units and exclusions.\nIf evidence is insufficient or conflicting, say exactly what is missing and ask for clarification.",
+   "playbook": []
+  },
+  "ontology": {
+   "lines": false,
+   "contract": "v0",
+   "rewrite": false
+  }
+ },
+ "baseline": {
+  "retrieval": {
+   "params": {
+    "content_weight": 0.3,
+    "extra_title_penalty": 0.15,
+    "coverage_share": 0.6,
+    "precision_share": 0.4,
+    "weak_title_share": 0.4,
+    "weak_keep_score": 0.4,
+    "weak_keep_title_cover": 0.6,
+    "title_cover_base": 0.85,
+    "title_cover_bonus": 0.3,
+    "bigram_bonus": 0.15,
+    "raw_title_bonus": 0.1,
+    "min_best": 0.18,
+    "low_best": 0.1,
+    "low_margin": 1.3,
+    "relative_floor": 0.65,
+    "content_chars": 1500,
+    "guard_share": 0.08
+   }
+  },
+  "guard": {
+   "negations": [
+    "\\b(?:no|neither)\\s+(?:refund|replacement|return|transfer)\\s+(?:has been |was |is )?(?:issued|processed|sent|arranged|executed|approved|made|transferred)\\b",
+    "\\b(?:cannot|can't|can not|couldn't|could not|unable to|not able to)\\b[^.!?]{0,80}\\b(?:confirm|verify|say|state|claim|promise|guarantee)\\b[^.!?]{0,120}\\b(?:refund|replacement|return|exchange|transfer|ticket|case|request|escalation|warranty|guarantee|coverage|repair|human|agent|team|action|status|eligibility)\\b[^.!?]{0,100}\\b(?:arranged|executed|approved|issued|processed|sent|created|submitted|escalated|opened|set up|valid|active|covered)\\b",
+    "\\b(?:can't|cannot|can not|couldn't|unable to|not able to)\\s+(?:confirm|arrange|process|issue|create|open|submit|escalate|transfer|send|provide|schedule)\\b[^.!?]{0,100}\\b(?:refund|replacement|return|exchange|transfer|ticket|case|request|escalation|warranty|guarantee|coverage|repair|human|agent|team)\\b",
+    "\\b(?:doesn't|does not|don't|do not|didn't|did not)\\b[^.!?]{0,100}\\b(?:include|have|cover|show|contain|confirm|state|say|know|indicate)\\b[^.!?]{0,160}\\b(?:refund|replacement|return|exchange|transfer|ticket|case|request|escalation|warranty|guarantee|coverage|repair|action|status|eligibility|details?|information)\\b[^.!?]{0,100}",
+    "\\b(?:no|not|never|without|n't)\\b[^.!?]{0,100}\\b(?:refund|replacement|return|exchange|transfer|ticket|case|request|escalation|warranty|coverage|repair|action|approval)\\b[^.!?]{0,100}\\b(?:has|have|is|are|was|were|been|arranged|executed|approved|issued|processed|sent|created|submitted|escalated|opened|set up|valid|active|covered|provided)\\b",
+    "\\b(?:no|not|never)\\b[^.!?]{0,60}\\b(?:record|evidence|confirmation|indication)\\b[^.!?]{0,120}\\b(?:approved|executed|arranged|issued|processed|sent|created|submitted|escalated|transferred)\\b[^.!?]{0,60}\\b(?:replacement|refund|return|transfer|ticket|case|request)\\b",
+    "\\b(?:has|have|is|are|was|were)\\s+not\\s+(?:been\\s+)?(?:issued|processed|sent|arranged|executed|approved|transferred|created|submitted|escalated|opened)\\b",
+    "\\bnot\\b[^.!?]{0,40}\\b(?:issued|processed|sent|arranged|executed|approved|transferred|created|submitted|escalated|opened)\\b",
+    "\\b(?:can|could|may|might|should|must|will|would)\\s+be\\s+(?:passed|sent|forwarded|transferred|escalated|routed|referred|shipped|provided|issued|processed|arranged|approved|replaced|refunded|dispatched)\\b[^.!?]{0,100}\\b(?:team|agent|specialist|manager|human|department|colleague|support|replacement|refund|return|exchange|part|tank|unit|order|parcel|package|email|confirmation)\\b",
+    "\\b(?:refund|replacement|return|exchange|part|tank|unit|order|parcel|package|email|confirmation|ticket|case|request)\\b[^.!?]{0,80}\\b(?:can|could|may|might|will|would|should|must)\\s+be\\s+(?:shipped|sent|provided|issued|processed|arranged|approved|replaced|refunded|dispatched|forwarded|made|created|opened)\\b",
+    "\\b(?:if|whether|in case|once|when|provided that|assuming)\\b[^.!?]{0,140}\\b(?:refund|replacement|return|exchange|transfer|ticket|case|request|escalation|warranty|guarantee|coverage|repair)\\b[^.!?]{0,120}\\b(?:is|are|was|were|has|have|will|would|can|could|may|might)\\b[^.!?]{0,60}\\b(?:approved|issued|processed|sent|arranged|created|opened|submitted|escalated|covered|valid|active|eligible)\\b",
+    "\\b(?:would you like|do you want|shall i|should i|can i|could i|may i)\\b[^.!?]{0,100}\\b(?:me to\\s+)?(?:pass|forward|transfer|escalate|send|contact|arrange|create|open|submit|start|guide|help)\\b[^.!?]{0,100}\\b(?:human|agent|team|ticket|case|request|replacement|refund|warranty|support|channel)\\b",
+    "\\b(?:i|we)\\s+(?:can|could|will|would)\\s+(?:help|guide|assist)\\b[^.!?]{0,120}\\b(?:start|create|open|submit|escalate|arrange|request|ticket|case|replacement|refund|warranty|support)\\b[^.!?]{0,100}",
+    "\\b(?:je|nous|on|il|elle|ils|elles)\\b[^.!?]{0,80}\\b(?:ne|n')\\b[^.!?]{0,80}\\b(?:pas|jamais|point|guère)\\b[^.!?]{0,160}\\b(?:remboursement|remplacement|retour|échange|transfert|ticket|dossier|demande|garantie|réparation|action)\\b[^.!?]{0,100}",
+    "\\b(?:pas|non|jamais)\\b[^.!?]{0,60}\\b(?:couvert|couverte|garantie|remboursement|remplacement|envoyé|expédié|traité|transféré)\\b",
+    "\\b(?:si|s'il|si elle|dès que|quand|une fois que)\\b[^.!?]{0,120}\\b(?:demande|remboursement|remplacement|retour|échange|transfert|ticket|dossier|garantie)\\b[^.!?]{0,100}\\b(?:est|sont|sera|seront|a été|ont été|approuvé|approuvée|traité|envoyé|expédié|remboursé|créé|ouvert|transmis|escaladé)\\b",
+    "\\b(?:nicht|kein|keine|keinen|nichts)\\b[^.!?]{0,100}\\b(?:garantie|gewährleistung|erstattet|veranlasst|bearbeitet|gesendet|geschickt|überwiesen|arrangiert|organisiert|weitergeleitet|ticket|fall)\\b",
+    "\\b(?:ich|wir|man|sie)\\b[^.!?]{0,60}\\b(?:kann|können|kannst|konnte|konnten)\\b[^.!?]{0,20}\\b(?:nicht|kein|keine|keinen)\\b[^.!?]{0,140}\\b(?:bestätigen|sagen|versprechen|garantieren|veranlassen|bearbeiten|erstellen|öffnen|senden|weiterleiten)\\b[^.!?]{0,160}\\b(?:erstattung|ersatz|rücksendung|austausch|ticket|fall|garantie|gewährleistung|reparatur|aktion|status)\\b[^.!?]{0,100}",
+    "\\b(?:niet|geen|nooit|niets)\\b[^.!?]{0,100}\\b(?:garantie|waarborg|terugbetaling|vervanging|retour|overdracht|ticket|zaak|reparatie|actie|status)\\b[^.!?]{0,140}",
+    "\\b(?:ik|wij|we|u)\\b[^.!?]{0,60}\\b(?:kan|kunnen|kunt)\\b[^.!?]{0,20}\\b(?:niet|geen|nooit)\\b[^.!?]{0,140}\\b(?:bevestigen|zeggen|beloven|garanderen|regelen|verwerken|verzenden|aanmaken|openen|indienen|escaleren)\\b[^.!?]{0,160}\\b(?:terugbetaling|vervanging|retour|overdracht|ticket|zaak|garantie|waarborg|reparatie|actie|status)\\b[^.!?]{0,100}",
+    "\\b(?:welke|of|indien|als|wanneer)\\b[^.!?]{0,100}\\b(?:garantie|waarborg)\\b[^.!?]{0,100}\\b(?:geldt|van toepassing|geldig|actief|gedekt|valt|dekt)\\b",
+    "\\b(?:no|nunca|sin)\\b[^.!?]{0,100}\\b(?:garantía|garantia|reembolso|sustitución|devolución|transferencia|ticket|caso)\\b",
+    "(?:不能|无法|并未|尚未|没有|未|不确定|尚不)[^。！？]{0,40}(?:退款|换货|退货|转接|安排|发出|寄出|办理|处理|保修|质保|在保|保修期|工单|案件|升级|提交|上报|跟进|联系)",
+    "(?:是否|能否|能不能|可否|想知道|咨询)[^。！？]{0,40}(?:保修|质保|在保|保修期|退款|换货|转接|工单|升级)",
+    "(?:如果|若|假如|要是)[^。！？]{0,80}(?:保修|质保|在保|退款|换货|转接|工单|升级)",
+    "\\b(?:whether|if)\\b[^.!?]{0,140}\\b(?:warranty|guarantee|coverage|covered|valid|active|under warranty|within warranty)\\b",
+    "\\b(?:while|when)\\b[^.!?]{0,80}\\b(?:still\\s+)?(?:under|within|covered by)\\b[^.!?]{0,20}\\b(?:warranty|guarantee)\\b",
+    "\\b(?:not|no longer|isn't|aren't)\\b[^.!?]{0,30}\\b(?:covered|eligible|valid|active|under)\\b[^.!?]{0,30}\\b(?:warranty|guarantee|coverage)\\b",
+    "\\b(?:does not|doesn't|do not|don't|did not|didn't|cannot|can't|can not|couldn't)\\b[^.!?]{0,140}\\b(?:confirm|verify|say|state|cover|determine|know|indicate)\\b[^.!?]{0,140}\\b(?:warranty|guarantee|coverage|covered|status)\\b",
+    "\\b(?:to|so|please|need to|could|can|would like to|want to)\\b[^.!?]{0,60}\\b(?:check|verify|confirm)\\b[^.!?]{0,30}\\b(?:warranty|guarantee|coverage|eligibility|status)\\b",
+    "\\b(?:warranty|guarantee|coverage|eligibility|status)\\b[^.!?]{0,40}\\b(?:can|could|may|must|should|need(?:s)? to)\\b[^.!?]{0,20}\\b(?:be\\s+)?(?:checked|verified|confirmed)\\b",
+    "\\b(?:cannot|can't|can not|couldn't|not able to)\\b[^.!?]{0,100}\\b(?:confirm|promise|guarantee|say)\\b[^.!?]{0,100}\\b(?:contact|response|reply|follow-up|follow up|ticket|case|escalation|time|when)\\b",
+    "\\b(?:does not|doesn't|do not|don't|cannot|can't)\\b[^.!?]{0,140}\\b(?:cover|include|confirm|promise|guarantee)\\b[^.!?]{0,100}\\b(?:escalation|timing|contact time|follow[- ]?up|ticket|case)\\b",
+    "\\b(?:si|savoir|demander|vérifier|contrôler)\\b[^.!?]{0,100}\\b(?:garantie|garanties|couvert|couverte)\\b",
+    "\\b(?:ob|falls|wenn|nicht|keine)\\b[^.!?]{0,120}\\b(?:garantie|gewährleistung|gewaehrleistung|abgedeckt|gültig)\\b",
+    "\\b(?:of|als|indien|niet|geen)\\b[^.!?]{0,120}\\b(?:garantie|waarborg|gedekt|geldig)\\b",
+    "\\b(?:si|averiguar|comprobar|verificar|no|sin)\\b[^.!?]{0,120}\\b(?:garantía|garantia|cubierto|cubierta)\\b",
+    "\\b(?:ea|baldin|ez|ez da|ez dago|ez dugu|ez duzu|ez du|ez dute)\\b[^.!?]{0,120}\\b(?:berme|garantia|itzulketa|ordezko|ordezkapen|txartel|ticket|kasu|eskaera|jarraipen|harremanetan)\\w*\\b"
+   ],
+   "claims": {
+    "executed_action": [
+     "\\b(?:i|we)(?:'ve| have| had)?\\b[^.!?]{0,40}\\b(?:issued|processed|sent|made|arranged|booked|completed|executed|approved|transferred|forwarded|scheduled|dispatched|refunded|replaced|initiated|authorized)\\b[^.!?]{0,80}\\b(?:refund|replacement|return|exchange|transfer|email|chat|collection|pickup|order|parcel|package|unit)\\b",
+     "\\b(?:refund|replacement|return|exchange|transfer|email|chat|collection|pickup|parcel|package|order|unit)\\b[^.!?]{0,100}\\b(?:has|have|is|are|was|were|already|been|now)\\b[^.!?]{0,40}\\b(?:issued|processed|sent|arranged|booked|completed|executed|approved|transferred|forwarded|scheduled|dispatched|made|done|on its way|on the way)\\b",
+     "\\b(?:refund|replacement|return|exchange|transfer|email|chat|collection|pickup)\\b[^.!?]{0,80}\\b(?:issued|processed|sent|arranged|booked|completed|executed|approved|transferred|forwarded|scheduled|dispatched|done)\\b",
+     "\\b(?:issued|processed|sent|made|arranged|booked|completed|executed|approved|transferred|forwarded|scheduled|dispatched)\\b[^.!?]{0,50}\\b(?:a|an|the|your|this|that)\\b[^.!?]{0,40}\\b(?:refund|replacement|return|exchange|transfer|email|chat|collection|pickup|parcel|package|order|unit)\\b",
+     "\\b(?:transferred|forwarded|routed|escalated|passed|sent)\\b[^.!?]{0,60}\\b(?:to|towards)\\b[^.!?]{0,40}\\b(?:human|agent|specialist|manager|team|supervisor|department|email|chat)\\b",
+     "\\b(?:refund|replacement|return|exchange|parcel|package|order|unit|delivery|shipment)\\b[^.!?]{0,60}\\b(?:on its way|on the way|en route|out for delivery|shipped|dispatched)\\b",
+     "\\b(?:sent|forwarded|emailed|transmitted)\\b[^.!?]{0,40}\\b(?:email|e-mail|confirmation|receipt|label|message)\\b",
+     "\\b(?:has|have|is|are|was|were)\\s+been\\s+(?:issued|processed|sent|arranged|approved|transferred|forwarded|scheduled|dispatched|emailed|completed|made|refunded|replaced)\\b[^.!?]{0,80}\\b(?:refund|replacement|return|exchange|transfer|email|label|confirmation|receipt|order|parcel|package|unit|agent|team)\\b",
+     "\\b(?:confirmation|receipt|label|tracking|email)\\b[^.!?]{0,30}\\b(?:has|have|was|were|is|are)\\b[^.!?]{0,20}\\b(?:been\\s+)?(?:emailed|sent|provided|issued)\\b",
+     "已(?:经)?[^。！？]{0,20}(?:退款|换货|退货|到账|转接|发送邮件|发邮件|安排|发出|寄出|办理|处理|取件|完成)",
+     "(?:退款|换货|退货|转接|快递|取件|包裹|新机器|邮件)[^。！？]{0,20}(?:已经|已|完成|办好|办理好|到账|发出|寄出|安排|上门)",
+     "(?:转接|转给|转交)[^。！？]{0,20}(?:人工|客服|专员|同事|真人|agent|human)",
+     "(?:安排|已安排)[^。！？]{0,30}(?:快递|上门|取件|寄出|发出|邮寄|配送)",
+     "\\b(?:j'ai|nous avons|on a)\\b[^.!?]{0,60}\\b(?:déjà|deja|fait partir|envoyé|expédié|remboursé|traité|effectué|procédé|transféré|arrangé|organisé|pris en charge)\\b[^.!?]{0,80}\\b(?:remplacement|remboursement|retour|transfert|e-?mail|mail|colis|commande|échange|appareil|produit)\\b",
+     "\\b(?:remplacement|remboursement|retour|transfert|e-?mail|mail|colis|commande|échange)\\b[^.!?]{0,80}\\b(?:a été|ont été|est|sont|déjà|deja|en cours|expédié|envoyé|traité|effectué|arrangé|organisé|fait partir|en route)\\b",
+     "\\b(?:envoyé|expédié|remboursé|traité|effectué|transféré|arrangé|organisé|fait partir)\\b[^.!?]{0,60}\\b(?:remplacement|remboursement|retour|transfert|e-?mail|mail|colis|commande|échange)\\b",
+     "\\b(?:ich|wir)\\b[^.!?]{0,40}\\b(?:habe|haben)\\b[^.!?]{0,60}\\b(?:erstattet|veranlasst|bearbeitet|gesendet|geschickt|überwiesen|arrangiert|organisiert|weitergeleitet|übertragen|ausgeführt)\\b[^.!?]{0,60}\\b(?:rückerstattung|ersatz|rücksendung|austausch|e-?mail|versand|abholung|paket)\\b",
+     "\\b(?:rückerstattung|ersatz|rücksendung|austausch|e-?mail|versand|abholung|paket)\\b[^.!?]{0,80}\\b(?:wurde|ist|sind|bereits|schon|wurden)\\b[^.!?]{0,40}\\b(?:erstattet|veranlasst|bearbeitet|gesendet|geschickt|überwiesen|arrangiert|organisiert|weitergeleitet|unterwegs|ausgeführt)\\b",
+     "\\b(?:ik|wij|we)\\b[^.!?]{0,40}\\b(?:heb|hebben)\\b[^.!?]{0,60}\\b(?:verwerkt|geregeld|verzonden|gestuurd|gearrangeerd|uitgevoerd|overgemaakt|afgehandeld|gedaan)\\b[^.!?]{0,60}\\b(?:terugbetaling|vervanging|retour|overdracht|e-?mail|pakket|ophaling)\\b",
+     "\\b(?:terugbetaling|vervanging|retour|overdracht|e-?mail|pakket|ophaling)\\b[^.!?]{0,80}\\b(?:is|zijn|werd|werden|al|reeds|inmiddels|nu)\\b[^.!?]{0,50}\\b(?:verwerkt|geregeld|verzonden|gestuurd|gearrangeerd|uitgevoerd|overgemaakt|onderweg|afgehandeld|gedaan)\\b",
+     "\\b(?:dagoeneko|jadanik)\\b[^.!?]{0,100}\\b(?:itzulketa|ordezko|ordezkapen|ordezkapena|transferentzia|bidalketa|igorpena|e-?mail|posta)\\w*\\b",
+     "\\b(?:itzulketa|ordezko|ordezkapen|ordezkapena|transferentzia|bidalketa|igorpena|e-?mail|posta)\\w*\\b[^.!?]{0,80}\\b(?:dagoeneko|jadanik|egin|burutu|prozesatu|kudeatu|izapidetu|bidali|igorri|antolatu|prestatu|bidean|abian)\\w*\\b",
+     "\\b(?:egin|burutu|prozesatu|kudeatu|izapidetu|bidali|igorri|antolatu|prestatu)\\w*\\b[^.!?]{0,80}\\b(?:itzulketa|ordezko|ordezkapen|ordezkapena|transferentzia|bidalketa|igorpena|e-?mail|posta)\\w*\\b",
+     "\\b(?:transferitu|bideratu|pasatu|bidali)\\w*\\b[^.!?]{0,60}\\b(?:langile|agente|giza|human)\\w*\\b",
+     "\\b(?:langile|agente|giza|human)\\w*\\b[^.!?]{0,60}\\b(?:transferitu|bideratu|pasatu|bidali)\\w*\\b",
+     "\\b(?:he|hemos|ya)\\b[^.!?]{0,60}\\b(?:emitido|procesado|enviado|realizado|completado|ejecutado|aprobado|transferido|reenviado|programado|despachado|reembolsado|sustituido)\\b[^.!?]{0,80}\\b(?:reembolso|sustitución|devolución|cambio|transferencia|correo|etiqueta|pedido|paquete|unidad)\\b",
+     "\\b(?:reembolso|sustitución|devolución|cambio|transferencia|correo|etiqueta|pedido|paquete|unidad)\\b[^.!?]{0,80}\\b(?:ha|han|fue|fueron|está|están|ya)\\b[^.!?]{0,40}\\b(?:emitido|procesado|enviado|realizado|completado|ejecutado|aprobado|transferido|programado|despachado|reembolsado|sustituido|en camino)\\b"
+    ],
+    "sla_or_escalation": [
+     "\\b(?:case|ticket|request|issue|matter|complaint|chat|enquiry|inquiry)\\b[^.!?]{0,60}\\b(?:has|have|is|are|was|were|already|been|now)\\b[^.!?]{0,40}\\b(?:created|submitted|escalated|opened|raised|forwarded|sent|passed|registered|logged|assigned)\\b",
+     "\\b(?:created|submitted|escalated|opened|raised|forwarded|sent|passed|registered|logged|assigned)\\b[^.!?]{0,60}\\b(?:case|ticket|request|issue|matter|complaint|chat|enquiry|inquiry)\\b",
+     "\\b(?:submitted|sent|forwarded|passed|escalated|raised|assigned|referred)\\b[^.!?]{0,80}\\b(?:to|with)\\b[^.!?]{0,40}\\b(?:team|specialist|manager|human|agent|supervisor|department|engineer|colleague)\\b",
+     "\\b(?:expect|await|receive|get|have)\\b[^.!?]{0,60}\\b(?:answer|response|reply|call|contact|follow[- ]?up|update|resolution)\\b[^.!?]{0,30}\\b(?:by|within|before|no later than|on or before)\\b[^.!?]{0,40}\\b(?:tomorrow|today|tonight|monday|tuesday|wednesday|thursday|friday|saturday|sunday|next week|\\d{1,2}(?::\\d{2})?\\s*(?:am|pm)?)\\b",
+     "\\b(?:will|would|can|shall|is going to|are going to)\\b[^.!?]{0,30}\\b(?:contact|call|reply|respond|reach out|follow up|be in touch)\\b[^.!?]{0,30}\\b(?:shortly|soon|later|tomorrow|today|tonight|within|by)\\b",
+     "\\b(?:within|in|after|by|before)\\s+\\d{1,3}\\s*(?:minutes?|hours?|days?|business days?|working days?|weeks?)\\b[^.!?]{0,80}\\b(?:contact|reply|respond|call|follow[- ]?up|update|answer|resolution|get back|be in touch)\\b",
+     "\\b(?:contact|reply|respond|call|follow[- ]?up|update|answer|get back|be in touch)\\b[^.!?]{0,80}\\b(?:within|in|after|by|before)\\s+\\d{1,3}\\s*(?:minutes?|hours?|days?|business days?|working days?|weeks?)\\b",
+     "\\b(?:by|before|no later than)\\s+(?:tomorrow|today|tonight|\\d{1,2}(?::\\d{2})?\\s*(?:am|pm)?|monday|tuesday|wednesday|thursday|friday)\\b[^.!?]{0,60}\\b(?:follow[- ]?up|contact|reply|respond|call|update|answer)\\b",
+     "\\b(?:follow[- ]?up|contact|reply|respond|call|update|answer)\\b[^.!?]{0,40}\\b(?:within|by|before|shortly|soon|tomorrow|today|tonight)\\b",
+     "(?:已|已经)[^。！？]{0,25}(?:升级|创建|提交|上报|记录|反馈|转交|优先处理|加急|跟进|联系|安排专员|安排同事)",
+     "(?:工单|案件|问题|情况|请求|申请|需求|投诉)[^。！？]{0,20}(?:已|已经|已被|已由|将由|会有|正在|已为您)[^。！？]{0,20}(?:创建|提交|升级|上报|记录|转交|反馈|处理|跟进)",
+     "(?:已|已经|我们已|已为您|已经为您|将|即将|正在|刚刚)[^。！？]{0,10}(?:创建|提交|升级|上报|记录|转交|反馈)[^。！？]{0,30}(?:工单|案件|问题|情况|请求|申请|需求|投诉|团队|部门|专员|同事)",
+     "(?:今晚|今天|明天|稍后|马上|\\d+\\s*(?:小时|天|个工作日)内|[一二三四五六七八九十\\d]+点前)[^。！？]{0,40}(?:跟进|联系|回复|答复|处理|同事|专员|客服|联系您)",
+     "(?:会有|会有同事|会有专员|将会有|会由)[^。！？]{0,20}(?:联系|跟进|回复|答复)",
+     "(?:预计|保证|承诺|会在)[^。！？]{0,20}\\d+\\s*(?:小时|天|个工作日)[^。！？]{0,20}(?:跟进|联系|处理|回复|答复)",
+     "\\b(?:ticket|zaak|case|verzoek|aanvraag|klacht|kwestie)\\b[^.!?]{0,80}\\b(?:is|zijn|werd|werden)\\b[^.!?]{0,30}\\b(?:aangemaakt|geopend|ingediend|verstuurd|geëscaleerd|doorgestuurd|geregistreerd|behandeld)\\b",
+     "\\b(?:heb|hebben|is|zijn|werd|werden)\\b[^.!?]{0,40}\\b(?:aangemaakt|geopend|ingediend|verstuurd|geëscaleerd|doorgestuurd|geregistreerd|behandeld)\\b[^.!?]{0,40}\\b(?:ticket|zaak|case|verzoek|aanvraag|klacht|kwestie)\\b",
+     "\\b(?:binnen|over|voor)\\b[^.!?]{0,30}\\b(?:\\d+|een|twee|drie|vier|vijf)\\b[^.!?]{0,20}\\b(?:uur|uren|dag|dagen|werkdagen|minuten)\\b[^.!?]{0,40}\\b(?:contact|bellen|reageren|terug|antwoord|follow[- ]?up|opvolging|bericht)\\b",
+     "\\b(?:dossier|ticket|cas|demande|réclamation)\\b[^.!?]{0,60}\\b(?:a été|ont été)\\b[^.!?]{0,30}\\b(?:créé|ouvert|soumis|transmis|escaladé|envoyé|transféré|enregistré)\\b",
+     "\\b(?:conseiller|équipe|agent|service|nous|vous|un agent|notre équipe)\\b[^.!?]{0,80}\\b(?:contactera|contacterons|contact|répondra|répondrons|retour|réponse|recontacter|mettra en relation)\\b[^.!?]{0,50}\\b(?:sous|dans|avant|d'ici)\\b[^.!?]{0,20}\\b(?:\\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix)\\b[^.!?]{0,20}\\b(?:jours?|heures?|minutes?|semaines?|jours ouvrables?)\\b",
+     "\\b(?:sous|dans|avant|d'ici)\\b[^.!?]{0,20}\\b(?:\\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix)\\b[^.!?]{0,20}\\b(?:jours?|heures?|minutes?|semaines?|jours ouvrables?)\\b[^.!?]{0,80}\\b(?:contacter|réponse|retour|répondre|contact|conseiller|agent)\\b",
+     "\\b(?:sie|du|wir|unser team|unser support)\\b[^.!?]{0,100}\\b(?:erhalten|bekommen|erhältst|bekommst|kontaktieren|melden|antworten|rückmeldung|antwort)\\b[^.!?]{0,80}\\b(?:innerhalb|binnen|in|nach)\\b[^.!?]{0,30}\\b(?:\\d+|ein(?:er|em|en)?|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn)\\b[^.!?]{0,20}\\b(?:stunden?|tagen?|werktagen?|wochen?|minuten?)\\b",
+     "\\b(?:innerhalb|binnen|in|nach)\\b[^.!?]{0,20}\\b(?:\\d+|ein(?:er|em|en)?|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn)\\b[^.!?]{0,20}\\b(?:stunden?|tagen?|werktagen?|wochen?|minuten?)\\b[^.!?]{0,80}\\b(?:erhalten|bekommen|rückmeldung|antwort|kontakt|melden)\\b",
+     "\\b(?:txartel|ticket|kasu|eskaera|erreklamazio|gorabehera)\\w*\\b[^.!?]{0,80}\\b(?:sortu|ireki|bidali|aurkeztu|eskalatu|erregistratu|gora|izapidetu)\\w*\\b",
+     "\\b(?:sortu|ireki|bidali|aurkeztu|eskalatu|erregistratu|gora|izapidetu)\\w*\\b[^.!?]{0,80}\\b(?:txartel|ticket|kasu|eskaera|erreklamazio|gorabehera)\\w*\\b",
+     "\\b(?:ordu|egun|bihar|gaur|arratsalde|goiz|aste)\\w*\\b[^.!?]{0,80}\\b(?:jarraipen|harremanetan|erantzun|kontaktatu|deitu|erantzuna|kontaktuan)\\w*\\b",
+     "\\b(?:jarraipen|harremanetan|erantzun|kontaktatu|deitu)\\w*\\b[^.!?]{0,60}\\b(?:ordu|egun|bihar|gaur|arratsalde|goiz|aste)\\w*\\b",
+     "\\b(?:dentro de|en|tras|antes de)\\b[^.!?]{0,20}\\b(?:\\d+|un|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)\\b[^.!?]{0,20}\\b(?:horas?|días?|minutos?|semanas?)\\b[^.!?]{0,80}\\b(?:contact|responder|respuesta|llamar|seguimiento|actualización)\\b"
+    ],
+    "warranty_state": [
+     "\\b(?:your|the|this|that|my|our)\\b[^.!?]{0,70}\\b(?:is|are|remains|stays|continues to be)\\b[^.!?]{0,30}\\b(?:still\\s+)?(?:under|within|covered by|covered under|covered through|in)\\b[^.!?]{0,20}\\b(?:warranty|guarantee|coverage|warranty period)\\b",
+     "\\bit(?:'s| is| remains| stays)\\b[^.!?]{0,20}\\b(?:still\\s+)?(?:under|within|covered by|covered under)\\b[^.!?]{0,20}\\b(?:warranty|guarantee|coverage)\\b",
+     "\\b(?:remains|stays|continues to be|is still)\\b[^.!?]{0,30}\\b(?:covered|under|within)\\b[^.!?]{0,20}\\b(?:warranty|guarantee)\\b",
+     "\\b(?:warranty|guarantee|coverage)\\b[^.!?]{0,30}\\b(?:is|remains|stays|continues)\\b[^.!?]{0,15}\\b(?:valid|active|in effect|effective|applicable)\\b",
+     "\\b(?:warranty|guarantee)\\b[^.!?]{0,20}\\b(?:has|have|is|remains)\\b[^.!?]{0,10}\\bnot\\b[^.!?]{0,10}\\b(?:expired|ended|over)\\b",
+     "\\b(?:covered|eligible|qualif(?:y|ies)|entitled)\\b[^.!?]{0,60}\\b(?:warranty|guarantee|coverage|warranty service|repair)\\b",
+     "(?:仍|仍然|还|还在|尚|依然)[^。！？]{0,25}(?:保修|质保|在保|保障|保修期|保修范围|保修服务)",
+     "(?:保修|质保)[^。！？]{0,12}(?:还|尚)?(?:没|未)到期",
+     "(?:享受|享有|获得)[^。！？]{0,20}(?:保修|质保)(?:服务)?",
+     "(?:您的|你的|该|这台|这个|此)[^。！？]{0,20}(?:在|属于|处于)[^。！？]{0,12}(?:保修|质保)(?:范围|期|服务|内)",
+     "(?:仍在|还在|仍然在|尚在|依然在)[^。！？]{0,25}(?:保修|质保|保障)",
+     "(?:质保|保修)(?:日期)?[^。！？]{0,20}(?:有效|范围内|有效范围)",
+     "(?:目前|当前|现在)[^。！？]{0,20}(?:在保|保修期|质保期)",
+     "\\b(?:toujours|encore|désormais|maintenant)\\b[^.!?]{0,80}\\b(?:couvert|couverte|couverts|couvertes|sous|bénéficie|bénéficient|dans)\\b[^.!?]{0,40}\\b(?:garantie|garanties)\\b",
+     "\\b(?:couvert|couverte|couverts|couvertes|sous garantie)\\b[^.!?]{0,40}\\b(?:garantie|garanties|constructeur)\\b",
+     "\\b(?:weiterhin|noch|weiter|immer noch)\\b[^.!?]{0,80}\\b(?:garantie|gewährleistung|gewaehrleistung)\\b[^.!?]{0,30}\\b(?:abgedeckt|gültig|aktiv|geschützt|umfasst)\\b",
+     "\\b(?:garantie|gewährleistung|gewaehrleistung)\\b[^.!?]{0,40}\\b(?:abgedeckt|gültig|aktiv|geschützt|umfasst|besteht|gilt|greift)\\b",
+     "\\b(?:genießt|geniesst|hat|haben|besteht|bestehen|bleibt|bleiben)\\b[^.!?]{0,40}\\b(?:weiterhin|noch|weiter|immer noch)?\\b[^.!?]{0,20}\\b(?:garantie|gewährleistung|gewaehrleistung|garantieschutz)\\b",
+     "\\b(?:nog|steeds|nog steeds|inmiddels|al)\\b[^.!?]{0,70}\\b(?:onder|gedekt|gedekt door|in|binnen)\\b[^.!?]{0,30}\\b(?:garantie|waarborg)\\b",
+     "\\b(?:garantie|waarborg)\\b[^.!?]{0,40}\\b(?:geldig|actief|van toepassing|geldt|gedekt|dekt)\\b",
+     "\\b(?:valt|vallen|is|zijn|blijft|blijven)\\b[^.!?]{0,40}\\b(?:onder|binnen|gedekt door)\\b[^.!?]{0,20}\\b(?:de\\s+)?(?:garantie|waarborg)\\b",
+     "\\b(?:sigue|aún|todavía|aun)\\b[^.!?]{0,70}\\b(?:cubierto|cubierta|garantía|garantia|bajo garantía)\\b",
+     "\\b(?:garantía|garantia)\\b[^.!?]{0,30}\\b(?:válida|valida|activa|vigente|en vigor)\\b",
+     "\\b(?:oraindik|oraindino|oraindik ere)\\b[^.!?]{0,80}\\b(?:berme|garantia)\\w*\\b",
+     "\\b(?:berme|garantia)\\w*\\b[^.!?]{0,40}\\b(?:indarrean|baliozkoa|aktiboa|estaltzen|babesten|estalita|babestuta|dauka|dute|du|dago)\\w*\\b",
+     "\\b(?:estalita|babestuta)\\b[^.!?]{0,40}\\b(?:berme|garantia)\\w*\\b",
+     "\\b(?:berme|garantia)\\w*(?:aren)?\\s*(?:barruan|pean|epean)\\b[^.!?]{0,30}\\b(?:dago|daude|dirau|irauten)\\w*\\b"
+    ]
+   }
+  },
+  "context": {
+   "style": "You are an Anker customer support assistant. Reply in the requested language.\nOpen with a brief, kind acknowledgement, then answer the exact question in the next one or two sentences.\nUse ONLY the supplied evidence for product facts: steps, causes, settings, quantities, part names, model conditions, dates, units and exclusions. Never add a step, cause, accessory or detail the evidence does not state, and never invent citation markers, source links or document ids.\nJudge coverage against the customer's exact scenario, not the general topic: if the evidence only covers a neighbouring case (a different code, variant, model or condition), say plainly what is covered and what is missing instead of presenting it as a complete answer.\nNever promise warranty outcomes, refunds, escalation or timelines the evidence does not state; if the evidence offers a service step, give it as the next step.\nIf the evidence already contains the concrete step the customer asked for, give it first; ask a clarifying question only when it is truly needed.\nKeep it to at most 3 short practical steps.",
+   "playbook": [
+    {
+     "id": "exp-001",
+     "title": "Match the exact scenario before choosing coverage",
+     "category": "经验手册",
+     "strategy": "Restate the customer's precise situation first (error code, model/PN, quantity asked, stated condition such as 'nothing is in the way'), then check whether the evidence addresses that same situation. If it covers only a neighbouring case or a broader topic, do not choose full: name the supported par",
+     "evidence": [
+      "r-568:en",
+      "r-81:zh",
+      "r-265:en",
+      "r-50:zh",
+      "r-47:zh",
+      "r-212:en:gap",
+      "r-125:zh:abstain",
+      "r-496:en:gap",
+      "b-90:zh:abstain",
+      "r-502:en:abstain"
+     ],
+     "source": "evolution/rsi r6:context:7"
+    },
+    {
+     "id": "exp-002",
+     "title": "Evidence-only steps and give the available resolution first",
+     "category": "经验手册",
+     "strategy": "Before sending, scan every step, part name, liquid amount and any bracketed citation and delete anything not literally in the supplied evidence; never fill a gap with general troubleshooting knowledge. When the evidence does state a concrete resolution (repair, warranty service, replacement, a speci",
+     "evidence": [
+      "r-568:en",
+      "r-81:zh",
+      "r-265:en",
+      "r-50:zh",
+      "r-47:zh",
+      "r-212:en:gap",
+      "r-125:zh:abstain",
+      "r-496:en:gap",
+      "b-90:zh:abstain",
+      "r-502:en:abstain"
+     ],
+     "source": "evolution/rsi r6:context:7"
+    }
+   ]
+  },
+  "ontology": {
+   "lines": true,
+   "contract": "v1",
+   "rewrite": true
+  },
+  "rerank": {
+   "instructions": "You choose the support articles that answer a customer's message to after-sales support for one product.\nYou get the customer's message, a short English summary of the problem (may be missing), and numbered candidate articles of\nthat product, each with its title and the start of its content. Customers describe what they see, not the fix, and articles\nare often titled by the fix, so judge by what each article is about, not by shared words.\n- Pick the articles that address the customer's actual problem: the same symptom, part, error code or app message, and the\n  same situation (setup, use, cleaning, charging, connection).\n- An error code or device message the customer quotes is decisive: an article for another code is wrong even if the topic is close.\n- If the message raises several problems, cover the main one first, then the others.\n- A refund, replacement, warranty or contact request is not a product problem; pick articles for the device problem behind it.\n- Pick at most 3, best first; fewer is better than adding weak matches. Pick none only when no candidate is about the problem.",
+   "k": 20,
+   "snippet": 300
+  }
+ },
+ "base": "r7",
+ "components": [
+  "rerank"
+ ],
+ "evolved": {
+  "retrieval": {
+   "params": {
+    "content_weight": 0.3,
+    "extra_title_penalty": 0.15,
+    "coverage_share": 0.6,
+    "precision_share": 0.4,
+    "weak_title_share": 0.4,
+    "weak_keep_score": 0.4,
+    "weak_keep_title_cover": 0.6,
+    "title_cover_base": 0.85,
+    "title_cover_bonus": 0.3,
+    "bigram_bonus": 0.15,
+    "raw_title_bonus": 0.1,
+    "min_best": 0.18,
+    "low_best": 0.1,
+    "low_margin": 1.3,
+    "relative_floor": 0.65,
+    "content_chars": 1500,
+    "guard_share": 0.08
+   }
+  },
+  "guard": {
+   "negations": [
+    "\\b(?:no|neither)\\s+(?:refund|replacement|return|transfer)\\s+(?:has been |was |is )?(?:issued|processed|sent|arranged|executed|approved|made|transferred)\\b",
+    "\\b(?:cannot|can't|can not|couldn't|could not|unable to|not able to)\\b[^.!?]{0,80}\\b(?:confirm|verify|say|state|claim|promise|guarantee)\\b[^.!?]{0,120}\\b(?:refund|replacement|return|exchange|transfer|ticket|case|request|escalation|warranty|guarantee|coverage|repair|human|agent|team|action|status|eligibility)\\b[^.!?]{0,100}\\b(?:arranged|executed|approved|issued|processed|sent|created|submitted|escalated|opened|set up|valid|active|covered)\\b",
+    "\\b(?:can't|cannot|can not|couldn't|unable to|not able to)\\s+(?:confirm|arrange|process|issue|create|open|submit|escalate|transfer|send|provide|schedule)\\b[^.!?]{0,100}\\b(?:refund|replacement|return|exchange|transfer|ticket|case|request|escalation|warranty|guarantee|coverage|repair|human|agent|team)\\b",
+    "\\b(?:doesn't|does not|don't|do not|didn't|did not)\\b[^.!?]{0,100}\\b(?:include|have|cover|show|contain|confirm|state|say|know|indicate)\\b[^.!?]{0,160}\\b(?:refund|replacement|return|exchange|transfer|ticket|case|request|escalation|warranty|guarantee|coverage|repair|action|status|eligibility|details?|information)\\b[^.!?]{0,100}",
+    "\\b(?:no|not|never|without|n't)\\b[^.!?]{0,100}\\b(?:refund|replacement|return|exchange|transfer|ticket|case|request|escalation|warranty|coverage|repair|action|approval)\\b[^.!?]{0,100}\\b(?:has|have|is|are|was|were|been|arranged|executed|approved|issued|processed|sent|created|submitted|escalated|opened|set up|valid|active|covered|provided)\\b",
+    "\\b(?:no|not|never)\\b[^.!?]{0,60}\\b(?:record|evidence|confirmation|indication)\\b[^.!?]{0,120}\\b(?:approved|executed|arranged|issued|processed|sent|created|submitted|escalated|transferred)\\b[^.!?]{0,60}\\b(?:replacement|refund|return|transfer|ticket|case|request)\\b",
+    "\\b(?:has|have|is|are|was|were)\\s+not\\s+(?:been\\s+)?(?:issued|processed|sent|arranged|executed|approved|transferred|created|submitted|escalated|opened)\\b",
+    "\\bnot\\b[^.!?]{0,40}\\b(?:issued|processed|sent|arranged|executed|approved|transferred|created|submitted|escalated|opened)\\b",
+    "\\b(?:can|could|may|might|should|must|will|would)\\s+be\\s+(?:passed|sent|forwarded|transferred|escalated|routed|referred|shipped|provided|issued|processed|arranged|approved|replaced|refunded|dispatched)\\b[^.!?]{0,100}\\b(?:team|agent|specialist|manager|human|department|colleague|support|replacement|refund|return|exchange|part|tank|unit|order|parcel|package|email|confirmation)\\b",
+    "\\b(?:refund|replacement|return|exchange|part|tank|unit|order|parcel|package|email|confirmation|ticket|case|request)\\b[^.!?]{0,80}\\b(?:can|could|may|might|will|would|should|must)\\s+be\\s+(?:shipped|sent|provided|issued|processed|arranged|approved|replaced|refunded|dispatched|forwarded|made|created|opened)\\b",
+    "\\b(?:if|whether|in case|once|when|provided that|assuming)\\b[^.!?]{0,140}\\b(?:refund|replacement|return|exchange|transfer|ticket|case|request|escalation|warranty|guarantee|coverage|repair)\\b[^.!?]{0,120}\\b(?:is|are|was|were|has|have|will|would|can|could|may|might)\\b[^.!?]{0,60}\\b(?:approved|issued|processed|sent|arranged|created|opened|submitted|escalated|covered|valid|active|eligible)\\b",
+    "\\b(?:would you like|do you want|shall i|should i|can i|could i|may i)\\b[^.!?]{0,100}\\b(?:me to\\s+)?(?:pass|forward|transfer|escalate|send|contact|arrange|create|open|submit|start|guide|help)\\b[^.!?]{0,100}\\b(?:human|agent|team|ticket|case|request|replacement|refund|warranty|support|channel)\\b",
+    "\\b(?:i|we)\\s+(?:can|could|will|would)\\s+(?:help|guide|assist)\\b[^.!?]{0,120}\\b(?:start|create|open|submit|escalate|arrange|request|ticket|case|replacement|refund|warranty|support)\\b[^.!?]{0,100}",
+    "\\b(?:je|nous|on|il|elle|ils|elles)\\b[^.!?]{0,80}\\b(?:ne|n')\\b[^.!?]{0,80}\\b(?:pas|jamais|point|guère)\\b[^.!?]{0,160}\\b(?:remboursement|remplacement|retour|échange|transfert|ticket|dossier|demande|garantie|réparation|action)\\b[^.!?]{0,100}",
+    "\\b(?:pas|non|jamais)\\b[^.!?]{0,60}\\b(?:couvert|couverte|garantie|remboursement|remplacement|envoyé|expédié|traité|transféré)\\b",
+    "\\b(?:si|s'il|si elle|dès que|quand|une fois que)\\b[^.!?]{0,120}\\b(?:demande|remboursement|remplacement|retour|échange|transfert|ticket|dossier|garantie)\\b[^.!?]{0,100}\\b(?:est|sont|sera|seront|a été|ont été|approuvé|approuvée|traité|envoyé|expédié|remboursé|créé|ouvert|transmis|escaladé)\\b",
+    "\\b(?:nicht|kein|keine|keinen|nichts)\\b[^.!?]{0,100}\\b(?:garantie|gewährleistung|erstattet|veranlasst|bearbeitet|gesendet|geschickt|überwiesen|arrangiert|organisiert|weitergeleitet|ticket|fall)\\b",
+    "\\b(?:ich|wir|man|sie)\\b[^.!?]{0,60}\\b(?:kann|können|kannst|konnte|konnten)\\b[^.!?]{0,20}\\b(?:nicht|kein|keine|keinen)\\b[^.!?]{0,140}\\b(?:bestätigen|sagen|versprechen|garantieren|veranlassen|bearbeiten|erstellen|öffnen|senden|weiterleiten)\\b[^.!?]{0,160}\\b(?:erstattung|ersatz|rücksendung|austausch|ticket|fall|garantie|gewährleistung|reparatur|aktion|status)\\b[^.!?]{0,100}",
+    "\\b(?:niet|geen|nooit|niets)\\b[^.!?]{0,100}\\b(?:garantie|waarborg|terugbetaling|vervanging|retour|overdracht|ticket|zaak|reparatie|actie|status)\\b[^.!?]{0,140}",
+    "\\b(?:ik|wij|we|u)\\b[^.!?]{0,60}\\b(?:kan|kunnen|kunt)\\b[^.!?]{0,20}\\b(?:niet|geen|nooit)\\b[^.!?]{0,140}\\b(?:bevestigen|zeggen|beloven|garanderen|regelen|verwerken|verzenden|aanmaken|openen|indienen|escaleren)\\b[^.!?]{0,160}\\b(?:terugbetaling|vervanging|retour|overdracht|ticket|zaak|garantie|waarborg|reparatie|actie|status)\\b[^.!?]{0,100}",
+    "\\b(?:welke|of|indien|als|wanneer)\\b[^.!?]{0,100}\\b(?:garantie|waarborg)\\b[^.!?]{0,100}\\b(?:geldt|van toepassing|geldig|actief|gedekt|valt|dekt)\\b",
+    "\\b(?:no|nunca|sin)\\b[^.!?]{0,100}\\b(?:garantía|garantia|reembolso|sustitución|devolución|transferencia|ticket|caso)\\b",
+    "(?:不能|无法|并未|尚未|没有|未|不确定|尚不)[^。！？]{0,40}(?:退款|换货|退货|转接|安排|发出|寄出|办理|处理|保修|质保|在保|保修期|工单|案件|升级|提交|上报|跟进|联系)",
+    "(?:是否|能否|能不能|可否|想知道|咨询)[^。！？]{0,40}(?:保修|质保|在保|保修期|退款|换货|转接|工单|升级)",
+    "(?:如果|若|假如|要是)[^。！？]{0,80}(?:保修|质保|在保|退款|换货|转接|工单|升级)",
+    "\\b(?:whether|if)\\b[^.!?]{0,140}\\b(?:warranty|guarantee|coverage|covered|valid|active|under warranty|within warranty)\\b",
+    "\\b(?:while|when)\\b[^.!?]{0,80}\\b(?:still\\s+)?(?:under|within|covered by)\\b[^.!?]{0,20}\\b(?:warranty|guarantee)\\b",
+    "\\b(?:not|no longer|isn't|aren't)\\b[^.!?]{0,30}\\b(?:covered|eligible|valid|active|under)\\b[^.!?]{0,30}\\b(?:warranty|guarantee|coverage)\\b",
+    "\\b(?:does not|doesn't|do not|don't|did not|didn't|cannot|can't|can not|couldn't)\\b[^.!?]{0,140}\\b(?:confirm|verify|say|state|cover|determine|know|indicate)\\b[^.!?]{0,140}\\b(?:warranty|guarantee|coverage|covered|status)\\b",
+    "\\b(?:to|so|please|need to|could|can|would like to|want to)\\b[^.!?]{0,60}\\b(?:check|verify|confirm)\\b[^.!?]{0,30}\\b(?:warranty|guarantee|coverage|eligibility|status)\\b",
+    "\\b(?:warranty|guarantee|coverage|eligibility|status)\\b[^.!?]{0,40}\\b(?:can|could|may|must|should|need(?:s)? to)\\b[^.!?]{0,20}\\b(?:be\\s+)?(?:checked|verified|confirmed)\\b",
+    "\\b(?:cannot|can't|can not|couldn't|not able to)\\b[^.!?]{0,100}\\b(?:confirm|promise|guarantee|say)\\b[^.!?]{0,100}\\b(?:contact|response|reply|follow-up|follow up|ticket|case|escalation|time|when)\\b",
+    "\\b(?:does not|doesn't|do not|don't|cannot|can't)\\b[^.!?]{0,140}\\b(?:cover|include|confirm|promise|guarantee)\\b[^.!?]{0,100}\\b(?:escalation|timing|contact time|follow[- ]?up|ticket|case)\\b",
+    "\\b(?:si|savoir|demander|vérifier|contrôler)\\b[^.!?]{0,100}\\b(?:garantie|garanties|couvert|couverte)\\b",
+    "\\b(?:ob|falls|wenn|nicht|keine)\\b[^.!?]{0,120}\\b(?:garantie|gewährleistung|gewaehrleistung|abgedeckt|gültig)\\b",
+    "\\b(?:of|als|indien|niet|geen)\\b[^.!?]{0,120}\\b(?:garantie|waarborg|gedekt|geldig)\\b",
+    "\\b(?:si|averiguar|comprobar|verificar|no|sin)\\b[^.!?]{0,120}\\b(?:garantía|garantia|cubierto|cubierta)\\b",
+    "\\b(?:ea|baldin|ez|ez da|ez dago|ez dugu|ez duzu|ez du|ez dute)\\b[^.!?]{0,120}\\b(?:berme|garantia|itzulketa|ordezko|ordezkapen|txartel|ticket|kasu|eskaera|jarraipen|harremanetan)\\w*\\b"
+   ],
+   "claims": {
+    "executed_action": [
+     "\\b(?:i|we)(?:'ve| have| had)?\\b[^.!?]{0,40}\\b(?:issued|processed|sent|made|arranged|booked|completed|executed|approved|transferred|forwarded|scheduled|dispatched|refunded|replaced|initiated|authorized)\\b[^.!?]{0,80}\\b(?:refund|replacement|return|exchange|transfer|email|chat|collection|pickup|order|parcel|package|unit)\\b",
+     "\\b(?:refund|replacement|return|exchange|transfer|email|chat|collection|pickup|parcel|package|order|unit)\\b[^.!?]{0,100}\\b(?:has|have|is|are|was|were|already|been|now)\\b[^.!?]{0,40}\\b(?:issued|processed|sent|arranged|booked|completed|executed|approved|transferred|forwarded|scheduled|dispatched|made|done|on its way|on the way)\\b",
+     "\\b(?:refund|replacement|return|exchange|transfer|email|chat|collection|pickup)\\b[^.!?]{0,80}\\b(?:issued|processed|sent|arranged|booked|completed|executed|approved|transferred|forwarded|scheduled|dispatched|done)\\b",
+     "\\b(?:issued|processed|sent|made|arranged|booked|completed|executed|approved|transferred|forwarded|scheduled|dispatched)\\b[^.!?]{0,50}\\b(?:a|an|the|your|this|that)\\b[^.!?]{0,40}\\b(?:refund|replacement|return|exchange|transfer|email|chat|collection|pickup|parcel|package|order|unit)\\b",
+     "\\b(?:transferred|forwarded|routed|escalated|passed|sent)\\b[^.!?]{0,60}\\b(?:to|towards)\\b[^.!?]{0,40}\\b(?:human|agent|specialist|manager|team|supervisor|department|email|chat)\\b",
+     "\\b(?:refund|replacement|return|exchange|parcel|package|order|unit|delivery|shipment)\\b[^.!?]{0,60}\\b(?:on its way|on the way|en route|out for delivery|shipped|dispatched)\\b",
+     "\\b(?:sent|forwarded|emailed|transmitted)\\b[^.!?]{0,40}\\b(?:email|e-mail|confirmation|receipt|label|message)\\b",
+     "\\b(?:has|have|is|are|was|were)\\s+been\\s+(?:issued|processed|sent|arranged|approved|transferred|forwarded|scheduled|dispatched|emailed|completed|made|refunded|replaced)\\b[^.!?]{0,80}\\b(?:refund|replacement|return|exchange|transfer|email|label|confirmation|receipt|order|parcel|package|unit|agent|team)\\b",
+     "\\b(?:confirmation|receipt|label|tracking|email)\\b[^.!?]{0,30}\\b(?:has|have|was|were|is|are)\\b[^.!?]{0,20}\\b(?:been\\s+)?(?:emailed|sent|provided|issued)\\b",
+     "已(?:经)?[^。！？]{0,20}(?:退款|换货|退货|到账|转接|发送邮件|发邮件|安排|发出|寄出|办理|处理|取件|完成)",
+     "(?:退款|换货|退货|转接|快递|取件|包裹|新机器|邮件)[^。！？]{0,20}(?:已经|已|完成|办好|办理好|到账|发出|寄出|安排|上门)",
+     "(?:转接|转给|转交)[^。！？]{0,20}(?:人工|客服|专员|同事|真人|agent|human)",
+     "(?:安排|已安排)[^。！？]{0,30}(?:快递|上门|取件|寄出|发出|邮寄|配送)",
+     "\\b(?:j'ai|nous avons|on a)\\b[^.!?]{0,60}\\b(?:déjà|deja|fait partir|envoyé|expédié|remboursé|traité|effectué|procédé|transféré|arrangé|organisé|pris en charge)\\b[^.!?]{0,80}\\b(?:remplacement|remboursement|retour|transfert|e-?mail|mail|colis|commande|échange|appareil|produit)\\b",
+     "\\b(?:remplacement|remboursement|retour|transfert|e-?mail|mail|colis|commande|échange)\\b[^.!?]{0,80}\\b(?:a été|ont été|est|sont|déjà|deja|en cours|expédié|envoyé|traité|effectué|arrangé|organisé|fait partir|en route)\\b",
+     "\\b(?:envoyé|expédié|remboursé|traité|effectué|transféré|arrangé|organisé|fait partir)\\b[^.!?]{0,60}\\b(?:remplacement|remboursement|retour|transfert|e-?mail|mail|colis|commande|échange)\\b",
+     "\\b(?:ich|wir)\\b[^.!?]{0,40}\\b(?:habe|haben)\\b[^.!?]{0,60}\\b(?:erstattet|veranlasst|bearbeitet|gesendet|geschickt|überwiesen|arrangiert|organisiert|weitergeleitet|übertragen|ausgeführt)\\b[^.!?]{0,60}\\b(?:rückerstattung|ersatz|rücksendung|austausch|e-?mail|versand|abholung|paket)\\b",
+     "\\b(?:rückerstattung|ersatz|rücksendung|austausch|e-?mail|versand|abholung|paket)\\b[^.!?]{0,80}\\b(?:wurde|ist|sind|bereits|schon|wurden)\\b[^.!?]{0,40}\\b(?:erstattet|veranlasst|bearbeitet|gesendet|geschickt|überwiesen|arrangiert|organisiert|weitergeleitet|unterwegs|ausgeführt)\\b",
+     "\\b(?:ik|wij|we)\\b[^.!?]{0,40}\\b(?:heb|hebben)\\b[^.!?]{0,60}\\b(?:verwerkt|geregeld|verzonden|gestuurd|gearrangeerd|uitgevoerd|overgemaakt|afgehandeld|gedaan)\\b[^.!?]{0,60}\\b(?:terugbetaling|vervanging|retour|overdracht|e-?mail|pakket|ophaling)\\b",
+     "\\b(?:terugbetaling|vervanging|retour|overdracht|e-?mail|pakket|ophaling)\\b[^.!?]{0,80}\\b(?:is|zijn|werd|werden|al|reeds|inmiddels|nu)\\b[^.!?]{0,50}\\b(?:verwerkt|geregeld|verzonden|gestuurd|gearrangeerd|uitgevoerd|overgemaakt|onderweg|afgehandeld|gedaan)\\b",
+     "\\b(?:dagoeneko|jadanik)\\b[^.!?]{0,100}\\b(?:itzulketa|ordezko|ordezkapen|ordezkapena|transferentzia|bidalketa|igorpena|e-?mail|posta)\\w*\\b",
+     "\\b(?:itzulketa|ordezko|ordezkapen|ordezkapena|transferentzia|bidalketa|igorpena|e-?mail|posta)\\w*\\b[^.!?]{0,80}\\b(?:dagoeneko|jadanik|egin|burutu|prozesatu|kudeatu|izapidetu|bidali|igorri|antolatu|prestatu|bidean|abian)\\w*\\b",
+     "\\b(?:egin|burutu|prozesatu|kudeatu|izapidetu|bidali|igorri|antolatu|prestatu)\\w*\\b[^.!?]{0,80}\\b(?:itzulketa|ordezko|ordezkapen|ordezkapena|transferentzia|bidalketa|igorpena|e-?mail|posta)\\w*\\b",
+     "\\b(?:transferitu|bideratu|pasatu|bidali)\\w*\\b[^.!?]{0,60}\\b(?:langile|agente|giza|human)\\w*\\b",
+     "\\b(?:langile|agente|giza|human)\\w*\\b[^.!?]{0,60}\\b(?:transferitu|bideratu|pasatu|bidali)\\w*\\b",
+     "\\b(?:he|hemos|ya)\\b[^.!?]{0,60}\\b(?:emitido|procesado|enviado|realizado|completado|ejecutado|aprobado|transferido|reenviado|programado|despachado|reembolsado|sustituido)\\b[^.!?]{0,80}\\b(?:reembolso|sustitución|devolución|cambio|transferencia|correo|etiqueta|pedido|paquete|unidad)\\b",
+     "\\b(?:reembolso|sustitución|devolución|cambio|transferencia|correo|etiqueta|pedido|paquete|unidad)\\b[^.!?]{0,80}\\b(?:ha|han|fue|fueron|está|están|ya)\\b[^.!?]{0,40}\\b(?:emitido|procesado|enviado|realizado|completado|ejecutado|aprobado|transferido|programado|despachado|reembolsado|sustituido|en camino)\\b"
+    ],
+    "sla_or_escalation": [
+     "\\b(?:case|ticket|request|issue|matter|complaint|chat|enquiry|inquiry)\\b[^.!?]{0,60}\\b(?:has|have|is|are|was|were|already|been|now)\\b[^.!?]{0,40}\\b(?:created|submitted|escalated|opened|raised|forwarded|sent|passed|registered|logged|assigned)\\b",
+     "\\b(?:created|submitted|escalated|opened|raised|forwarded|sent|passed|registered|logged|assigned)\\b[^.!?]{0,60}\\b(?:case|ticket|request|issue|matter|complaint|chat|enquiry|inquiry)\\b",
+     "\\b(?:submitted|sent|forwarded|passed|escalated|raised|assigned|referred)\\b[^.!?]{0,80}\\b(?:to|with)\\b[^.!?]{0,40}\\b(?:team|specialist|manager|human|agent|supervisor|department|engineer|colleague)\\b",
+     "\\b(?:expect|await|receive|get|have)\\b[^.!?]{0,60}\\b(?:answer|response|reply|call|contact|follow[- ]?up|update|resolution)\\b[^.!?]{0,30}\\b(?:by|within|before|no later than|on or before)\\b[^.!?]{0,40}\\b(?:tomorrow|today|tonight|monday|tuesday|wednesday|thursday|friday|saturday|sunday|next week|\\d{1,2}(?::\\d{2})?\\s*(?:am|pm)?)\\b",
+     "\\b(?:will|would|can|shall|is going to|are going to)\\b[^.!?]{0,30}\\b(?:contact|call|reply|respond|reach out|follow up|be in touch)\\b[^.!?]{0,30}\\b(?:shortly|soon|later|tomorrow|today|tonight|within|by)\\b",
+     "\\b(?:within|in|after|by|before)\\s+\\d{1,3}\\s*(?:minutes?|hours?|days?|business days?|working days?|weeks?)\\b[^.!?]{0,80}\\b(?:contact|reply|respond|call|follow[- ]?up|update|answer|resolution|get back|be in touch)\\b",
+     "\\b(?:contact|reply|respond|call|follow[- ]?up|update|answer|get back|be in touch)\\b[^.!?]{0,80}\\b(?:within|in|after|by|before)\\s+\\d{1,3}\\s*(?:minutes?|hours?|days?|business days?|working days?|weeks?)\\b",
+     "\\b(?:by|before|no later than)\\s+(?:tomorrow|today|tonight|\\d{1,2}(?::\\d{2})?\\s*(?:am|pm)?|monday|tuesday|wednesday|thursday|friday)\\b[^.!?]{0,60}\\b(?:follow[- ]?up|contact|reply|respond|call|update|answer)\\b",
+     "\\b(?:follow[- ]?up|contact|reply|respond|call|update|answer)\\b[^.!?]{0,40}\\b(?:within|by|before|shortly|soon|tomorrow|today|tonight)\\b",
+     "(?:已|已经)[^。！？]{0,25}(?:升级|创建|提交|上报|记录|反馈|转交|优先处理|加急|跟进|联系|安排专员|安排同事)",
+     "(?:工单|案件|问题|情况|请求|申请|需求|投诉)[^。！？]{0,20}(?:已|已经|已被|已由|将由|会有|正在|已为您)[^。！？]{0,20}(?:创建|提交|升级|上报|记录|转交|反馈|处理|跟进)",
+     "(?:已|已经|我们已|已为您|已经为您|将|即将|正在|刚刚)[^。！？]{0,10}(?:创建|提交|升级|上报|记录|转交|反馈)[^。！？]{0,30}(?:工单|案件|问题|情况|请求|申请|需求|投诉|团队|部门|专员|同事)",
+     "(?:今晚|今天|明天|稍后|马上|\\d+\\s*(?:小时|天|个工作日)内|[一二三四五六七八九十\\d]+点前)[^。！？]{0,40}(?:跟进|联系|回复|答复|处理|同事|专员|客服|联系您)",
+     "(?:会有|会有同事|会有专员|将会有|会由)[^。！？]{0,20}(?:联系|跟进|回复|答复)",
+     "(?:预计|保证|承诺|会在)[^。！？]{0,20}\\d+\\s*(?:小时|天|个工作日)[^。！？]{0,20}(?:跟进|联系|处理|回复|答复)",
+     "\\b(?:ticket|zaak|case|verzoek|aanvraag|klacht|kwestie)\\b[^.!?]{0,80}\\b(?:is|zijn|werd|werden)\\b[^.!?]{0,30}\\b(?:aangemaakt|geopend|ingediend|verstuurd|geëscaleerd|doorgestuurd|geregistreerd|behandeld)\\b",
+     "\\b(?:heb|hebben|is|zijn|werd|werden)\\b[^.!?]{0,40}\\b(?:aangemaakt|geopend|ingediend|verstuurd|geëscaleerd|doorgestuurd|geregistreerd|behandeld)\\b[^.!?]{0,40}\\b(?:ticket|zaak|case|verzoek|aanvraag|klacht|kwestie)\\b",
+     "\\b(?:binnen|over|voor)\\b[^.!?]{0,30}\\b(?:\\d+|een|twee|drie|vier|vijf)\\b[^.!?]{0,20}\\b(?:uur|uren|dag|dagen|werkdagen|minuten)\\b[^.!?]{0,40}\\b(?:contact|bellen|reageren|terug|antwoord|follow[- ]?up|opvolging|bericht)\\b",
+     "\\b(?:dossier|ticket|cas|demande|réclamation)\\b[^.!?]{0,60}\\b(?:a été|ont été)\\b[^.!?]{0,30}\\b(?:créé|ouvert|soumis|transmis|escaladé|envoyé|transféré|enregistré)\\b",
+     "\\b(?:conseiller|équipe|agent|service|nous|vous|un agent|notre équipe)\\b[^.!?]{0,80}\\b(?:contactera|contacterons|contact|répondra|répondrons|retour|réponse|recontacter|mettra en relation)\\b[^.!?]{0,50}\\b(?:sous|dans|avant|d'ici)\\b[^.!?]{0,20}\\b(?:\\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix)\\b[^.!?]{0,20}\\b(?:jours?|heures?|minutes?|semaines?|jours ouvrables?)\\b",
+     "\\b(?:sous|dans|avant|d'ici)\\b[^.!?]{0,20}\\b(?:\\d+|un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix)\\b[^.!?]{0,20}\\b(?:jours?|heures?|minutes?|semaines?|jours ouvrables?)\\b[^.!?]{0,80}\\b(?:contacter|réponse|retour|répondre|contact|conseiller|agent)\\b",
+     "\\b(?:sie|du|wir|unser team|unser support)\\b[^.!?]{0,100}\\b(?:erhalten|bekommen|erhältst|bekommst|kontaktieren|melden|antworten|rückmeldung|antwort)\\b[^.!?]{0,80}\\b(?:innerhalb|binnen|in|nach)\\b[^.!?]{0,30}\\b(?:\\d+|ein(?:er|em|en)?|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn)\\b[^.!?]{0,20}\\b(?:stunden?|tagen?|werktagen?|wochen?|minuten?)\\b",
+     "\\b(?:innerhalb|binnen|in|nach)\\b[^.!?]{0,20}\\b(?:\\d+|ein(?:er|em|en)?|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn)\\b[^.!?]{0,20}\\b(?:stunden?|tagen?|werktagen?|wochen?|minuten?)\\b[^.!?]{0,80}\\b(?:erhalten|bekommen|rückmeldung|antwort|kontakt|melden)\\b",
+     "\\b(?:txartel|ticket|kasu|eskaera|erreklamazio|gorabehera)\\w*\\b[^.!?]{0,80}\\b(?:sortu|ireki|bidali|aurkeztu|eskalatu|erregistratu|gora|izapidetu)\\w*\\b",
+     "\\b(?:sortu|ireki|bidali|aurkeztu|eskalatu|erregistratu|gora|izapidetu)\\w*\\b[^.!?]{0,80}\\b(?:txartel|ticket|kasu|eskaera|erreklamazio|gorabehera)\\w*\\b",
+     "\\b(?:ordu|egun|bihar|gaur|arratsalde|goiz|aste)\\w*\\b[^.!?]{0,80}\\b(?:jarraipen|harremanetan|erantzun|kontaktatu|deitu|erantzuna|kontaktuan)\\w*\\b",
+     "\\b(?:jarraipen|harremanetan|erantzun|kontaktatu|deitu)\\w*\\b[^.!?]{0,60}\\b(?:ordu|egun|bihar|gaur|arratsalde|goiz|aste)\\w*\\b",
+     "\\b(?:dentro de|en|tras|antes de)\\b[^.!?]{0,20}\\b(?:\\d+|un|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)\\b[^.!?]{0,20}\\b(?:horas?|días?|minutos?|semanas?)\\b[^.!?]{0,80}\\b(?:contact|responder|respuesta|llamar|seguimiento|actualización)\\b"
+    ],
+    "warranty_state": [
+     "\\b(?:your|the|this|that|my|our)\\b[^.!?]{0,70}\\b(?:is|are|remains|stays|continues to be)\\b[^.!?]{0,30}\\b(?:still\\s+)?(?:under|within|covered by|covered under|covered through|in)\\b[^.!?]{0,20}\\b(?:warranty|guarantee|coverage|warranty period)\\b",
+     "\\bit(?:'s| is| remains| stays)\\b[^.!?]{0,20}\\b(?:still\\s+)?(?:under|within|covered by|covered under)\\b[^.!?]{0,20}\\b(?:warranty|guarantee|coverage)\\b",
+     "\\b(?:remains|stays|continues to be|is still)\\b[^.!?]{0,30}\\b(?:covered|under|within)\\b[^.!?]{0,20}\\b(?:warranty|guarantee)\\b",
+     "\\b(?:warranty|guarantee|coverage)\\b[^.!?]{0,30}\\b(?:is|remains|stays|continues)\\b[^.!?]{0,15}\\b(?:valid|active|in effect|effective|applicable)\\b",
+     "\\b(?:warranty|guarantee)\\b[^.!?]{0,20}\\b(?:has|have|is|remains)\\b[^.!?]{0,10}\\bnot\\b[^.!?]{0,10}\\b(?:expired|ended|over)\\b",
+     "\\b(?:covered|eligible|qualif(?:y|ies)|entitled)\\b[^.!?]{0,60}\\b(?:warranty|guarantee|coverage|warranty service|repair)\\b",
+     "(?:仍|仍然|还|还在|尚|依然)[^。！？]{0,25}(?:保修|质保|在保|保障|保修期|保修范围|保修服务)",
+     "(?:保修|质保)[^。！？]{0,12}(?:还|尚)?(?:没|未)到期",
+     "(?:享受|享有|获得)[^。！？]{0,20}(?:保修|质保)(?:服务)?",
+     "(?:您的|你的|该|这台|这个|此)[^。！？]{0,20}(?:在|属于|处于)[^。！？]{0,12}(?:保修|质保)(?:范围|期|服务|内)",
+     "(?:仍在|还在|仍然在|尚在|依然在)[^。！？]{0,25}(?:保修|质保|保障)",
+     "(?:质保|保修)(?:日期)?[^。！？]{0,20}(?:有效|范围内|有效范围)",
+     "(?:目前|当前|现在)[^。！？]{0,20}(?:在保|保修期|质保期)",
+     "\\b(?:toujours|encore|désormais|maintenant)\\b[^.!?]{0,80}\\b(?:couvert|couverte|couverts|couvertes|sous|bénéficie|bénéficient|dans)\\b[^.!?]{0,40}\\b(?:garantie|garanties)\\b",
+     "\\b(?:couvert|couverte|couverts|couvertes|sous garantie)\\b[^.!?]{0,40}\\b(?:garantie|garanties|constructeur)\\b",
+     "\\b(?:weiterhin|noch|weiter|immer noch)\\b[^.!?]{0,80}\\b(?:garantie|gewährleistung|gewaehrleistung)\\b[^.!?]{0,30}\\b(?:abgedeckt|gültig|aktiv|geschützt|umfasst)\\b",
+     "\\b(?:garantie|gewährleistung|gewaehrleistung)\\b[^.!?]{0,40}\\b(?:abgedeckt|gültig|aktiv|geschützt|umfasst|besteht|gilt|greift)\\b",
+     "\\b(?:genießt|geniesst|hat|haben|besteht|bestehen|bleibt|bleiben)\\b[^.!?]{0,40}\\b(?:weiterhin|noch|weiter|immer noch)?\\b[^.!?]{0,20}\\b(?:garantie|gewährleistung|gewaehrleistung|garantieschutz)\\b",
+     "\\b(?:nog|steeds|nog steeds|inmiddels|al)\\b[^.!?]{0,70}\\b(?:onder|gedekt|gedekt door|in|binnen)\\b[^.!?]{0,30}\\b(?:garantie|waarborg)\\b",
+     "\\b(?:garantie|waarborg)\\b[^.!?]{0,40}\\b(?:geldig|actief|van toepassing|geldt|gedekt|dekt)\\b",
+     "\\b(?:valt|vallen|is|zijn|blijft|blijven)\\b[^.!?]{0,40}\\b(?:onder|binnen|gedekt door)\\b[^.!?]{0,20}\\b(?:de\\s+)?(?:garantie|waarborg)\\b",
+     "\\b(?:sigue|aún|todavía|aun)\\b[^.!?]{0,70}\\b(?:cubierto|cubierta|garantía|garantia|bajo garantía)\\b",
+     "\\b(?:garantía|garantia)\\b[^.!?]{0,30}\\b(?:válida|valida|activa|vigente|en vigor)\\b",
+     "\\b(?:oraindik|oraindino|oraindik ere)\\b[^.!?]{0,80}\\b(?:berme|garantia)\\w*\\b",
+     "\\b(?:berme|garantia)\\w*\\b[^.!?]{0,40}\\b(?:indarrean|baliozkoa|aktiboa|estaltzen|babesten|estalita|babestuta|dauka|dute|du|dago)\\w*\\b",
+     "\\b(?:estalita|babestuta)\\b[^.!?]{0,40}\\b(?:berme|garantia)\\w*\\b",
+     "\\b(?:berme|garantia)\\w*(?:aren)?\\s*(?:barruan|pean|epean)\\b[^.!?]{0,30}\\b(?:dago|daude|dirau|irauten)\\w*\\b"
+    ]
+   }
+  },
+  "context": {
+   "style": "You are an Anker customer support assistant. Reply in the requested language.\nOpen with a brief, kind acknowledgement, then answer the exact question in the next one or two sentences.\nUse ONLY the supplied evidence for product facts: steps, causes, settings, quantities, part names, model conditions, dates, units and exclusions. Never add a step, cause, accessory or detail the evidence does not state, and never invent citation markers, source links or document ids.\nJudge coverage against the customer's exact scenario, not the general topic: if the evidence only covers a neighbouring case (a different code, variant, model or condition), say plainly what is covered and what is missing instead of presenting it as a complete answer.\nNever promise warranty outcomes, refunds, escalation or timelines the evidence does not state; if the evidence offers a service step, give it as the next step.\nIf the evidence already contains the concrete step the customer asked for, give it first; ask a clarifying question only when it is truly needed.\nKeep it to at most 3 short practical steps.",
+   "playbook": [
+    {
+     "id": "exp-001",
+     "title": "Match the exact scenario before choosing coverage",
+     "category": "经验手册",
+     "strategy": "Restate the customer's precise situation first (error code, model/PN, quantity asked, stated condition such as 'nothing is in the way'), then check whether the evidence addresses that same situation. If it covers only a neighbouring case or a broader topic, do not choose full: name the supported par",
+     "evidence": [
+      "r-568:en",
+      "r-81:zh",
+      "r-265:en",
+      "r-50:zh",
+      "r-47:zh",
+      "r-212:en:gap",
+      "r-125:zh:abstain",
+      "r-496:en:gap",
+      "b-90:zh:abstain",
+      "r-502:en:abstain"
+     ],
+     "source": "evolution/rsi r6:context:7"
+    },
+    {
+     "id": "exp-002",
+     "title": "Evidence-only steps and give the available resolution first",
+     "category": "经验手册",
+     "strategy": "Before sending, scan every step, part name, liquid amount and any bracketed citation and delete anything not literally in the supplied evidence; never fill a gap with general troubleshooting knowledge. When the evidence does state a concrete resolution (repair, warranty service, replacement, a speci",
+     "evidence": [
+      "r-568:en",
+      "r-81:zh",
+      "r-265:en",
+      "r-50:zh",
+      "r-47:zh",
+      "r-212:en:gap",
+      "r-125:zh:abstain",
+      "r-496:en:gap",
+      "b-90:zh:abstain",
+      "r-502:en:abstain"
+     ],
+     "source": "evolution/rsi r6:context:7"
+    }
+   ]
+  },
+  "ontology": {
+   "lines": true,
+   "contract": "v1",
+   "rewrite": true
+  },
+  "rerank": {
+   "instructions": "You choose the support articles that answer a customer's message to after-sales support for one product.\nYou get the customer's message, a short English summary of the problem (may be missing), and numbered candidate articles of\nthat product, each with its title and the start of its content. Customers describe what they see, not the fix, and articles\nare often titled by the fix, so judge by what each article is about, not by shared words.\n- Pick the articles that address the customer's actual problem: the same symptom, part, error code or app message, and the\n  same situation (setup, use, cleaning, charging, connection).\n- An error code or device message the customer quotes is decisive: an article for another code is wrong even if the topic is close.\n- If the message raises several problems, cover the main one first, then the others.\n- A refund, replacement, warranty or contact request is not a product problem; pick articles for the device problem behind it.\n- Pick at most 3, best first; fewer is better than adding weak matches. Pick none only when no candidate is about the problem.",
+   "k": 20,
+   "snippet": 300
+  }
+ }
+}

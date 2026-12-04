@@ -1,0 +1,35 @@
+.onet{display:block;width:100%;height:100%;user-select:none;touch-action:none}
+.onet-edge{stroke:#a4aec2;stroke-width:1;transition:opacity .18s,stroke .18s}
+.onet-edge.dotted{stroke:#cdd3df;stroke-dasharray:3 3}
+.onet-edge.hot{stroke:#7f8ee0;stroke-width:1.3}
+.onet-edge.dim{opacity:.16}
+.onet-tag{display:none;font-size:9.5px;fill:#55617a;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.onet-tag.show{display:block}
+.onet-node{cursor:pointer;outline:none;transition:opacity .18s}
+.onet-node.dim{opacity:.2}
+.onet-shape{stroke-width:1;transition:stroke-width .15s,filter .15s}
+.onet-node:hover .onet-shape,.onet-node:focus-visible .onet-shape,.onet-node.on .onet-shape{stroke-width:1.8;filter:drop-shadow(0 2px 6px rgba(39,48,107,.18))}
+.onet-label,.onet-sub{pointer-events:none}
+.onet-sub{opacity:.72}
+.onet-node.fresh{animation:onet-in .4s ease-out}
+@keyframes onet-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.onet-node.fresh{animation:none}.onet-edge,.onet-node,.onet-shape{transition:none}}
+
+/* Conversation rail */
+.ontology-rail{width:440px!important;flex:0 0 440px!important}
+.ontology-canvas.has-network{height:max(340px,calc(100vh - 470px))!important;background:#fbfcfe radial-gradient(#d9dfeb 1px,transparent 1px) 0 0/18px 18px!important}
+.ontology-turns{display:flex;gap:6px;overflow-x:auto;margin:0 0 8px;padding-bottom:2px}
+.ontology-turns:empty{display:none}
+.ontology-turns button{flex:none;font:inherit;font-size:12px;height:28px;padding:0 10px;border:1px solid #dfe5ef;border-radius:8px;background:#fff;color:#475467;cursor:pointer}
+.ontology-turns button[aria-pressed=true]{background:#10203f;border-color:#10203f;color:#fff}
+.ontology-said{margin:0 0 8px;padding:9px 11px;background:#f4f7fc;border-radius:9px;font-size:12.5px;line-height:1.5;color:#344054}
+.ontology-said:empty{display:none}
+.ontology-said b{font-weight:600;color:#10203f}
+.ontology-mentions{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.ontology-mentions button{font:inherit;font-size:11.5px;line-height:1.3;padding:3px 7px;border:1px solid #d7deea;border-radius:6px;background:#fff;color:#344054;cursor:pointer}
+.ontology-mentions button:hover{border-color:#3f5bd9}
+.ontology-mentions i{font-style:normal;color:#7b879b}
+.msg.user[data-graph-turn]{cursor:pointer}
+.msg.user.graph-selected{outline:2px solid #3f5bd9;outline-offset:2px}
+@media(max-width:1180px) and (min-width:801px){.ontology-rail{width:360px!important;flex-basis:360px!important}.ontology-canvas.has-network{height:380px!important}}
+@media(max-width:800px){.ontology-rail{width:100%!important;flex:none!important}.ontology-canvas.has-network{height:380px!important;max-width:none!important}.ontology-content{max-width:none!important}}

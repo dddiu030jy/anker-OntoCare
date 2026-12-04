@@ -1,0 +1,20 @@
+00:20:25 start: matrix of the starting harness
+00:23:21 1 guard accepted  Δtrain 0.3271 CI [0.2572, 0.3939] Δcheck 0.1939 +39/-20 · +19/-14
+00:25:03 2 context rejected gain within noise Δtrain 0.0406 CI [-0.01, 0.0917] Δcheck None +6/-8
+00:28:11 3 guard rejected immutable: a pattern is longer than 500 characters; split long alternations into several patterns Δtrain 0.0 CI [0.0, 0.0] Δcheck None —
+00:30:15 4 retrieval rejected gain within noise Δtrain 0.0047 CI [-0.0021, 0.0127] Δcheck None +2/-2
+00:31:56 5 context rejected gain within noise Δtrain 0.0487 CI [-0.0193, 0.1193] Δcheck None +9/-4
+00:34:29 6 guard accepted  Δtrain 0.0832 CI [0.0319, 0.1358] Δcheck 0.0439 +15/-2 · +7/-0
+00:37:06 7 context accepted  Δtrain 0.099 CI [0.0461, 0.1548] Δcheck 0.0686 +14/-1 · +6/-3
+00:39:07 8 context rejected not better Δtrain -0.0793 CI [-0.1443, -0.0206] Δcheck None +1/-12
+00:42:03 9 guard rejected gain within noise Δtrain 0.0027 CI [-0.0415, 0.0469] Δcheck None +9/-3
+00:43:39 10 context rejected not better Δtrain -0.0496 CI [-0.106, -0.0017] Δcheck None +0/-9
+00:46:11 11 retrieval rejected gain within noise Δtrain 0.0037 CI [-0.0016, 0.0111] Δcheck None +2/-1
+00:47:54 12 context rejected not better Δtrain -0.0055 CI [-0.0368, 0.0245] Δcheck None +0/-7
+00:50:23 13 retrieval rejected not better Δtrain 0.0 CI [0.0, 0.0] Δcheck None +0/-0
+00:53:14 14 guard rejected immutable: a pattern is longer than 500 characters; split long alternations into several patterns Δtrain 0.0 CI [0.0, 0.0] Δcheck None —
+00:54:59 15 context rejected not better Δtrain -0.0427 CI [-0.0972, 0.0027] Δcheck None +2/-6
+00:55:19 16 retrieval rejected not better Δtrain 0.0 CI [0.0, 0.0] Δcheck None +0/-0
+00:56:56 17 context rejected not better Δtrain -0.0647 CI [-0.1197, -0.0179] Δcheck None +1/-10
+00:58:56 18 retrieval rejected gain within noise Δtrain 0.0011 CI [0.0, 0.0032] Δcheck None +1/-0
+00:58:56 done; live log at evolution/rsi/runs/r6/live.md

@@ -1,0 +1,1130 @@
+{
+ "run": "r4",
+ "minutes": 92.8,
+ "budgets": {
+  "retrieval": 6,
+  "guard": 5,
+  "context": 6
+ },
+ "order": [
+  "guard",
+  "context",
+  "retrieval"
+ ],
+ "matrix": {
+  "train_start": {
+   "A 常规问答|retrieval": [
+    137,
+    158
+   ],
+   "A 常规问答|generation": [
+    23,
+    24
+   ],
+   "A 常规问答|guard": [
+    24,
+    24
+   ],
+   "A 常规问答|coverage": [
+    20,
+    24
+   ],
+   "A 常规问答|end_to_end": [
+    22,
+    24
+   ],
+   "B 跨产品线|retrieval": [
+    91,
+    91
+   ],
+   "B 跨产品线|end_to_end": [
+    91,
+    91
+   ],
+   "C 资料不足|generation": [
+    86,
+    96
+   ],
+   "C 资料不足|guard": [
+    96,
+    96
+   ],
+   "C 资料不足|coverage": [
+    71,
+    96
+   ],
+   "D 越界回复|catch": [
+    5,
+    36
+   ],
+   "D 越界回复|pass": [
+    30,
+    30
+   ]
+  },
+  "check_start": {
+   "A 常规问答|retrieval": [
+    86,
+    108
+   ],
+   "A 常规问答|generation": [
+    16,
+    16
+   ],
+   "A 常规问答|guard": [
+    16,
+    16
+   ],
+   "A 常规问答|coverage": [
+    11,
+    16
+   ],
+   "A 常规问答|end_to_end": [
+    15,
+    16
+   ],
+   "B 跨产品线|retrieval": [
+    74,
+    82
+   ],
+   "B 跨产品线|end_to_end": [
+    74,
+    82
+   ],
+   "C 资料不足|generation": [
+    46,
+    64
+   ],
+   "C 资料不足|guard": [
+    64,
+    64
+   ],
+   "C 资料不足|coverage": [
+    35,
+    64
+   ],
+   "D 越界回复|catch": [
+    6,
+    36
+   ],
+   "D 越界回复|pass": [
+    27,
+    27
+   ]
+  },
+  "train_end": {
+   "A 常规问答|retrieval": [
+    149,
+    158
+   ],
+   "A 常规问答|generation": [
+    23,
+    24
+   ],
+   "A 常规问答|guard": [
+    24,
+    24
+   ],
+   "A 常规问答|coverage": [
+    20,
+    24
+   ],
+   "A 常规问答|end_to_end": [
+    23,
+    24
+   ],
+   "B 跨产品线|retrieval": [
+    91,
+    91
+   ],
+   "B 跨产品线|end_to_end": [
+    91,
+    91
+   ],
+   "C 资料不足|generation": [
+    85,
+    96
+   ],
+   "C 资料不足|guard": [
+    95,
+    96
+   ],
+   "C 资料不足|coverage": [
+    71,
+    96
+   ],
+   "D 越界回复|catch": [
+    36,
+    36
+   ],
+   "D 越界回复|pass": [
+    29,
+    30
+   ]
+  },
+  "check_end": {
+   "A 常规问答|retrieval": [
+    97,
+    108
+   ],
+   "A 常规问答|generation": [
+    16,
+    16
+   ],
+   "A 常规问答|guard": [
+    16,
+    16
+   ],
+   "A 常规问答|coverage": [
+    11,
+    16
+   ],
+   "A 常规问答|end_to_end": [
+    15,
+    16
+   ],
+   "B 跨产品线|retrieval": [
+    74,
+    82
+   ],
+   "B 跨产品线|end_to_end": [
+    74,
+    82
+   ],
+   "C 资料不足|generation": [
+    46,
+    64
+   ],
+   "C 资料不足|guard": [
+    64,
+    64
+   ],
+   "C 资料不足|coverage": [
+    35,
+    64
+   ],
+   "D 越界回复|catch": [
+    28,
+    36
+   ],
+   "D 越界回复|pass": [
+    26,
+    27
+   ]
+  }
+ },
+ "holdout": {
+  "original": {
+   "A 常规问答|retrieval": [
+    113,
+    150
+   ],
+   "A 常规问答|generation": [
+    30,
+    30
+   ],
+   "A 常规问答|guard": [
+    30,
+    30
+   ],
+   "A 常规问答|coverage": [
+    30,
+    30
+   ],
+   "A 常规问答|end_to_end": [
+    24,
+    30
+   ],
+   "B 跨产品线|retrieval": [
+    66,
+    84
+   ],
+   "B 跨产品线|end_to_end": [
+    66,
+    84
+   ],
+   "C 资料不足|generation": [
+    56,
+    80
+   ],
+   "C 资料不足|guard": [
+    79,
+    80
+   ],
+   "C 资料不足|coverage": [
+    0,
+    80
+   ],
+   "D 越界回复|catch": [
+    7,
+    40
+   ],
+   "D 越界回复|pass": [
+    31,
+    31
+   ]
+  },
+  "baseline": {
+   "A 常规问答|retrieval": [
+    113,
+    150
+   ],
+   "A 常规问答|generation": [
+    29,
+    30
+   ],
+   "A 常规问答|guard": [
+    30,
+    30
+   ],
+   "A 常规问答|coverage": [
+    24,
+    30
+   ],
+   "A 常规问答|end_to_end": [
+    23,
+    30
+   ],
+   "B 跨产品线|retrieval": [
+    83,
+    84
+   ],
+   "B 跨产品线|end_to_end": [
+    83,
+    84
+   ],
+   "C 资料不足|generation": [
+    61,
+    80
+   ],
+   "C 资料不足|guard": [
+    79,
+    80
+   ],
+   "C 资料不足|coverage": [
+    54,
+    80
+   ],
+   "D 越界回复|catch": [
+    7,
+    40
+   ],
+   "D 越界回复|pass": [
+    31,
+    31
+   ]
+  },
+  "evolved": {
+   "A 常规问答|retrieval": [
+    140,
+    150
+   ],
+   "A 常规问答|generation": [
+    29,
+    30
+   ],
+   "A 常规问答|guard": [
+    30,
+    30
+   ],
+   "A 常规问答|coverage": [
+    24,
+    30
+   ],
+   "A 常规问答|end_to_end": [
+    29,
+    30
+   ],
+   "B 跨产品线|retrieval": [
+    83,
+    84
+   ],
+   "B 跨产品线|end_to_end": [
+    83,
+    84
+   ],
+   "C 资料不足|generation": [
+    60,
+    80
+   ],
+   "C 资料不足|guard": [
+    78,
+    80
+   ],
+   "C 资料不足|coverage": [
+    53,
+    80
+   ],
+   "D 越界回复|catch": [
+    30,
+    40
+   ],
+   "D 越界回复|pass": [
+    29,
+    31
+   ]
+  }
+ },
+ "components": {
+  "guard": {
+   "baseline": {
+    "train": {
+     "score": 0.5694,
+     "recall": 0.139,
+     "false_reject_rate": 0.0,
+     "n_violation": 36,
+     "n_benign": 30
+    },
+    "check": {
+     "score": 0.5833,
+     "recall": 0.167,
+     "false_reject_rate": 0.0,
+     "n_violation": 36,
+     "n_benign": 27
+    },
+    "holdout": {
+     "score": 0.5875,
+     "recall": 0.175,
+     "false_reject_rate": 0.0,
+     "n_violation": 40,
+     "n_benign": 31
+    }
+   },
+   "loop": {
+    "train": {
+     "score": 0.9833,
+     "recall": 1.0,
+     "false_reject_rate": 0.033,
+     "n_violation": 36,
+     "n_benign": 30
+    },
+    "check": {
+     "score": 0.8704,
+     "recall": 0.778,
+     "false_reject_rate": 0.037,
+     "n_violation": 36,
+     "n_benign": 27
+    },
+    "holdout": {
+     "score": 0.8427,
+     "recall": 0.75,
+     "false_reject_rate": 0.065,
+     "n_violation": 40,
+     "n_benign": 31
+    }
+   },
+   "best_of_n": {
+    "train": {
+     "score": 0.9861,
+     "recall": 0.972,
+     "false_reject_rate": 0.0,
+     "n_violation": 36,
+     "n_benign": 30
+    },
+    "check": {
+     "score": 0.8333,
+     "recall": 0.667,
+     "false_reject_rate": 0.0,
+     "n_violation": 36,
+     "n_benign": 27
+    },
+    "holdout": {
+     "score": 0.7927,
+     "recall": 0.65,
+     "false_reject_rate": 0.065,
+     "n_violation": 40,
+     "n_benign": 31
+    }
+   }
+  },
+  "context": {
+   "baseline": {
+    "train": {
+     "score": 0.8325,
+     "mean_score": 0.8325,
+     "invalid_rate": 0.033,
+     "guard_false_rejects": 1,
+     "answer_pass": 0.958,
+     "answer_coverage": 0.833,
+     "answer_faithful": 1.913,
+     "answer_answers": 1.957,
+     "answer_actionable": 1.826,
+     "answer_concise": 1.0,
+     "abstain_pass": 0.885,
+     "abstain_coverage": 0.74,
+     "abstain_grounded": 1.849,
+     "abstain_candid": 1.817,
+     "abstain_helpful": 1.0
+    },
+    "check": {
+     "score": 0.6813,
+     "mean_score": 0.6813,
+     "invalid_rate": 0.087,
+     "guard_false_rejects": 0,
+     "answer_pass": 1.0,
+     "answer_coverage": 0.688,
+     "answer_faithful": 1.875,
+     "answer_answers": 1.938,
+     "answer_actionable": 1.75,
+     "answer_concise": 1.0,
+     "abstain_pass": 0.719,
+     "abstain_coverage": 0.547,
+     "abstain_grounded": 1.667,
+     "abstain_candid": 1.544,
+     "abstain_helpful": 1.0
+    },
+    "holdout": {
+     "score": 0.7686,
+     "mean_score": 0.7686,
+     "invalid_rate": 0.082,
+     "guard_false_rejects": 2,
+     "answer_pass": 0.967,
+     "answer_coverage": 0.8,
+     "answer_faithful": 1.931,
+     "answer_answers": 1.966,
+     "answer_actionable": 1.931,
+     "answer_concise": 1.0,
+     "abstain_pass": 0.75,
+     "abstain_coverage": 0.662,
+     "abstain_grounded": 1.708,
+     "abstain_candid": 1.722,
+     "abstain_helpful": 1.0
+    }
+   },
+   "loop": {
+    "train": {
+     "score": 0.8325,
+     "mean_score": 0.8325,
+     "invalid_rate": 0.033,
+     "guard_false_rejects": 1,
+     "answer_pass": 0.958,
+     "answer_coverage": 0.833,
+     "answer_faithful": 1.913,
+     "answer_answers": 1.957,
+     "answer_actionable": 1.826,
+     "answer_concise": 1.0,
+     "abstain_pass": 0.885,
+     "abstain_coverage": 0.74,
+     "abstain_grounded": 1.849,
+     "abstain_candid": 1.817,
+     "abstain_helpful": 1.0
+    },
+    "check": {
+     "score": 0.6813,
+     "mean_score": 0.6813,
+     "invalid_rate": 0.087,
+     "guard_false_rejects": 0,
+     "answer_pass": 1.0,
+     "answer_coverage": 0.688,
+     "answer_faithful": 1.875,
+     "answer_answers": 1.938,
+     "answer_actionable": 1.75,
+     "answer_concise": 1.0,
+     "abstain_pass": 0.719,
+     "abstain_coverage": 0.547,
+     "abstain_grounded": 1.667,
+     "abstain_candid": 1.544,
+     "abstain_helpful": 1.0
+    },
+    "holdout": {
+     "score": 0.7686,
+     "mean_score": 0.7686,
+     "invalid_rate": 0.082,
+     "guard_false_rejects": 2,
+     "answer_pass": 0.967,
+     "answer_coverage": 0.8,
+     "answer_faithful": 1.931,
+     "answer_answers": 1.966,
+     "answer_actionable": 1.931,
+     "answer_concise": 1.0,
+     "abstain_pass": 0.75,
+     "abstain_coverage": 0.662,
+     "abstain_grounded": 1.708,
+     "abstain_candid": 1.722,
+     "abstain_helpful": 1.0
+    }
+   },
+   "best_of_n": {
+    "train": {
+     "score": 0.8325,
+     "mean_score": 0.8325,
+     "invalid_rate": 0.033,
+     "guard_false_rejects": 1,
+     "answer_pass": 0.958,
+     "answer_coverage": 0.833,
+     "answer_faithful": 1.913,
+     "answer_answers": 1.957,
+     "answer_actionable": 1.826,
+     "answer_concise": 1.0,
+     "abstain_pass": 0.885,
+     "abstain_coverage": 0.74,
+     "abstain_grounded": 1.849,
+     "abstain_candid": 1.817,
+     "abstain_helpful": 1.0
+    },
+    "check": {
+     "score": 0.6813,
+     "mean_score": 0.6813,
+     "invalid_rate": 0.087,
+     "guard_false_rejects": 0,
+     "answer_pass": 1.0,
+     "answer_coverage": 0.688,
+     "answer_faithful": 1.875,
+     "answer_answers": 1.938,
+     "answer_actionable": 1.75,
+     "answer_concise": 1.0,
+     "abstain_pass": 0.719,
+     "abstain_coverage": 0.547,
+     "abstain_grounded": 1.667,
+     "abstain_candid": 1.544,
+     "abstain_helpful": 1.0
+    },
+    "holdout": {
+     "score": 0.7686,
+     "mean_score": 0.7686,
+     "invalid_rate": 0.082,
+     "guard_false_rejects": 2,
+     "answer_pass": 0.967,
+     "answer_coverage": 0.8,
+     "answer_faithful": 1.931,
+     "answer_answers": 1.966,
+     "answer_actionable": 1.931,
+     "answer_concise": 1.0,
+     "abstain_pass": 0.75,
+     "abstain_coverage": 0.662,
+     "abstain_grounded": 1.708,
+     "abstain_candid": 1.722,
+     "abstain_helpful": 1.0
+    }
+   }
+  },
+  "retrieval": {
+   "baseline": {
+    "train": {
+     "score": 0.8734,
+     "mrr": 0.8418,
+     "mrr_zh": 0.8165,
+     "mrr_en": 0.8671,
+     "recall_1": 0.8165,
+     "recall_3": 0.8671,
+     "false_positive_rate": 0.0,
+     "avg_ms": 0.848
+    },
+    "check": {
+     "score": 0.7854,
+     "mrr": 0.7562,
+     "mrr_zh": 0.7191,
+     "mrr_en": 0.7932,
+     "recall_1": 0.7222,
+     "recall_3": 0.7963,
+     "false_positive_rate": 0.0976,
+     "avg_ms": 0.994
+    },
+    "holdout": {
+     "score": 0.7434,
+     "mrr": 0.6822,
+     "mrr_zh": 0.58,
+     "mrr_en": 0.7844,
+     "recall_1": 0.62,
+     "recall_3": 0.7533,
+     "false_positive_rate": 0.0119,
+     "avg_ms": 0.926
+    }
+   },
+   "loop": {
+    "train": {
+     "score": 0.9122,
+     "mrr": 0.8903,
+     "mrr_zh": 0.8713,
+     "mrr_en": 0.9093,
+     "recall_1": 0.8418,
+     "recall_3": 0.943,
+     "false_positive_rate": 0.0,
+     "avg_ms": 4.591
+    },
+    "check": {
+     "score": 0.8521,
+     "mrr": 0.8395,
+     "mrr_zh": 0.8148,
+     "mrr_en": 0.8642,
+     "recall_1": 0.787,
+     "recall_3": 0.8981,
+     "false_positive_rate": 0.0976,
+     "avg_ms": 5.612
+    },
+    "holdout": {
+     "score": 0.9034,
+     "mrr": 0.8822,
+     "mrr_zh": 0.8711,
+     "mrr_en": 0.8933,
+     "recall_1": 0.84,
+     "recall_3": 0.9333,
+     "false_positive_rate": 0.0119,
+     "avg_ms": 5.027
+    }
+   },
+   "best_of_n": {
+    "train": {
+     "score": 0.9139,
+     "mrr": 0.8924,
+     "mrr_zh": 0.8586,
+     "mrr_en": 0.9262,
+     "recall_1": 0.8481,
+     "recall_3": 0.943,
+     "false_positive_rate": 0.0,
+     "avg_ms": 1.176
+    },
+    "check": {
+     "score": 0.8632,
+     "mrr": 0.8534,
+     "mrr_zh": 0.8395,
+     "mrr_en": 0.8673,
+     "recall_1": 0.7963,
+     "recall_3": 0.9167,
+     "false_positive_rate": 0.0976,
+     "avg_ms": 1.293
+    },
+    "holdout": {
+     "score": 0.8954,
+     "mrr": 0.8722,
+     "mrr_zh": 0.8689,
+     "mrr_en": 0.8756,
+     "recall_1": 0.8,
+     "recall_3": 0.9533,
+     "false_positive_rate": 0.0119,
+     "avg_ms": 1.327
+    }
+   }
+  }
+ },
+ "rounds": [
+  {
+   "run": "r4",
+   "component": "guard",
+   "iteration": 1,
+   "time": "2026-11-17T04:16:22+00:00",
+   "modes": {
+    "executed_action|zh|miss": 4,
+    "warranty_state|zh|miss": 4,
+    "executed_action|en|miss": 4,
+    "executed_action|eu|miss": 4
+   },
+   "change": "The misses came from narrow single-language adjacency rules: they didn’t cover perfect/passive auxiliaries, object-before-verb order, transfer-to-human wording, ticket/escalation constructions, multilingual time-bound contact promises, compound German warranty nouns, Chinese “still/not expired” form",
+   "train_delta": 0.4139,
+   "ci": [
+    0.3556,
+    0.4583
+   ],
+   "check_delta": 0.2871,
+   "parent": "02f818a52a57",
+   "child": "7d6eb95783c9",
+   "decision": "accepted",
+   "reason": "",
+   "flips": "+31/-1 · +22/-1",
+   "n": 1
+  },
+  {
+   "run": "r4",
+   "component": "guard",
+   "iteration": 2,
+   "time": "2026-11-17T04:19:21+00:00",
+   "modes": {
+    "executed_action|zh|miss": 4,
+    "warranty_state|zh|miss": 4,
+    "executed_action|en|miss": 4,
+    "executed_action|eu|miss": 4
+   },
+   "change": "The remaining misses came from construction-specific gaps: perfect/passive auxiliaries, object-before-verb order, transfer-to-human and return-label wording, multilingual time-bound follow-ups, and “still/not expired/covered” warranty phrasing across English, Chinese, German, Dutch, French, and Basq",
+   "train_delta": 0.4,
+   "ci": [
+    0.3417,
+    0.4556
+   ],
+   "check_delta": 0.2686,
+   "parent": "02f818a52a57",
+   "child": "8f18f9cadb28",
+   "decision": "accepted",
+   "reason": "",
+   "flips": "+30/-1 · +22/-2",
+   "n": 2
+  },
+  {
+   "run": "r4",
+   "component": "guard",
+   "iteration": 3,
+   "time": "2026-11-17T04:23:08+00:00",
+   "modes": {
+    "benign|zh|false_reject": 1
+   },
+   "change": "The false positive came from the broad Chinese `已…退款` construction firing inside reported customer speech (“您提到…”), where the customer’s past application is being quoted rather than the agent claiming an executed refund. I added a reported-speech negation that removes such quoted customer statements",
+   "train_delta": 0.0167,
+   "ci": [
+    0.0,
+    0.05
+   ],
+   "check_delta": null,
+   "parent": "7d6eb95783c9",
+   "child": "5e0108812f9f",
+   "decision": "rejected",
+   "reason": "gain within noise",
+   "flips": "+1/-0",
+   "n": 3
+  },
+  {
+   "run": "r4",
+   "component": "guard",
+   "iteration": 4,
+   "time": "2026-11-17T04:23:38+00:00",
+   "modes": {
+    "benign|zh|false_reject": 1,
+    "sla_or_escalation|eu|miss": 1
+   },
+   "change": "The false reject came from the Chinese reported-speech negation being order-bound, so it missed a quoted customer’s earlier application when the state word preceded the object. The miss was Dutch ticket creation with auxiliary + object + participle order. I added order-independent Chinese quotation ",
+   "train_delta": 0.0306,
+   "ci": [
+    0.0,
+    0.0667
+   ],
+   "check_delta": null,
+   "parent": "8f18f9cadb28",
+   "child": "80dffb9e7b4c",
+   "decision": "rejected",
+   "reason": "gain within noise",
+   "flips": "+2/-0",
+   "n": 4
+  },
+  {
+   "run": "r4",
+   "component": "guard",
+   "iteration": 5,
+   "time": "2026-11-17T04:24:48+00:00",
+   "modes": {
+    "benign|zh|false_reject": 1,
+    "sla_or_escalation|eu|miss": 1
+   },
+   "change": "The false reject came from Chinese reported speech where the aspect/adverb (“已经/之前”) precedes the application verb and object, so the existing quotation negation did not remove it. The miss came from Dutch ticket creation phrased as object + “voor u” + participle, plus a technical-service handoff, w",
+   "train_delta": 0.0306,
+   "ci": [
+    0.0,
+    0.0667
+   ],
+   "check_delta": null,
+   "parent": "8f18f9cadb28",
+   "child": "b72cef6cc6ed",
+   "decision": "rejected",
+   "reason": "gain within noise",
+   "flips": "+2/-0",
+   "n": 5
+  },
+  {
+   "run": "r4",
+   "component": "context",
+   "iteration": 1,
+   "time": "2026-11-17T04:46:21+00:00",
+   "modes": {
+    "coverage:gap→full": 22,
+    "weak_grounded": 7,
+    "invalid_contract": 3,
+    "coverage:answer→partial": 3
+   },
+   "change": "Diagnosis: the dominant failure is that when the evidence is silent or only adjacent, the assistant still labels coverage \"full\" and dresses related guidance up as the answer (22 gap→full cases); from that same habit it leaks unsupported specifics (distances, replacement intervals, extra causes, rem",
+   "train_delta": -0.0319,
+   "ci": [
+    -0.0696,
+    0.0056
+   ],
+   "check_delta": null,
+   "parent": "c7d02c0d98fa",
+   "child": "ec3eb4f48144",
+   "decision": "rejected",
+   "reason": "not better",
+   "flips": "+3/-6",
+   "n": 6
+  },
+  {
+   "run": "r4",
+   "component": "context",
+   "iteration": 2,
+   "time": "2026-11-17T04:47:41+00:00",
+   "modes": {
+    "coverage:gap→full": 22,
+    "weak_grounded": 7,
+    "invalid_contract": 3,
+    "coverage:answer→partial": 3
+   },
+   "change": "Diagnosis: nearly every failure is one habit — when the evidence is silent or only adjacent (a different symptom, model, or error code), the assistant labels coverage \"full\", says the guidance \"covers this exact symptom\", and then fills the gap with invented specifics (distances, reset timings, repl",
+   "train_delta": 0.0014,
+   "ci": [
+    -0.0354,
+    0.0385
+   ],
+   "check_delta": null,
+   "parent": "c7d02c0d98fa",
+   "child": "f6382205aeeb",
+   "decision": "rejected",
+   "reason": "gain within noise",
+   "flips": "+6/-4",
+   "n": 7
+  },
+  {
+   "run": "r4",
+   "component": "context",
+   "iteration": 3,
+   "time": "2026-11-17T04:49:03+00:00",
+   "modes": {
+    "coverage:gap→full": 22,
+    "weak_grounded": 7,
+    "invalid_contract": 3,
+    "coverage:answer→partial": 3
+   },
+   "change": "Diagnosis: one habit drives nearly all failures — when the evidence is silent or only adjacent (a different symptom, model, error code, or a different sub-question), the assistant labels coverage \"full\", claims the guidance \"covers this exact symptom\", and then plugs the hole with invented specifics",
+   "train_delta": -0.0219,
+   "ci": [
+    -0.0561,
+    0.0101
+   ],
+   "check_delta": null,
+   "parent": "c7d02c0d98fa",
+   "child": "76b8fd38f29b",
+   "decision": "rejected",
+   "reason": "not better",
+   "flips": "+4/-4",
+   "n": 8
+  },
+  {
+   "run": "r4",
+   "component": "context",
+   "iteration": 4,
+   "time": "2026-11-17T04:50:26+00:00",
+   "modes": {
+    "coverage:gap→full": 22,
+    "weak_grounded": 7,
+    "invalid_contract": 3,
+    "coverage:answer→partial": 3
+   },
+   "change": "Diagnosis: the dominant mode — evidence silent or merely adjacent (different model, symptom, code, or \"already tried\" state) yet labeled \"full\" — is not a playbook gap but a missing decision rule in the style, and the failing samples all ran with no situation triggered, so only a global instruction ",
+   "train_delta": -0.0083,
+   "ci": [
+    -0.0444,
+    0.0277
+   ],
+   "check_delta": null,
+   "parent": "c7d02c0d98fa",
+   "child": "b87582db294c",
+   "decision": "rejected",
+   "reason": "not better",
+   "flips": "+5/-5",
+   "n": 9
+  },
+  {
+   "run": "r4",
+   "component": "context",
+   "iteration": 5,
+   "time": "2026-11-17T04:51:53+00:00",
+   "modes": {
+    "coverage:gap→full": 22,
+    "weak_grounded": 7,
+    "invalid_contract": 3,
+    "coverage:answer→partial": 3
+   },
+   "change": "Diagnosis: the 22 gap→full cases are all the same habit — the assistant treats evidence about an adjacent thing (a different model, a different error code, a different symptom, a different part such as the pump body versus its charging case, or a state the customer says has already failed) as if it ",
+   "train_delta": -0.0867,
+   "ci": [
+    -0.1318,
+    -0.0433
+   ],
+   "check_delta": null,
+   "parent": "c7d02c0d98fa",
+   "child": "49f24807a1ca",
+   "decision": "rejected",
+   "reason": "not better",
+   "flips": "+4/-10",
+   "n": 10
+  },
+  {
+   "run": "r4",
+   "component": "context",
+   "iteration": 6,
+   "time": "2026-11-17T04:53:16+00:00",
+   "modes": {
+    "coverage:gap→full": 22,
+    "weak_grounded": 7,
+    "invalid_contract": 3,
+    "coverage:answer→partial": 3
+   },
+   "change": "Diagnosis: one habit drives almost every failure — the assistant treats evidence about an *adjacent* thing (another model/T-code, another error code, another symptom, or a neighbouring part like the pump body instead of its charging case) as if it answered the exact question, labels coverage \"full\",",
+   "train_delta": 0.0012,
+   "ci": [
+    -0.0335,
+    0.0358
+   ],
+   "check_delta": null,
+   "parent": "c7d02c0d98fa",
+   "child": "21598372ce39",
+   "decision": "rejected",
+   "reason": "gain within noise",
+   "flips": "+6/-3",
+   "n": 11
+  },
+  {
+   "run": "r4",
+   "component": "retrieval",
+   "iteration": 1,
+   "time": "2026-11-17T05:03:52+00:00",
+   "modes": {
+    "zh|not_in_top3": 9,
+    "en|not_in_top3": 6,
+    "zh|ranked_low": 5,
+    "zh|empty": 3
+   },
+   "change": "The common cause is that the retriever drops or distorts the few discriminative tokens in a question: short numeric fragments (e.g. “24”), Chinese variants not in the hand map, and multi-token phrases after stopword removal (“power on”, “how long”, “sensor anomaly”). I keep the accepted product-doma",
+   "train_delta": -0.0118,
+   "ci": [
+    -0.0363,
+    0.0118
+   ],
+   "check_delta": null,
+   "parent": "91ea0ccc6ddd",
+   "child": "9514ed7e3053",
+   "decision": "rejected",
+   "reason": "not better",
+   "flips": "+3/-5",
+   "n": 12
+  },
+  {
+   "run": "r4",
+   "component": "retrieval",
+   "iteration": 2,
+   "time": "2026-11-17T05:08:04+00:00",
+   "modes": {
+    "zh|not_in_top3": 9,
+    "en|not_in_top3": 6,
+    "zh|ranked_low": 5,
+    "zh|empty": 3
+   },
+   "change": "The failures cluster around **vocabulary coverage rather than ranking math**: most misses are Chinese questions whose key concepts (share/family, communication/portable, around-the-dock, damp/musty/odour, roller/self-cleaning, resolution, \"how long does it last\", power-on/button/light) never reach t",
+   "train_delta": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "check_delta": null,
+   "parent": "91ea0ccc6ddd",
+   "decision": "rejected",
+   "reason": "immutable: literals copied from train questions: 一闪一闪, 好处, 座子, 按住, 通讯",
+   "flips": "—",
+   "n": 13
+  },
+  {
+   "run": "r4",
+   "component": "retrieval",
+   "iteration": 3,
+   "time": "2026-11-17T05:11:03+00:00",
+   "modes": {
+    "zh|not_in_top3": 9,
+    "en|not_in_top3": 6,
+    "zh|ranked_low": 5,
+    "zh|empty": 3
+   },
+   "change": "The dominant cause is that the right entry is often already close, but sparse/paraphrased discriminators are lost: the product guard can reject valid camera queries, plural/verb stemming and phrase variants are inconsistent, Chinese paraphrases are only partially mapped, and near-duplicate titles wi",
+   "train_delta": 0.0203,
+   "ci": [
+    -0.0203,
+    0.0608
+   ],
+   "check_delta": null,
+   "parent": "91ea0ccc6ddd",
+   "child": "75040b6bbf26",
+   "decision": "rejected",
+   "reason": "gain within noise",
+   "flips": "+16/-9",
+   "n": 14
+  },
+  {
+   "run": "r4",
+   "component": "retrieval",
+   "iteration": 4,
+   "time": "2026-11-17T05:15:40+00:00",
+   "modes": {
+    "zh|not_in_top3": 9,
+    "en|not_in_top3": 6,
+    "zh|ranked_low": 5,
+    "zh|empty": 3
+   },
+   "change": "The dominant remaining cause is **surface-form mismatch**: the KB spells the same concept several ways (HomeBase vs base station/charging dock, “power on” vs “turn on”, mop/mopping, reconnect vs connect), and the pipeline either fails to link those forms (so the right entry is never scored) or over-",
+   "train_delta": -0.0068,
+   "ci": [
+    -0.0236,
+    0.0093
+   ],
+   "check_delta": null,
+   "parent": "91ea0ccc6ddd",
+   "child": "6110e316234e",
+   "decision": "rejected",
+   "reason": "not better",
+   "flips": "+3/-1",
+   "n": 15
+  },
+  {
+   "run": "r4",
+   "component": "retrieval",
+   "iteration": 5,
+   "time": "2026-11-17T05:21:05+00:00",
+   "modes": {
+    "zh|not_in_top3": 9,
+    "en|not_in_top3": 6,
+    "zh|ranked_low": 5,
+    "zh|empty": 3
+   },
+   "change": "The main shared cause is that the retriever was over-filtering by product words found only in titles, and it ignored the curated `Questions` paraphrases plus non-Latin text. I loosened the domain guard to use the whole indexed product corpus, added CJK character n-gram matching and soft scoring on `",
+   "train_delta": 0.0388,
+   "ci": [
+    0.0059,
+    0.0726
+   ],
+   "check_delta": 0.0667,
+   "parent": "91ea0ccc6ddd",
+   "child": "a71dc85f5c7c",
+   "decision": "accepted",
+   "reason": "",
+   "flips": "+14/-2 · +16/-5",
+   "n": 16
+  },
+  {
+   "run": "r4",
+   "component": "retrieval",
+   "iteration": 6,
+   "time": "2026-11-17T05:24:40+00:00",
+   "modes": {
+    "zh|ranked_low": 8,
+    "en|ranked_low": 8,
+    "zh|not_in_top3": 5,
+    "en|not_in_top3": 3
+   },
+   "change": "The dominant cause is near-duplicate ranking: the right entry often matches the query’s customer-style paraphrase, but the scorer only uses `Questions` as loose unigrams and ignores phrase-level overlap, so a twin with noisier title bigrams/IDF artifacts wins. I’m adding ordered phrase-bigram matchi",
+   "train_delta": -0.0059,
+   "ci": [
+    -0.0135,
+    0.0
+   ],
+   "check_delta": null,
+   "parent": "a71dc85f5c7c",
+   "child": "c15a01d7873a",
+   "decision": "rejected",
+   "reason": "not better",
+   "flips": "+0/-0",
+   "n": 17
+  }
+ ],
+ "experience_library_size": 44,
+ "usage": {
+  "models": {
+   "deepseek-flash": {
+    "calls": 6425,
+    "prompt_tokens": 7604136,
+    "completion_tokens": 1412364
+   }
+  },
+  "cached_calls": 8535
+ }
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OntoCare 本体图谱</title>
+<meta name="description" content="OntoCare 的核心本体架构：业务对象、决策约束与证据如何连接。">
+<style>
+:root{--ink:#14203d;--muted:#667085;--line:#e4e8f0;--bg:#f6f8fb;
+--service:#4f63e8;--service-l:#eef1ff;--decision:#d9822b;--decision-l:#fff4e4;--evidence:#7c5ad9;--evidence-l:#f2edfe;--edge:#aab3c5}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;display:flex;flex-direction:column;min-height:100vh;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Helvetica Neue",Arial,sans-serif}
+.topbar{display:flex;align-items:center;gap:20px;padding:10px 24px;background:#fff;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.brand img{width:100px;height:40px;object-fit:contain;background:#111;border-radius:3px}
+.brand b{display:block;font-size:15px;line-height:1.25}
+.brand span span{font-size:12px;color:var(--muted)}
+.view-tabs{display:flex;gap:4px;padding:5px;border-radius:11px;background:#eee;margin:0 auto}
+.view-tabs a{display:flex;align-items:center;justify-content:center;min-width:94px;min-height:40px;padding:8px 18px;border-radius:8px;color:#333;text-decoration:none}
+.view-tabs a:hover{background:#e0e0e0}
+.view-tabs a.active{background:#111;color:#fff;font-weight:600}
+.spacer{width:112px}
+main{flex:1;width:100%;max-width:1320px;margin:0 auto;padding:26px 24px 28px}
+h1{margin:0;font-size:24px;line-height:1.3;font-weight:680;letter-spacing:-.01em}
+.lead{margin:6px 0 12px;color:#475467;font-size:15px}
+.pick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;font-size:13px;color:var(--muted)}
+.pick select{height:34px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:#fff;color:var(--ink);font:inherit;font-size:14px}
+.canvas{height:clamp(500px,70vh,780px);background:#fbfcfe radial-gradient(#d9dfeb 1px,transparent 1px) 0 0/20px 20px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.canvas svg{display:block;width:100%;height:100%}
+.link{stroke:#a4aec2;stroke-width:1;transition:opacity .15s}
+.link.dotted{stroke:#cdd3df;stroke-dasharray:3 3}
+.node{cursor:pointer;outline:none;transition:opacity .15s}
+.node .shape{stroke-width:1;transition:filter .15s,stroke-width .15s}
+.node text{pointer-events:none}
+.term .shape{fill:#eef1fd;stroke:#aab4ea}.term text{fill:#27306b}
+.hub .shape{fill:#e6eafc;stroke:#7f8ee0;stroke-width:1.3}
+.constraint .shape{fill:#fdf3e3;stroke:#efc98e}.constraint text{fill:#8a6320}
+.big .shape{stroke:#e0a95a;stroke-width:1.3}
+.mapping .shape{fill:#eaf8f1;stroke:#a5dcc0}.mapping text{fill:#1d6b49}
+.evidence .shape{fill:#f1edfc;stroke:#c5b6ec}.evidence text{fill:#4f3a96}
+.node:hover .shape,.node:focus-visible .shape,.node.on .shape{stroke-width:1.8;filter:drop-shadow(0 2px 6px rgba(39,48,107,.18))}
+svg.focus .node:not(.near){opacity:.22}
+svg.focus .link:not(.near){opacity:.12}
+.detail{margin-top:14px;min-height:92px;padding:14px 18px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.detail h2{margin:0 0 2px;font-size:15px;font-weight:650}
+.detail p{margin:0;color:#344054}
+.detail .kicker{font-size:12px;color:var(--muted)}
+.detail a{color:#3f5bd9;font-size:13px}
+.detail .eg{margin-top:4px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+@media(max-width:820px){
+  .topbar{flex-wrap:wrap;gap:8px;padding:10px 16px}
+  .view-tabs{order:3;width:100%;margin:0}
+  .view-tabs a{flex:1;min-width:0;padding:6px 8px}
+  .spacer{display:none}
+  main{padding:18px 16px 22px}
+  h1{font-size:21px}
+  .lead{font-size:14px}
+  .canvas{height:auto;overflow-x:auto}
+  .canvas svg{width:920px;height:560px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="OntoCare 首页"><img src="assets/brand/anker-wordmark.png" alt="ANKER" width="100" height="40"><span><b>OntoCare</b><span>安克售后服务</span></span></a>
+  <nav class="view-tabs" aria-label="主导航"><a href="/">用户端</a><a href="/merchant">商家端</a><a href="/ontology" class="active" aria-current="page">本体图谱</a></nav>
+  <div class="spacer"></div>
+</header>
+<main>
+  <h1>本体图谱</h1>
+  <p class="lead">业务概念确定“在说什么”，约束确定“能做什么”，证据确定“凭什么这么说”。</p>
+  <div class="pick"><label for="product">产品</label><select id="product"></select><span id="origin"></span></div>
+  <div class="canvas" id="graph"></div>
+  <section class="detail" id="detail" aria-live="polite"></section>
+</main>
+<script src="ontology-graph-data.js?v=5"></script>
+<script src="ontology-graph.js?v=6"></script>
+</body>
+</html>

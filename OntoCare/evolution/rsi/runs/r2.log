@@ -1,0 +1,4 @@
+17:16:07 start: trace + matrix of the starting harness
+17:16:32 order ['guard', 'retrieval', 'prompt', 'memory'] {'retrieval': 0.169, 'guard': 0.476, 'generation': 0.083}
+17:20:00 guard 1 rejected immutable: pattern list malformed or too large Δtrain 0.0 CI [0.0, 0.0] Δcheck None —
+17:22:12 guard 2 rejected immutable: pasted a train example into a pattern Δtrain 0.0 CI [0.0, 0.0] Δcheck None —

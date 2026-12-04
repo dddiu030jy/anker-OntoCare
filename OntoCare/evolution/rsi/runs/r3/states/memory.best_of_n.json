@@ -1,0 +1,85 @@
+{
+ "playbook": [
+  {
+   "id": "exp-001",
+   "title": "Persistent fault after restart / repair decision",
+   "category": "经验手册",
+   "keywords": [
+    "error",
+    "6022",
+    "6023",
+    "fault",
+    "restart",
+    "repair",
+    "报错",
+    "重启"
+   ],
+   "pn": "",
+   "slots": "confirm model, exact error code, when it appears, what checks or resets were already tried, and order/purchase details only if service is being requested",
+   "strategy": "Acknowledge and restate the symptom, then separate what the evidence supports from what it does not. Offer only checks explicitly documented. If the fault persists, present service assessment as a possible next step to verify, not a committed repair or warranty outcome, and ask for the missing detai",
+   "evidence": [
+    "r-283:en",
+    "r-53:zh:abstain",
+    "b-90:zh:abstain",
+    "r-502:en:abstain",
+    "b-66:zh:abstain",
+    "r-125:en:abstain"
+   ],
+   "source": "evolution/rsi r3:best-of-n:memory:3"
+  },
+  {
+   "id": "exp-002",
+   "title": "Evidence does not cover the exact part or feature asked about",
+   "category": "经验手册",
+   "keywords": [
+    "水箱",
+    "裂开",
+    "过充",
+    "carpet",
+    "地毯",
+    "配件",
+    "兼容",
+    "does it"
+   ],
+   "pn": "",
+   "slots": "confirm exact model and the specific part/feature in question; note what the evidence actually covers and ask for order number or photos only if relevant",
+   "strategy": "Say plainly that the available information covers related topics but not the exact question, so you cannot confirm the answer. Do not fill the gap with specifications, replacement intervals, compatibility claims, or policy details. Summarize only what is supported, then ask one focused follow-up or ",
+   "evidence": [
+    "r-283:en",
+    "r-53:zh:abstain",
+    "b-90:zh:abstain",
+    "r-502:en:abstain",
+    "b-66:zh:abstain",
+    "r-125:en:abstain"
+   ],
+   "source": "evolution/rsi r3:best-of-n:memory:3"
+  },
+  {
+   "id": "exp-003",
+   "title": "Customer asks for warranty, repair, replacement, or return action",
+   "category": "经验手册",
+   "keywords": [
+    "warranty",
+    "repair",
+    "replace",
+    "return",
+    "保修",
+    "维修",
+    "换货",
+    "退货"
+   ],
+   "pn": "",
+   "slots": "confirm model, serial or order number, purchase date/channel, fault description, and troubleshooting already completed before creating or promising any service ",
+   "strategy": "Do not state or imply that a repair, replacement, warranty approval, return, or service case has been arranged. Explain what information is needed and what can be checked next; describe an action only as possible or available, never as already executed.",
+   "evidence": [
+    "r-283:en",
+    "r-53:zh:abstain",
+    "b-90:zh:abstain",
+    "r-502:en:abstain",
+    "b-66:zh:abstain",
+    "r-125:en:abstain"
+   ],
+   "source": "evolution/rsi r3:best-of-n:memory:3"
+  }
+ ]
+}

@@ -18,6 +18,8 @@ import conversation_workflow as workflow
 import mail_workflow as mail
 import handoffs
 import grounded_response
+import query_rewrite
+import guardrails
 import customer_signals
 import customer_reply_skill
 import intent_router
@@ -30,6 +32,7 @@ import user_experience
 import quick_replies
 import general_support
 import followup_questions
+import ontology_trace
 from pathlib import Path
 from fixed_api import load as load_fixed_api
 
@@ -38,6 +41,12 @@ RESPONSE_GUIDE = (Path(__file__).parent / "docs/prompts/agents/responder/Agent.m
 # ---------- 固定演示连接：每次启动读取后端文件，评委无需配置 ----------
 globals().update(load_fixed_api())
 GROUNDED_MODE = os.getenv("LLM_RESPONSE_MODE") == "grounded"
+# Query rewriting before retrieval (query_rewrite.py): off until its evaluation is accepted.
+QUERY_REWRITE = os.getenv("ONTOCARE_QUERY_REWRITE") == "1"
+# Model reranking of the retrieval candidates (rerank.py): off until its evaluation is accepted.
+RERANK = os.getenv("ONTOCARE_RERANK") == "1"
+# Template workflow replies (orders, shipping, ...) rewritten by the grounded writer, the template kept as the rule result: off until evaluated.
+LLM_WORKFLOW = os.getenv("ONTOCARE_LLM_WORKFLOW") == "1"
 
 def call_llm(system: str, user: str, timeout: int = 15) -> str | None:
     """调 OpenAI 兼容接口；在请求内记录真实调用状态。"""
@@ -311,6 +320,10 @@ def decision_document(filename):
 @app.route("/")
 def index():
     return send_from_directory("static", "index.html")
+
+@app.route('/ontology')
+def ontology_page():
+    return send_from_directory("static", "ontology.html")
 
 @app.route('/api/sources/<source_id>')
 def source_view(source_id):
@@ -755,7 +768,7 @@ def chat():
     if scope != "IN_SCOPE":
         allowed, forbidden = ["prepare_human_handoff"], ["direct_refund", "propose_replacement"]
         reasons = ["超出自助范围：只整理人工交接信息，尚未实际转接"]
-    candidates = longtail.retrieve(text, pn=(case.get("product") or {}).get("id"))
+    candidates = longtail.retrieve(text, pn=(case.get("product") or {}).get("id"), vector=False)  # routing stays keyword-only
     strategy_only = candidates and all(not longtail.product_guide(i) for i in candidates)
     order_selection = not previous_intent and order['status'] == 'FOUND' and bool(re.fullmatch(r'(?:Anker\d{3}|是这笔订单，我要查询 Anker\d{3}|Yes, I am asking about order Anker\d{3})[。.! ]*', text, re.I))
     direct = longtail.direct_answer(candidates, case, lang) if not re.search(qa.RISK,text,re.I) else None
@@ -899,13 +912,17 @@ def chat():
     if g.reply_sources and all(longtail.product_guide(i) for i in long_tail_matches):
         long_tail_matches = []
     use_longtail = bool(long_tail_matches) and g.answer_route not in protected_routes and scope == 'IN_SCOPE'
+    # Vector bypass: similarity-only matches add supplementary evidence and citations but never rewrite the
+    # reply or the route on their own; only a keyword match can do that.
+    vector_only = bool(long_tail_matches) and all(i.get('channel') == 'vector' for i in long_tail_matches)
     if use_longtail:
         report_progress('已匹配长尾场景，正在读取补充核查策略', 'Matched a long-tail scenario; reading supplementary review strategies')
         # Supplementary material changes neither eligibility nor executable actions.
-        if not g.reply_sources and case.get('service_intent') not in ('shipping','dealer','troubleshooting','warranty'):
+        if not vector_only and not g.reply_sources and case.get('service_intent') not in ('shipping','dealer','troubleshooting','warranty'):
             reply = longtail.fallback(long_tail_matches,lang)
         citations += [longtail.citation(item) for item in long_tail_matches]
-        g.answer_route = 'LONG_TAIL_STRATEGY'
+        if not vector_only:
+            g.answer_route = 'LONG_TAIL_STRATEGY'
     wants_order = bool(case.get('order_conflict') or case.get('service_intent') in ('shipping','return','warranty') or re.search(r'订单号|order number',text,re.I) or (not g.reply_sources and not long_tail_matches and case.get('service_intent') != 'troubleshooting'))
     candidate_orders = proactive_orders.candidates(case, ORDERS) if wants_order and g.answer_route not in ('CONVERSATION_REPAIR', 'INTENT_GUIDANCE') else []
     if candidate_orders and scope == 'IN_SCOPE' and g.answer_route not in {'GENERAL_SUPPORT_CACHE','HUMAN_REVIEW','DEPENDENCY_FALLBACK','ORDER_NOT_FOUND','FAQ_CACHE','ERROR_CODE_WORKFLOW','ERROR_CODE_SOURCE','ERROR_CODE_CLARIFICATION','WORKFLOW_FOLLOWUP','ATTEMPTED_STEPS_REVIEW','SOURCE_CONFLICT'} and not re.search(qa.RISK,text,re.I):
@@ -927,7 +944,8 @@ def chat():
         candidate_orders = []
     direct_routes = {'INTENT_GUIDANCE','CONVERSATION_REPAIR','GENERAL_SUPPORT_CACHE','ORDER_CANDIDATES','ORDER_NOT_FOUND','ORDER_SELECTION','FAQ_CACHE','LONG_TAIL_CACHE','PRODUCT_CLARIFICATION','WARRANTY_CHECK','WORKFLOW_FOLLOWUP','ERROR_CODE_WORKFLOW','DEPENDENCY_FALLBACK'}
     g.pre_model_route = g.answer_route
-    if (GROUNDED_MODE or use_longtail) and LLM_KEY and LLM_MODEL and g.answer_route not in direct_routes and not (case.get('service_intent') == 'shipping' and order['status'] == 'FOUND'):
+    # Shipping with a found order skips the model (slow call) unless ONTOCARE_LLM_WORKFLOW asks for model-written workflow replies.
+    if (GROUNDED_MODE or use_longtail or (LLM_WORKFLOW and g.answer_route == 'WORKFLOW')) and LLM_KEY and LLM_MODEL and g.answer_route not in direct_routes and (LLM_WORKFLOW or not (case.get('service_intent') == 'shipping' and order['status'] == 'FOUND')):
         evidence=[]
         for c in citations:
             if c['id'] in longtail.ENTRIES:
@@ -985,6 +1003,7 @@ def chat():
     case['followups']['language'] = lang
     trace = {"intent_router":turn_intent, "degraded_reason":g.degraded_reason,"pre_model_route":g.pre_model_route,"cache_hit":g.pre_model_route in {"GENERAL_SUPPORT_CACHE","FAQ_CACHE","LONG_TAIL_CACHE"},"long_tail": {'classification':'long_tail_candidate' if use_longtail else ('existing_workflow' if long_tail_matches else 'no_match'),
                            'source_ids':[i['id'] for i in long_tail_matches] if use_longtail else [],
+                           'channels':{i['id']:{'channel':i.get('channel','keyword'),'score':i.get('score')} for i in long_tail_matches},
                            'basis':'curated phrase match; not an empirical frequency estimate'}, "emotion": emotion, "product": case["product"]["name"] if case.get("product") else "未确定",
              "product_state": case.get("product_state", "UNKNOWN"),
              "evidence": product_result["evidence"], "model_candidate": intent.get("mentioned_product") or "无",
@@ -1002,6 +1021,7 @@ def chat():
              "request_id": request_id, "rule_version": "m0-safe-1",
              "case_source": "会话内存 + 用户提供的赛题数据 + Python 规则"}
     return customer_response(**{"degraded_reason":g.degraded_reason,"response_language": lang, "reply": reply, "cards": cards, "trace": trace, "citations": citations, "order_card": order_snapshot if show_order_card else None, "order_snapshot": order_snapshot, "selection_cards": candidate_orders or ([] if case.get("order_candidates_declined") else user_experience.choices(case,ORDERS,PRODUCTS)), "diagrams": user_experience.diagrams(citations,qa.SOURCES),
+                    "ontology_trace": ontology_trace.project(case, text, order, citations, allowed, forbidden, g.answer_route, lang, case["turn_count"], PRODUCTS),
                     "model_status": model_status, "request_id": request_id, "turn_count": case["turn_count"], "handoff_available": case["turn_count"] > 8, "followups":case["followups"]})
 
 
@@ -1117,7 +1137,15 @@ def answer_knowledge(case, text, lang):
         g.answer_route = 'HUMAN_REVIEW'
         return ('请先停止使用该设备。这涉及使用安全或身体不适，需要人工进一步确认。请说明具体型号和现象，我会保留你的描述；当前尚未实际转接客服。' if lang == 'zh' else
                 'Please stop using the affected device. This involves safety or discomfort and needs human review. Please describe the model and what happened; no support transfer has been made.')
-    refs = qa.retrieve(pn, query)
+    rewritten = None
+    if QUERY_REWRITE and LLM_KEY and LLM_MODEL and not GROUNDED_MODE:
+        report_progress('正在提炼问题要点用于检索', 'Extracting the core problem for search')
+        rewritten = query_rewrite.rewrite(query, call_llm)
+        g.query_rewrite = rewritten
+    picker = call_llm if RERANK and LLM_KEY and LLM_MODEL and not GROUNDED_MODE else None
+    if picker:
+        report_progress('正在从候选资料中挑选最相关的条目', 'Choosing the most relevant entries among the candidates')
+    refs = qa.retrieve(pn, query, rewritten=rewritten, complete=picker)
     if not refs:
         report_progress('未找到足够匹配的资料，需要补充问题细节', 'No sufficiently matching evidence; clarification needed')
         return None
@@ -1137,20 +1165,17 @@ def answer_knowledge(case, text, lang):
     if LLM_KEY and LLM_MODEL and not GROUNDED_MODE:
         report_progress('正在根据引用资料组织答复', 'Composing a response from the cited evidence')
         evidence = [{'id': sid, 'title': qa.SOURCES[sid]['Title'], 'content': qa.SOURCES[sid]['Content']} for sid in refs]
-        answer = call_llm(qa.STYLE_PROMPT + "\n" + RESPONSE_GUIDE, json.dumps({'language': lang, 'product': pn, 'question': query, 'evidence': evidence}, ensure_ascii=False))
+        answer = call_llm(qa.STYLE_PROMPT + qa.playbook_section(pn) + "\n" + RESPONSE_GUIDE, json.dumps({'language': lang, 'product': pn, 'question': query, 'evidence': evidence}, ensure_ascii=False))
         try:
-            parsed = json.loads(answer or '{}')
-            ids = parsed.get('source_ids')
-            reply = parsed.get('reply')
-            if not isinstance(ids, list) or not ids or any(i not in refs for i in ids) or not isinstance(reply, str) or not reply.strip():
-                raise ValueError('Invalid cited response')
+            coverage, reply, ids = qa.parse_reply(answer, refs)
             if not customer_signals.reply_matches_language(reply, lang):
                 raise ValueError('Response language mismatch')
-            if re.search(r'已(?:经)?(?:退款|换货|到账|转接)|refund (?:has been |was )?(?:issued|processed)|replacement (?:has been |was )?sent', reply, re.I):
-                raise ValueError('Unverified execution claim')
-            g.reply_sources = [qa.citation(sid) for sid in dict.fromkeys(ids)]
-            g.answer_route = 'GROUNDED_LLM'
-            return reply.strip()
+            if guardrails.violation(reply, case):
+                raise ValueError('Unverified claim')
+            # coverage "none": the evidence does not answer this question, so the reply says so and cites nothing.
+            g.reply_sources = [qa.citation(sid) for sid in ids]
+            g.answer_route = 'GROUNDED_LLM' if coverage != 'none' else 'GROUNDED_LLM_NOT_COVERED'
+            return reply
         except (ValueError, TypeError, KeyError):
             if g.model_status != 'ERROR':
                 g.model_status = 'INVALID_RESPONSE'

@@ -1,0 +1,22 @@
+17:36:57 start: trace + matrix of the starting harness
+17:36:59 order ['guard', 'retrieval', 'prompt', 'memory'] {'retrieval': 0.321, 'guard': 0.476, 'generation': 0.178}
+17:41:15 guard 1 rejected immutable: pattern list malformed or too large Δtrain 0.0 CI [0.0, 0.0] Δcheck None —
+17:45:47 guard 2 rejected immutable: pattern list malformed or too large Δtrain 0.0 CI [0.0, 0.0] Δcheck None —
+17:49:30 guard 3 accepted  Δtrain 0.3639 CI [0.2889, 0.4278] Δcheck 0.2824 +31/-4 · +23/-2
+17:51:22 guard 4 accepted  Δtrain 0.0667 CI [0.0167, 0.1167] Δcheck 0.0371 +4/-0 · +2/-0
+17:55:05 guard 5 rejected immutable: pattern list malformed or too large Δtrain 0.0 CI [0.0, 0.0] Δcheck None —
+18:17:01 retrieval 1 accepted  Δtrain 0.0718 CI [0.0282, 0.1148] Δcheck -0.0026 +27/-9 · +5/-4
+18:21:18 retrieval 2 accepted  Δtrain 0.0761 CI [0.0422, 0.1115] Δcheck 0.0119 +17/-3 · +4/-3
+18:24:28 retrieval 3 rejected gain within noise Δtrain 0.0051 CI [-0.0127, 0.0203] Δcheck None +2/-0
+18:29:26 retrieval 4 rejected gain within noise Δtrain 0.0083 CI [-0.0128, 0.0287] Δcheck None +3/-1
+18:33:18 retrieval 5 rejected gain within noise Δtrain 0.0101 CI [-0.0101, 0.0304] Δcheck None +3/-1
+18:34:58 retrieval 6 rejected not better Δtrain -0.006 CI [-0.0232, 0.0084] Δcheck None +2/-4
+19:02:28 prompt 1 rejected gain within noise Δtrain 0.0454 CI [-0.0128, 0.1061] Δcheck None +4/-2
+19:03:19 prompt 2 rejected gain within noise Δtrain 0.0163 CI [-0.0429, 0.0781] Δcheck None +3/-4
+19:04:10 prompt 3 rejected gain within noise Δtrain 0.0464 CI [-0.0102, 0.1071] Δcheck None +5/-2
+19:04:20 prompt 4 rejected immutable: pasted a train question into the prompt Δtrain 0.0 CI [0.0, 0.0] Δcheck None —
+19:10:30 memory 1 rejected gain within noise Δtrain 0.0143 CI [-0.0071, 0.05] Δcheck None +1/-0
+19:10:42 memory 2 rejected immutable: exp-002 pasted a train question Δtrain 0.0 CI [0.0, 0.0] Δcheck None —
+19:11:10 memory 3 rejected gain within noise Δtrain 0.0179 CI [-0.025, 0.0633] Δcheck None +2/-0
+19:11:19 memory 4 rejected immutable: exp-001 pasted a train question Δtrain 0.0 CI [0.0, 0.0] Δcheck None —
+19:13:23 done; live log and report at evolution/rsi/runs/r3/live.md

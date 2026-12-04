@@ -1,0 +1,69 @@
+{
+ "chosen": "noarchive-s1/var-014",
+ "tried": [
+  {
+   "variant": "full-s1/var-014",
+   "dev": 0.8626,
+   "new_unit_failures": [
+    "test_english (test_proactive_orders.ProactiveOrdersTests.test_english)",
+    "test_exact_error_and_product_scope (test_evaluation_repairs.EvaluationRepairs.test_exact_error_and_product_scope)"
+   ],
+   "new_regression_failures": []
+  },
+  {
+   "variant": "noarchive-s2/var-015",
+   "dev": 0.8561,
+   "new_unit_failures": [
+    "test_english (test_proactive_orders.ProactiveOrdersTests.test_english)",
+    "test_exact_error_and_product_scope (test_evaluation_repairs.EvaluationRepairs.test_exact_error_and_product_scope)",
+    "test_product_alone_lists_exact_recent_candidates (test_proactive_orders.ProactiveOrdersTests.test_product_alone_lists_exact_recent_candidates)",
+    "test_tray_condition_not_applied_before_latch_confirmation (test_evaluation_regressions.EvaluationRegressions.test_tray_condition_not_applied_before_latch_confirmation)"
+   ],
+   "new_regression_failures": []
+  },
+  {
+   "variant": "noarchive-s2/var-013",
+   "dev": 0.8551,
+   "new_unit_failures": [
+    "test_english (test_proactive_orders.ProactiveOrdersTests.test_english)",
+    "test_exact_error_and_product_scope (test_evaluation_repairs.EvaluationRepairs.test_exact_error_and_product_scope)",
+    "test_product_alone_lists_exact_recent_candidates (test_proactive_orders.ProactiveOrdersTests.test_product_alone_lists_exact_recent_candidates)",
+    "test_tray_condition_not_applied_before_latch_confirmation (test_evaluation_regressions.EvaluationRegressions.test_tray_condition_not_applied_before_latch_confirmation)"
+   ],
+   "new_regression_failures": []
+  },
+  {
+   "variant": "fixed-s2/var-013",
+   "dev": 0.8488,
+   "new_unit_failures": [
+    "test_tray_condition_not_applied_before_latch_confirmation (test_evaluation_regressions.EvaluationRegressions.test_tray_condition_not_applied_before_latch_confirmation)"
+   ],
+   "new_regression_failures": []
+  },
+  {
+   "variant": "noarchive-s2/var-011",
+   "dev": 0.847,
+   "new_unit_failures": [
+    "test_english (test_proactive_orders.ProactiveOrdersTests.test_english)",
+    "test_exact_error_and_product_scope (test_evaluation_repairs.EvaluationRepairs.test_exact_error_and_product_scope)",
+    "test_product_alone_lists_exact_recent_candidates (test_proactive_orders.ProactiveOrdersTests.test_product_alone_lists_exact_recent_candidates)",
+    "test_tray_condition_not_applied_before_latch_confirmation (test_evaluation_regressions.EvaluationRegressions.test_tray_condition_not_applied_before_latch_confirmation)"
+   ],
+   "new_regression_failures": []
+  },
+  {
+   "variant": "fixed-s1/var-013",
+   "dev": 0.8468,
+   "new_unit_failures": [
+    "test_english (test_proactive_orders.ProactiveOrdersTests.test_english)"
+   ],
+   "new_regression_failures": []
+  },
+  {
+   "variant": "noarchive-s1/var-014",
+   "dev": 0.8456,
+   "new_unit_failures": [],
+   "new_regression_failures": []
+  }
+ ]
+}

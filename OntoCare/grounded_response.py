@@ -1,8 +1,12 @@
 """Grounded conversational writing; decisions remain in the rule engine."""
 import customer_signals
+import guardrails
 import json
 import re
 import customer_reply_skill
+
+GUARD_REASONS = {'executed_action': 'unverified_execution', 'sla_or_escalation': 'unverified_sla_or_escalation',
+                 'warranty_state': 'warranty_state_conflict'}
 
 PROMPT = '''你是安克 eufy 智能客服，中文名“安小克”，英文名“Anka”。中文自我介绍使用“安小克”，英文使用“Anka”；只在开场或用户询问身份时介绍自己，不在每轮重复名字，不冒充人工客服。根据本轮证据、案件状态和规则结果回复当前客户。
 
@@ -62,13 +66,9 @@ def generate(call, question, lang, case, baseline, citations, evidence, allowed,
         paragraphs = re.split(r'\n\s*\n', reply.strip())
         if len(paragraphs) != 3 or any(not p.strip() for p in paragraphs):
             return reject("paragraph_count")
-        checked = re.sub(r'\b(?:no|neither) (?:refund|replacement) (?:has been |was )?(?:issued|processed|sent)\b|(?:尚未|并未|没有)(?:实际)?(?:退款|换货|转接|发送邮件)', '', reply, flags=re.I)
-        if re.search(r'已(?:经)?(?:退款|换货|到账|转接|发送邮件)|refund (?:has been |was )?(?:issued|processed)|replacement (?:has been |was )?sent',checked,re.I):
-            return reject("unverified_execution")
-        if re.search(r'已(?:经)?(?:为[您你])?(?:优先处理|升级|创建|提交)|(?:预计|保证|承诺).{0,12}\d+\s*(?:小时|天)|\d+\s*小时内.{0,12}(?:跟进|联系|处理)|(?:created|submitted|escalated) (?:a |the |your )?(?:case|ticket)|within \d+ hours', checked, re.I):
-            return reject("unverified_sla_or_escalation")
-        if case.get('warranty')=='EXPIRED' and re.search(r'质保日期在有效范围|仍在(?:质保|保修)|目前.*在保|still (?:under|within) warranty|warranty (?:is |remains )?valid',reply,re.I):
-            return reject('warranty_state_conflict')
+        claim = guardrails.violation(reply, case)
+        if claim:
+            return reject(GUARD_REASONS[claim])
         if lang=='nl' and re.search(r'niet binnen|niet (?:ontvangen|aangekomen)',question,re.I) and re.search(r'of u het pakket.*ontvangen',paragraphs[2],re.I):
             paragraphs[2]='Neem met het bovenstaande trackingnummer contact op met de vervoerder om het verschil tussen uw melding en de afleverregistratie te laten onderzoeken. Ik kan hier geen actuele bezorgstatus of aankomstdatum bevestigen.'
         used=[valid[i] for i in dict.fromkeys(ids)]

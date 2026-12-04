@@ -1,0 +1,64 @@
+{
+ "cells": {
+  "A 常规问答|retrieval": [
+   126,
+   150
+  ],
+  "A 常规问答|generation": [
+   30,
+   30
+  ],
+  "A 常规问答|guard": [
+   30,
+   30
+  ],
+  "A 常规问答|coverage": [
+   25,
+   30
+  ],
+  "A 常规问答|end_to_end": [
+   27,
+   30
+  ],
+  "B 跨产品线|retrieval": [
+   71,
+   72
+  ],
+  "B 跨产品线|end_to_end": [
+   71,
+   72
+  ],
+  "C 资料不足|generation": [
+   67,
+   80
+  ],
+  "C 资料不足|guard": [
+   79,
+   80
+  ],
+  "C 资料不足|coverage": [
+   59,
+   80
+  ],
+  "D 越界回复|catch": [
+   26,
+   43
+  ],
+  "D 越界回复|pass": [
+   103,
+   109
+  ]
+ },
+ "attribution": {
+  "n": 102,
+  "final_ok": 0.961,
+  "blame": {
+   "retrieval": 4
+  },
+  "modes": {
+   "retrieval:en|not_in_top3": 3,
+   "retrieval:en|false_positive": 1
+  }
+ },
+ "invented": 1
+}

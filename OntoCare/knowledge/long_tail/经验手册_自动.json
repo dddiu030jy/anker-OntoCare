@@ -1,0 +1,40 @@
+[
+ {
+  "id": "exp-001",
+  "title": "Match the exact scenario before choosing coverage",
+  "category": "经验手册",
+  "strategy": "Restate the customer's precise situation first (error code, model/PN, quantity asked, stated condition such as 'nothing is in the way'), then check whether the evidence addresses that same situation. If it covers only a neighbouring case or a broader topic, do not choose full: name the supported par",
+  "evidence": [
+   "r-568:en",
+   "r-81:zh",
+   "r-265:en",
+   "r-50:zh",
+   "r-47:zh",
+   "r-212:en:gap",
+   "r-125:zh:abstain",
+   "r-496:en:gap",
+   "b-90:zh:abstain",
+   "r-502:en:abstain"
+  ],
+  "source": "evolution/rsi r6:context:7"
+ },
+ {
+  "id": "exp-002",
+  "title": "Evidence-only steps and give the available resolution first",
+  "category": "经验手册",
+  "strategy": "Before sending, scan every step, part name, liquid amount and any bracketed citation and delete anything not literally in the supplied evidence; never fill a gap with general troubleshooting knowledge. When the evidence does state a concrete resolution (repair, warranty service, replacement, a speci",
+  "evidence": [
+   "r-568:en",
+   "r-81:zh",
+   "r-265:en",
+   "r-50:zh",
+   "r-47:zh",
+   "r-212:en:gap",
+   "r-125:zh:abstain",
+   "r-496:en:gap",
+   "b-90:zh:abstain",
+   "r-502:en:abstain"
+  ],
+  "source": "evolution/rsi r6:context:7"
+ }
+]

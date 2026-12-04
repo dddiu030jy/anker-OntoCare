@@ -53,108 +53,146 @@
     if(count===3)return {height:280,points:[{x:170,y:60},{x:84,y:205},{x:256,y:205}]};
     return {height:Math.ceil(count/2)*130,points:Array.from({length:count},(_,i)=>({x:i%2?256:84,y:60+Math.floor(i/2)*130}))};
   }
+  /* Older saved turns have no typed trace; show their entities linked to the sentence. */
+  function traceFrom(data,turn,message,legacy){
+    if(data&&data.ontology_trace)return data.ontology_trace;
+    const cls={Product:'Product',Order:'Order',KnowledgeItem:'KnowledgeItem',Policy:'Rule',ReviewStrategy:'ReviewStrategy'};
+    const said='turn:'+turn;
+    const nodes=[{id:said,cls:'Utterance',label:message.slice(0,14),detail:message}];
+    const edges=[];
+    for(const node of legacy.nodes){nodes.push({id:node.key,cls:cls[node.type]||'KnowledgeItem',label:node.label,detail:node.description,url:node.reference?.url||null});edges.push({from:said,to:node.key,rel:''});}
+    return {turn,nodes,edges,mentions:[]};
+  }
+  function merge(records){
+    const nodes=new Map(),edges=new Map();
+    for(const record of records){
+      for(const node of record.trace.nodes){
+        const merged=nodes.get(node.id)||{...node,sources:[]};
+        if(!merged.sources.some(source=>source.turn===record.turn))merged.sources.push({turn:record.turn,messageId:record.messageId,message:record.message});
+        nodes.set(node.id,merged);
+      }
+      for(const edge of record.trace.edges){const key=edge.from+'|'+edge.to;if(!edges.has(key))edges.set(key,{...edge});}
+    }
+    return {nodes:[...nodes.values()],edges:[...edges.values()]};
+  }
   function mount({element,log,sessionId,storage}){
-    let records=[],selected=null,sequence=0,lastMessage=null,language='zh',key='';
+    let records=[],focusTurn=null,selected=null,sequence=0,lastMessage=null,language='zh',key='',network=null,showAll=false;
+    const STRUCTURAL=new Set(['溯源','依据','source','supports','参考','guides']);
     const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node;};
-    const svg=(tag,attrs)=>{const node=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v]of Object.entries(attrs||{}))node.setAttribute(k,String(v));return node;};
     const text=(zh,en)=>language==='en'?en:zh;
-    const types={Product:['产品','Product'],Order:['订单','Order'],KnowledgeItem:['知识','Knowledge'],Policy:['规则','Policy'],ReviewStrategy:['核查','Review']};
-    function typeLabel(type){return types[type]?.[language==='en'?1:0]||type;}
-    const heading=el('div',undefined,'ontology-heading'),title=el('h2','对话本体'),eyebrow=el('span','Service Ontology','ontology-eyebrow');
+    const heading=el('div',undefined,'ontology-heading'),title=el('h2','这句话对应的本体'),eyebrow=el('span','Ontology','ontology-eyebrow');
     heading.append(el('div'));heading.firstChild.append(eyebrow,title);
     const counter=el('span','0','ontology-count');heading.append(counter);
-    const subtitle=el('p','只展示当前对话关联的信息','ontology-subtitle');
+    const subtitle=el('p','','ontology-subtitle');
+    const turns=el('div',undefined,'ontology-turns'),said=el('div',undefined,'ontology-said');
     const canvas=el('div',undefined,'ontology-canvas');canvas.setAttribute('aria-label','会话信息关联图');
     const legend=el('div',undefined,'ontology-legend'),detail=el('section',undefined,'ontology-detail');
-    const status=el('p','点击节点，定位到关联提问','ontology-status');status.setAttribute('role','status');
+    const status=el('p','','ontology-status');status.setAttribute('role','status');
     const mobile=el('details',undefined,'ontology-mobile');mobile.open=true;
     const mobileTitle=el('summary','对话本体 · 点击查看');
-    const content=el('div',undefined,'ontology-content');content.append(heading,subtitle,canvas,legend,detail,status);
+    const content=el('div',undefined,'ontology-content');content.append(heading,subtitle,turns,said,canvas,legend,detail,status);
     mobile.id='judge-ontology-sheet';mobile.append(mobileTitle,content);element.replaceChildren(mobile);
     const graphToggle=el('button','图谱 · 0','mobile-graph-toggle');graphToggle.type='button';graphToggle.setAttribute('aria-controls',mobile.id);graphToggle.setAttribute('aria-expanded','false');
     document.querySelector('.chat-head').insertBefore(graphToggle,document.getElementById('newChat'));
     graphToggle.onclick=()=>{mobile.open=!mobile.open;};
-    mobile.addEventListener('toggle',()=>graphToggle.setAttribute('aria-expanded',String(mobile.open)));
+    mobile.addEventListener('toggle',()=>{graphToggle.setAttribute('aria-expanded',String(mobile.open));if(mobile.open&&network)network.fit();});
 
     const narrow=window.matchMedia('(max-width: 800px)');mobile.open=!narrow.matches;narrow.addEventListener('change',event=>{mobile.open=!event.matches;});
     function save(){try{storage?.setItem(key,JSON.stringify({records}));}catch{}}
-    function reset(id){key='ontocare_graph_'+id;records=[];selected=null;lastMessage=null;sequence=0;render();}
+    function reset(id){key='ontocare_graph_'+id;records=[];focusTurn=null;selected=null;lastMessage=null;sequence=0;if(network)network.clear();render();}
     function registerMessage(message){message.id='chat-user-'+(++sequence);message.tabIndex=-1;lastMessage=message;}
+    function markMessage(turn){
+      log.querySelectorAll('.msg.user.graph-selected').forEach(item=>item.classList.remove('graph-selected'));
+      const record=records.find(item=>item.turn===turn);const target=record&&document.getElementById(record.messageId);
+      if(target)target.classList.add('graph-selected');
+    }
     function jump(source){
       const target=document.getElementById(source.messageId);
       if(!target||!log.contains(target)){status.textContent=text('关联消息不在当前会话中。','The message is not in this conversation.');return;}
       const top=target.getBoundingClientRect().top-log.getBoundingClientRect().top+log.scrollTop-Math.max(20,(log.clientHeight-target.offsetHeight)/2);
       log.scrollTo({top:Math.max(0,top),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-      target.focus({preventScroll:true});target.classList.add('message-linked');if(narrow.matches)mobile.open=false;
+      target.classList.add('message-linked');if(narrow.matches)mobile.open=false;
       setTimeout(()=>target.classList.remove('message-linked'),1800);
-      status.textContent=text('已定位到第 '+source.turn+' 轮提问','Located question in turn '+source.turn);
     }
+    function className(cls){const info=root.OntologyNetwork.CLASSES[cls];return info?(language==='en'?info.en:info.name):cls;}
     function showDetail(node){
       detail.replaceChildren();if(!node)return;
-      detail.append(el('strong',node.label),el('p',node.description));
+      const name=el('strong',className(node.cls)+' · '+node.label);detail.append(name);
+      if(node.detail)detail.append(el('p',node.detail));
       const list=el('div',undefined,'ontology-source-list');
-      for(const source of [...node.sources].reverse()){
-        const button=el('button',text('第 '+source.turn+' 轮 · ','Turn '+source.turn+' · ')+source.message);button.type='button';button.title=source.message;
-        button.onclick=()=>jump(source);list.append(button);
+      for(const source of [...(node.sources||[])].reverse()){
+        const button=el('button',text('第 '+source.turn+' 句 · ','Turn '+source.turn+' · ')+source.message);button.type='button';button.title=source.message;
+        button.onclick=()=>{focus(source.turn);jump(source);};list.append(button);
       }
       detail.append(list);
-      if(node.reference?.url){
-        try{const url=new URL(node.reference.url,location.href);if(url.origin===location.origin&&url.pathname.startsWith('/api/sources/')){
+      if(node.url){
+        try{const url=new URL(node.url,location.href);if(url.origin===location.origin&&url.pathname.startsWith('/api/sources/')){
           const link=el('a',text('查看引用原文 ↗','Open source ↗'));link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';detail.append(link);
         }}catch{}
       }
     }
-    function icon(type){
-      const view=svg('svg',{viewBox:'0 0 24 24',width:22,height:22,fill:'none',stroke:'currentColor','stroke-width':1.6,'aria-hidden':'true'});
-      const paths={Product:['M12 3 3 8l9 5 9-5-9-5Z','M3 8v9l9 5 9-5V8','M12 13v9','m7 5 10 5'],Order:['M7 3h10l3 3v15H4V3h3Z','M8 8h8M8 12h8M8 16h5'],Policy:['M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6l-8-3Z','m8 12 3 3 5-6'],ReviewStrategy:['M4 6h16M4 12h16M4 18h16','M8 3v6M16 9v6M10 15v6'],KnowledgeItem:['M12 5C8 2 3 4 3 4v16s5-2 9 1c4-3 9-1 9-1V4s-5-2-9 1Z','M12 5v16']};
-      for(const d of paths[type]||paths.KnowledgeItem)view.append(svg('path',{d,'stroke-linecap':'round','stroke-linejoin':'round'}));return view;
+    function current(){return records.find(record=>record.turn===focusTurn)||records.at(-1);}
+    function view(){
+      const record=current();if(!record)return {focus:null,hot:null,selected:null};
+      return {focus:showAll?new Set(record.trace.nodes.map(node=>node.id)):null,hot:new Set(record.trace.edges.map(edge=>edge.from+'|'+edge.to)),selected};
+    }
+    function pick(node){selected=node.id;const merged=merge(records).nodes.find(item=>item.id===node.id);network.focus(view());showDetail(merged);}
+    function focus(turn){focusTurn=turn;selected=null;detail.replaceChildren();render();}
+    function renderTurn(){
+      const record=current();
+      turns.replaceChildren();said.replaceChildren();
+      if(!record)return;
+      for(const item of records){const button=el('button',text('第 '+item.turn+' 句','Turn '+item.turn));button.type='button';button.title=item.message;button.setAttribute('aria-pressed',String(item===record));button.onclick=()=>{focus(item.turn);jump(item);};turns.append(button);}
+      if(records.length>1){const all=el('button',text('全部','All'));all.type='button';all.setAttribute('aria-pressed',String(showAll));all.onclick=()=>{showAll=!showAll;network?.clear();render();};turns.append(all);}
+      const quote=el('div');quote.append(el('b',text('用户说：','User: ')),document.createTextNode(record.message));said.append(quote);
+      if(record.trace.mentions.length){
+        const row=el('div',undefined,'ontology-mentions');
+        for(const mention of record.trace.mentions){
+          const node=record.trace.nodes.find(item=>item.id===mention.node);if(!node)continue;
+          const chip=el('button');chip.type='button';chip.append(document.createTextNode(mention.text+' '),el('i','→ '+className(node.cls)));
+          chip.onclick=()=>pick(node);row.append(chip);
+        }
+        said.append(row);
+      }
     }
     function render(){
-      title.textContent=text('对话本体','Conversation graph');subtitle.textContent=text('全部对话 · 点击节点回到对应提问','All conversations · Select a node to revisit a question');
-      const graph=combine(records);
-      graphToggle.textContent=text('图谱 · ','Graph · ')+graph.nodes.length;counter.textContent=graph.nodes.length;mobileTitle.textContent=text('对话本体','Conversation graph')+(graph.nodes.length?' · '+graph.nodes.length+text(' 项信息',' items'):'');
-      canvas.replaceChildren();legend.replaceChildren();
-      if(!graph.nodes.length){
-        canvas.style.height='220px';const empty=el('div',undefined,'ontology-empty');const visual=el('div',undefined,'ontology-empty-dots');visual.setAttribute('aria-hidden','true');visual.append(el('i'),el('i'),el('i'));
-        empty.append(visual,el('strong',text('让服务依据，看得见','See the evidence behind the answer')),el('p',text('发出第一句提问，连接你的产品、订单与知识。','Products, orders and cited knowledge will appear here.')));canvas.append(empty);detail.replaceChildren();
-        status.textContent=text('连线表示同一轮对话涉及的信息','Connections indicate information involved in the same turn');return;
+      title.textContent=text('这句话对应的本体','Ontology for this message');
+      subtitle.textContent=text('点左边任意一句话，图上会亮起它对应的部分','Select any message to light up its part of the graph');
+      const shown=showAll?records.slice(-5).concat(records.filter(item=>item.turn===focusTurn&&!records.slice(-5).includes(item))):records.filter(item=>item===current());
+      const graph=merge(shown);const center=current()&&'turn:'+current().turn;graph.nodes=graph.nodes.map(node=>({...node,hub:node.id===center}));graph.edges=graph.edges.map(edge=>({...edge,dotted:STRUCTURAL.has(edge.rel)}));
+      const total=graph.nodes.length;
+      graphToggle.textContent=text('图谱 · ','Graph · ')+records.length;counter.textContent=total;mobileTitle.textContent=text('对话本体','Conversation graph')+(total?' · '+total+text(' 个节点',' nodes'):'');
+      legend.replaceChildren();renderTurn();
+      if(!total){
+        canvas.classList.remove('has-network');network=null;canvas.style.height='220px';
+        const empty=el('div',undefined,'ontology-empty');const visual=el('div',undefined,'ontology-empty-dots');visual.setAttribute('aria-hidden','true');visual.append(el('i'),el('i'),el('i'));
+        empty.append(visual,el('strong',text('让服务依据，看得见','See the evidence behind the answer')),el('p',text('发出第一句提问，这里会画出它经过的产品、规则和证据。','Your first message will draw its path through products, rules and evidence.')));
+        canvas.replaceChildren(empty);detail.replaceChildren();status.textContent='';return;
       }
-      const layout=positions(graph.nodes.length);canvas.style.height=layout.height+'px';
-      const lines=svg('svg',{viewBox:'0 0 340 '+layout.height,preserveAspectRatio:'none','aria-hidden':'true'});lines.classList.add('ontology-links');
-      const points=new Map(graph.nodes.map((node,index)=>[node.key,layout.points[index]]));
-      for(const edge of graph.edges){
-        const a=points.get(edge.from),b=points.get(edge.to);if(!a||!b)continue;
-        lines.append(svg('path',{d:`M ${a.x} ${a.y} C ${a.x} ${(a.y+b.y)/2} ${b.x} ${(a.y+b.y)/2} ${b.x} ${b.y}`,fill:'none',stroke:'#c7d2e1','stroke-width':1.6}));
-        const x=(a.x+b.x)/2,y=(a.y+b.y)/2;
-        lines.append(svg('rect',{x:x-17,y:y-9,width:34,height:18,rx:9,fill:'#f4f7fc'}));
-        const label=svg('text',{x,y:y+3,'text-anchor':'middle',fill:'#8290a5','font-size':9});label.textContent=text('关联','link');lines.append(label);
-      }
-      canvas.append(lines);
-      graph.nodes.forEach((node,index)=>{
-        const point=layout.points[index],button=el('button',undefined,'ontology-node');button.type='button';button.style.left=(point.x/340*100)+'%';button.style.top=point.y+'px';button.style.setProperty('--node-color',COLORS[node.type]);
-        button.setAttribute('aria-label',typeLabel(node.type)+' · '+node.label+' · '+text('定位关联提问','Locate related question'));button.setAttribute('aria-pressed',String(node.key===selected));button.dataset.nodeKey=node.key;
-        button.append(icon(node.type),el('span',typeLabel(node.type),'ontology-node-type'),el('b',node.label),el('small',node.id));
-        button.title=node.description;
-        button.onclick=()=>{selected=node.key;canvas.querySelectorAll('.ontology-node').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));showDetail(node);jump(node.sources.at(-1));};
-        canvas.append(button);
-      });
-      for(const type of new Set(graph.nodes.map(node=>node.type))){const item=el('span',typeLabel(type));item.style.setProperty('--node-color',COLORS[type]);legend.append(item);}
-      showDetail(graph.nodes.find(node=>node.key===selected));
-      status.textContent=text(graph.nodes.length+' 项信息 · 连线表示同轮关联',graph.nodes.length+' items · Connections link information from the same turn');
+      if(!network){canvas.style.height='';canvas.classList.add('has-network');network=root.OntologyNetwork.create(canvas,{id:'chat',label:text('本轮对话的本体关系','Ontology for this conversation'),maxWidth:112,labelSize:11,minWidth:440,ringX:118,ringY:92,onSelect:pick});}
+      else network.clear();
+      network.update(graph.nodes,graph.edges,view());
+      markMessage(current()?.turn);
+      const colors=root.OntologyNetwork.CLASSES;
+      const groups=root.OntologyNetwork.GROUPS;for(const group of new Set(graph.nodes.map(node=>colors[node.cls]?.group||'term'))){const item=el('span',groups[group][language==='en'?1:0]);item.style.setProperty('--node-color',{term:'#aab4ea',constraint:'#efc98e',evidence:'#c5b6ec',mapping:'#a5dcc0'}[group]);legend.append(item);}
+      showDetail(graph.nodes.find(node=>node.id===selected));
+      status.textContent=showAll?text('蓝线是这句话走过的路径，淡色是其他句子的内容','Blue lines are this message\'s path; faded nodes come from other messages'):text('中心是这句话，向外是它涉及的对象、约束和证据','This message is at the centre, surrounded by its objects, constraints and evidence');
     }
     function commit(data){
       if(!lastMessage)return;
       const turn=Number(data.turn_count||data.followups?.ontology?.revision);if(!Number.isInteger(turn)||turn<1)return;
-      if(records.length&&turn<=records.at(-1).turn)records=[];
-      const record={turn,messageId:lastMessage.id,message:lastMessage.textContent.slice(0,100),...normalize(data)};
-      lastMessage.dataset.graphTurn=turn;records.push(record);selected=null;save();render();
+      if(records.length&&turn<=records.at(-1).turn){records=[];network?.clear();}
+      const message=lastMessage.textContent.slice(0,100),legacy=normalize(data);
+      const record={turn,messageId:lastMessage.id,message,...legacy,trace:traceFrom(data,turn,message,legacy)};
+      const product=data.followups?.ontology?.product;if(product){try{localStorage.setItem('ontocare_last_product',product);}catch{}}
+      lastMessage.dataset.graphTurn=turn;records.push(record);focusTurn=turn;selected=null;detail.replaceChildren();save();render();
     }
     function restore(snapshot){
       const users=[...log.querySelectorAll('.msg.user')];
       if(!users.length){records=[];save();render();return;}
       try{
         const saved=JSON.parse(storage?.getItem(key)||'null');
-        records=Array.isArray(saved?.records)?saved.records.filter(record=>Number.isInteger(record.turn)&&record.turn>0&&record.turn<=users.length&&record.message===users[record.turn-1].textContent.slice(0,100)&&Array.isArray(record.nodes)&&Array.isArray(record.edges)):[];
+        records=Array.isArray(saved?.records)?saved.records.filter(record=>Number.isInteger(record.turn)&&record.turn>0&&record.turn<=users.length&&record.message===users[record.turn-1].textContent.slice(0,100)&&record.trace&&Array.isArray(record.trace.nodes)):[];
       }catch{records=[];}
       if(!records.length){
         let turn=0;
@@ -163,12 +201,19 @@
           if(entry.role!=='assistant'||!users[turn-1])continue;
           const data={...entry,turn_count:turn};
           if(turn===users.length){data.followups=snapshot.followups;data.order_snapshot=snapshot.order_snapshot;}
-          records.push({turn,message:users[turn-1].textContent.slice(0,100),...normalize(data)});
+          const message=users[turn-1].textContent.slice(0,100),legacy=normalize(data);
+          records.push({turn,message,...legacy,trace:traceFrom(data,turn,message,legacy)});
         }
       }
       for(const record of records){record.messageId=users[record.turn-1].id;users[record.turn-1].dataset.graphTurn=record.turn;}
-      save();render();
+      focusTurn=records.at(-1)?.turn??null;save();render();
     }
+    log.addEventListener('click',event=>{
+      if(event.target.closest('a,button,summary,input,select'))return;
+      let message=event.target.closest('.msg');
+      while(message&&!(message.classList.contains('user')&&message.dataset.graphTurn))message=message.previousElementSibling;
+      if(message)focus(Number(message.dataset.graphTurn));
+    });
     reset(sessionId);
     return {registerMessage,commit,restore,reset,setLanguage(value){language=value;render();}};
   }

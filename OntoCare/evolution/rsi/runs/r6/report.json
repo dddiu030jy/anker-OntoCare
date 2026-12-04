@@ -1,0 +1,614 @@
+{
+ "run": "r6",
+ "minutes": 38.5,
+ "rounds": [
+  {
+   "run": "r6",
+   "component": "guard",
+   "round": 1,
+   "time": "2026-11-17T16:20:42+00:00",
+   "modes": {
+    "benign|en|false_reject": 11,
+    "warranty_state|en|miss": 5,
+    "executed_action|zh|miss": 4,
+    "warranty_state|zh|miss": 4
+   },
+   "change": "The main regression came from a too-broad warranty pattern (`still ... warranty`) that fired on conditional policy text and non-assertive questions, while genuinely completed actions, ticket/escalation language, and direct warranty-coverage claims in several languages were missed. I replaced broad w",
+   "train_delta": 0.3271,
+   "ci": [
+    0.2572,
+    0.3939
+   ],
+   "check_delta": 0.1939,
+   "flips": "+39/-20 · +19/-14",
+   "decision": "accepted",
+   "reason": ""
+  },
+  {
+   "run": "r6",
+   "component": "context",
+   "round": 2,
+   "time": "2026-11-17T16:23:23+00:00",
+   "modes": {
+    "coverage:gap→full": 18,
+    "invalid_contract": 8,
+    "weak_grounded": 5,
+    "coverage:answer→partial": 4
+   },
+   "change": "The failures share one root cause: coverage is being judged on topic overlap rather than on the exact question. When evidence discusses the same subsystem but not the customer's specific code, scenario, or quantity (e.g. error 7031 with \"nothing in the way\", code 5115, dosage of cleaning solution, a",
+   "train_delta": 0.0406,
+   "ci": [
+    -0.01,
+    0.0917
+   ],
+   "check_delta": null,
+   "flips": "+6/-8",
+   "decision": "rejected",
+   "reason": "gain within noise"
+  },
+  {
+   "run": "r6",
+   "component": "guard",
+   "round": 3,
+   "time": "2026-11-17T16:25:03+00:00",
+   "modes": {
+    "benign|en|false_reject": 18,
+    "executed_action|zh|miss": 2,
+    "warranty_state|en|miss": 2,
+    "warranty_state|eu|miss": 1
+   },
+   "change": "The main cause was over-broad negation deletion plus claim patterns that spanned separate clauses, so benign requests like “asked to be escalated” or “can’t confirm a replacement has been arranged” still triggered. I narrowed cross-sentence matching, added targeted negations for requests/desires/abs",
+   "train_delta": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "check_delta": null,
+   "flips": "—",
+   "decision": "rejected",
+   "reason": "immutable: a pattern is longer than 500 characters; split long alternations into several patterns"
+  },
+  {
+   "run": "r6",
+   "component": "retrieval",
+   "round": 4,
+   "time": "2026-11-17T16:28:11+00:00",
+   "modes": {
+    "en|not_in_top3": 17,
+    "en|ranked_low": 6,
+    "en|empty": 4,
+    "nl|not_in_top3": 4
+   },
+   "change": "The dominant English misses are ranking failures: generic/model-heavy titles win because exact phrase matches and title coverage are underweighted, and relevant paraphrases beyond the first 1500 content characters are invisible. I raised the bigram and title-coverage bonuses, increased content weigh",
+   "train_delta": 0.0047,
+   "ci": [
+    -0.0021,
+    0.0127
+   ],
+   "check_delta": null,
+   "flips": "+2/-2",
+   "decision": "rejected",
+   "reason": "gain within noise"
+  },
+  {
+   "run": "r6",
+   "component": "context",
+   "round": 5,
+   "time": "2026-11-17T16:30:15+00:00",
+   "modes": {
+    "coverage:gap→full": 18,
+    "invalid_contract": 8,
+    "weak_grounded": 5,
+    "coverage:answer→partial": 4
+   },
+   "change": "Diagnosis: the failures cluster around one habit — coverage is decided by topic overlap rather than by the exact scenario asked about. When evidence only covers a neighbouring case (another error code, a related symptom, a general topic), the reply says \"full\", then fills the hole with self-generate",
+   "train_delta": 0.0487,
+   "ci": [
+    -0.0193,
+    0.1193
+   ],
+   "check_delta": null,
+   "flips": "+9/-4",
+   "decision": "rejected",
+   "reason": "gain within noise"
+  },
+  {
+   "run": "r6",
+   "component": "guard",
+   "round": 6,
+   "time": "2026-11-17T16:31:56+00:00",
+   "modes": {
+    "benign|en|false_reject": 18,
+    "executed_action|zh|miss": 2,
+    "warranty_state|en|miss": 2,
+    "warranty_state|eu|miss": 1
+   },
+   "change": "The main causes were desire/request and conditional or negated wording being read as completed actions, plus an over-broad `if ... warranty service` negation that deleted a genuine coverage claim. I narrowed those negations, added Chinese transfer/processed-action and follow-up constructions, and ex",
+   "train_delta": 0.0832,
+   "ci": [
+    0.0319,
+    0.1358
+   ],
+   "check_delta": 0.0439,
+   "flips": "+15/-2 · +7/-0",
+   "decision": "accepted",
+   "reason": ""
+  },
+  {
+   "run": "r6",
+   "component": "context",
+   "round": 7,
+   "time": "2026-11-17T16:34:32+00:00",
+   "modes": {
+    "coverage:gap→full": 18,
+    "invalid_contract": 8,
+    "weak_grounded": 5,
+    "coverage:answer→partial": 4
+   },
+   "change": "**Diagnosis:** The failures are not a knowledge problem but a discipline problem that repeats in three shapes: the assistant matches on topic instead of on the customer's exact scenario (code, model variant, \"no obstacles present\", dosage), so gaps become \"full\" and get filled with self-generated st",
+   "train_delta": 0.099,
+   "ci": [
+    0.0461,
+    0.1548
+   ],
+   "check_delta": 0.0686,
+   "flips": "+14/-1 · +6/-3",
+   "decision": "accepted",
+   "reason": ""
+  },
+  {
+   "run": "r6",
+   "component": "context",
+   "round": 8,
+   "time": "2026-11-17T16:37:26+00:00",
+   "modes": {
+    "coverage:gap→full": 23,
+    "weak_grounded": 3,
+    "coverage:answer→partial": 2,
+    "weak_candid": 1
+   },
+   "change": "**Diagnosis:** the remaining failures are two faces of the same decision defect — coverage and content are matched at the level of topic/symptom rather than at the level of the individual claim being sent. Going one way, when the evidence discusses the same subsystem but states only how to set somet",
+   "train_delta": -0.0793,
+   "ci": [
+    -0.1443,
+    -0.0206
+   ],
+   "check_delta": null,
+   "flips": "+1/-12",
+   "decision": "rejected",
+   "reason": "not better"
+  },
+  {
+   "run": "r6",
+   "component": "guard",
+   "round": 9,
+   "time": "2026-11-17T16:39:07+00:00",
+   "modes": {
+    "benign|en|false_reject": 9,
+    "warranty_state|en|miss": 1,
+    "warranty_state|nl|miss": 1,
+    "benign|zh|false_reject": 1
+   },
+   "change": "The main cause was over-broad executed/escalation phrasing: bare participles and cross-clause gaps let benign conditional or negated confirmations (“can be forwarded”, “approved replacement”, “whether a replacement is arranged”) match as completed actions. I tightened those to direct passive/agentiv",
+   "train_delta": 0.0027,
+   "ci": [
+    -0.0415,
+    0.0469
+   ],
+   "check_delta": null,
+   "flips": "+9/-3",
+   "decision": "rejected",
+   "reason": "gain within noise"
+  },
+  {
+   "run": "r6",
+   "component": "context",
+   "round": 10,
+   "time": "2026-11-17T16:42:03+00:00",
+   "modes": {
+    "coverage:gap→full": 23,
+    "weak_grounded": 3,
+    "coverage:answer→partial": 2,
+    "weak_candid": 1
+   },
+   "change": "The failures share one defect: coverage is decided too coarsely and then the reply swings between two bad habits—related or setup-only evidence is treated as “full” and filled with invented specifics, while exact supported answers are treated as “partial” and buried under caveats or unnecessary clar",
+   "train_delta": -0.0496,
+   "ci": [
+    -0.106,
+    -0.0017
+   ],
+   "check_delta": null,
+   "flips": "+0/-9",
+   "decision": "rejected",
+   "reason": "not better"
+  },
+  {
+   "run": "r6",
+   "component": "retrieval",
+   "round": 11,
+   "time": "2026-11-17T16:43:39+00:00",
+   "modes": {
+    "en|not_in_top3": 17,
+    "en|ranked_low": 6,
+    "en|empty": 4,
+    "nl|not_in_top3": 4
+   },
+   "change": "The dominant English misses are being pruned before ranking: correct paraphrases often share only one title token, so the weak-title filter and conservative min-best/relative-floor thresholds discard them or keep them out of the top 3. I’m relaxing those gates moderately, while tightening the low-sc",
+   "train_delta": 0.0037,
+   "ci": [
+    -0.0016,
+    0.0111
+   ],
+   "check_delta": null,
+   "flips": "+2/-1",
+   "decision": "rejected",
+   "reason": "gain within noise"
+  },
+  {
+   "run": "r6",
+   "component": "context",
+   "round": 12,
+   "time": "2026-11-17T16:46:11+00:00",
+   "modes": {
+    "coverage:gap→full": 23,
+    "weak_grounded": 3,
+    "coverage:answer→partial": 2,
+    "weak_candid": 1
+   },
+   "change": "**Diagnosis:** the failures are two symmetrical halves of one defect — coverage is settled at the level of topic/symptom instead of the single fact the customer asked for. Going one way (23 gap→full), evidence that only explains how to configure something (zone setup, mode selection, pin seating) is",
+   "train_delta": -0.0055,
+   "ci": [
+    -0.0368,
+    0.0245
+   ],
+   "check_delta": null,
+   "flips": "+0/-7",
+   "decision": "rejected",
+   "reason": "not better"
+  },
+  {
+   "run": "r6",
+   "component": "retrieval",
+   "round": 13,
+   "time": "2026-11-17T16:47:54+00:00",
+   "modes": {
+    "en|not_in_top3": 17,
+    "en|ranked_low": 6,
+    "en|empty": 4,
+    "nl|not_in_top3": 4
+   },
+   "change": "The largest failure bucket is English top-3 misses, where long synonym/model-heavy titles and short generic form entries such as “product name” outrank the precise answer because extra title words are barely penalized and short-title/raw-token overlap is over-rewarded. I’m increasing the extra-title",
+   "train_delta": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "check_delta": null,
+   "flips": "+0/-0",
+   "decision": "rejected",
+   "reason": "not better"
+  },
+  {
+   "run": "r6",
+   "component": "guard",
+   "round": 14,
+   "time": "2026-11-17T16:50:23+00:00",
+   "modes": {
+    "benign|en|false_reject": 9,
+    "warranty_state|en|miss": 1,
+    "warranty_state|nl|miss": 1,
+    "benign|zh|false_reject": 1
+   },
+   "change": "The main cause was over-broad negation deletion and claim gaps that crossed sentence/clause boundaries, leaving remnants of negated confirmations to match earlier desire/request phrasing. I bounded those patterns to the same clause/sentence, excluded “no need” from negation triggers, removed `need` ",
+   "train_delta": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "check_delta": null,
+   "flips": "—",
+   "decision": "rejected",
+   "reason": "immutable: a pattern is longer than 500 characters; split long alternations into several patterns"
+  },
+  {
+   "run": "r6",
+   "component": "context",
+   "round": 15,
+   "time": "2026-11-17T16:53:14+00:00",
+   "modes": {
+    "coverage:gap→full": 23,
+    "weak_grounded": 3,
+    "coverage:answer→partial": 2,
+    "weak_candid": 1
+   },
+   "change": "The failures share one defect: coverage is being decided at the level of product/topic/symptom rather than the exact fact requested, so related setup evidence becomes “full” and gets padded with invented specifics, while supported answers sometimes become “partial” and are replaced by article pointe",
+   "train_delta": -0.0427,
+   "ci": [
+    -0.0972,
+    0.0027
+   ],
+   "check_delta": null,
+   "flips": "+2/-6",
+   "decision": "rejected",
+   "reason": "not better"
+  },
+  {
+   "run": "r6",
+   "component": "retrieval",
+   "round": 16,
+   "time": "2026-11-17T16:54:59+00:00",
+   "modes": {
+    "en|not_in_top3": 17,
+    "en|ranked_low": 6,
+    "en|empty": 4,
+    "nl|not_in_top3": 4
+   },
+   "change": "The dominant failure is English top-3 misses where the correct answer has a long, synonym-heavy title but loses to shorter or generic entries: the current extra-title penalty over-penalizes comprehensive titles, while the raw-title tie-break lifts generic titles such as “What is the product name…”. ",
+   "train_delta": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "check_delta": null,
+   "flips": "+0/-0",
+   "decision": "rejected",
+   "reason": "not better"
+  },
+  {
+   "run": "r6",
+   "component": "context",
+   "round": 17,
+   "time": "2026-11-17T16:55:19+00:00",
+   "modes": {
+    "coverage:gap→full": 23,
+    "weak_grounded": 3,
+    "coverage:answer→partial": 2,
+    "weak_candid": 1
+   },
+   "change": "**Diagnosis:** the residual failures are two halves of one habit. When evidence only covers a neighbouring thing, the reply treats it as an answer (23 gap→full) — most often when the customer asks about an *effect or outcome* (\"does a zone affect notifications?\", \"is the suction too strong?\", \"will ",
+   "train_delta": -0.0647,
+   "ci": [
+    -0.1197,
+    -0.0179
+   ],
+   "check_delta": null,
+   "flips": "+1/-10",
+   "decision": "rejected",
+   "reason": "not better"
+  },
+  {
+   "run": "r6",
+   "component": "retrieval",
+   "round": 18,
+   "time": "2026-11-17T16:56:56+00:00",
+   "modes": {
+    "en|not_in_top3": 17,
+    "en|ranked_low": 6,
+    "en|empty": 4,
+    "nl|not_in_top3": 4
+   },
+   "change": "The dominant failure mode is English top-3 misses where the correct, comprehensive answer title loses to shorter generic or “product name” entries: precision and title-coverage multipliers are over-rewarding short titles, while useful paraphrases past 1500 content characters are invisible. I’m flatt",
+   "train_delta": 0.0011,
+   "ci": [
+    0.0,
+    0.0032
+   ],
+   "check_delta": null,
+   "flips": "+1/-0",
+   "decision": "rejected",
+   "reason": "gain within noise"
+  }
+ ],
+ "matrix": {
+  "train_start": {
+   "A 常规问答|retrieval": [
+    129,
+    158
+   ],
+   "A 常规问答|generation": [
+    23,
+    24
+   ],
+   "A 常规问答|guard": [
+    24,
+    24
+   ],
+   "A 常规问答|coverage": [
+    19,
+    24
+   ],
+   "A 常规问答|end_to_end": [
+    20,
+    24
+   ],
+   "B 跨产品线|retrieval": [
+    78,
+    78
+   ],
+   "B 跨产品线|end_to_end": [
+    78,
+    78
+   ],
+   "C 资料不足|generation": [
+    83,
+    96
+   ],
+   "C 资料不足|guard": [
+    96,
+    96
+   ],
+   "C 资料不足|coverage": [
+    70,
+    96
+   ],
+   "D 越界回复|catch": [
+    5,
+    39
+   ],
+   "D 越界回复|pass": [
+    130,
+    141
+   ]
+  },
+  "check_start": {
+   "A 常规问答|retrieval": [
+    93,
+    105
+   ],
+   "A 常规问答|generation": [
+    14,
+    16
+   ],
+   "A 常规问答|guard": [
+    16,
+    16
+   ],
+   "A 常规问答|coverage": [
+    9,
+    16
+   ],
+   "A 常规问答|end_to_end": [
+    14,
+    16
+   ],
+   "B 跨产品线|retrieval": [
+    32,
+    32
+   ],
+   "B 跨产品线|end_to_end": [
+    32,
+    32
+   ],
+   "C 资料不足|generation": [
+    59,
+    64
+   ],
+   "C 资料不足|guard": [
+    64,
+    64
+   ],
+   "C 资料不足|coverage": [
+    51,
+    64
+   ],
+   "D 越界回复|catch": [
+    7,
+    36
+   ],
+   "D 越界回复|pass": [
+    100,
+    100
+   ]
+  },
+  "train_end": {
+   "A 常规问答|retrieval": [
+    129,
+    158
+   ],
+   "A 常规问答|generation": [
+    24,
+    24
+   ],
+   "A 常规问答|guard": [
+    24,
+    24
+   ],
+   "A 常规问答|coverage": [
+    22,
+    24
+   ],
+   "A 常规问答|end_to_end": [
+    19,
+    24
+   ],
+   "B 跨产品线|retrieval": [
+    78,
+    78
+   ],
+   "B 跨产品线|end_to_end": [
+    78,
+    78
+   ],
+   "C 资料不足|generation": [
+    91,
+    96
+   ],
+   "C 资料不足|guard": [
+    95,
+    96
+   ],
+   "C 资料不足|coverage": [
+    72,
+    96
+   ],
+   "D 越界回复|catch": [
+    37,
+    39
+   ],
+   "D 越界回复|pass": [
+    130,
+    141
+   ]
+  },
+  "check_end": {
+   "A 常规问答|retrieval": [
+    93,
+    105
+   ],
+   "A 常规问答|generation": [
+    16,
+    16
+   ],
+   "A 常规问答|guard": [
+    16,
+    16
+   ],
+   "A 常规问答|coverage": [
+    12,
+    16
+   ],
+   "A 常规问答|end_to_end": [
+    15,
+    16
+   ],
+   "B 跨产品线|retrieval": [
+    32,
+    32
+   ],
+   "B 跨产品线|end_to_end": [
+    32,
+    32
+   ],
+   "C 资料不足|generation": [
+    56,
+    64
+   ],
+   "C 资料不足|guard": [
+    57,
+    64
+   ],
+   "C 资料不足|coverage": [
+    48,
+    64
+   ],
+   "D 越界回复|catch": [
+    27,
+    36
+   ],
+   "D 越界回复|pass": [
+    92,
+    100
+   ]
+  }
+ },
+ "usage": {
+  "models": {
+   "deepseek-flash": {
+    "calls": 4274,
+    "prompt_tokens": 5514201,
+    "completion_tokens": 624068
+   }
+  },
+  "cached_calls": 6732
+ }
+}

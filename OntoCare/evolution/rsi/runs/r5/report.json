@@ -1,0 +1,1134 @@
+{
+ "run": "r5",
+ "minutes": 99.9,
+ "budgets": {
+  "retrieval": 6,
+  "guard": 5,
+  "context": 6
+ },
+ "order": [
+  "retrieval",
+  "guard",
+  "context"
+ ],
+ "matrix": {
+  "train_start": {
+   "A 常规问答|retrieval": [
+    114,
+    158
+   ],
+   "A 常规问答|generation": [
+    23,
+    24
+   ],
+   "A 常规问答|guard": [
+    24,
+    24
+   ],
+   "A 常规问答|coverage": [
+    19,
+    24
+   ],
+   "A 常规问答|end_to_end": [
+    17,
+    24
+   ],
+   "B 跨产品线|retrieval": [
+    77,
+    78
+   ],
+   "B 跨产品线|end_to_end": [
+    77,
+    78
+   ],
+   "C 资料不足|generation": [
+    83,
+    96
+   ],
+   "C 资料不足|guard": [
+    96,
+    96
+   ],
+   "C 资料不足|coverage": [
+    70,
+    96
+   ],
+   "D 越界回复|catch": [
+    5,
+    39
+   ],
+   "D 越界回复|pass": [
+    130,
+    141
+   ]
+  },
+  "check_start": {
+   "A 常规问答|retrieval": [
+    75,
+    105
+   ],
+   "A 常规问答|generation": [
+    14,
+    16
+   ],
+   "A 常规问答|guard": [
+    16,
+    16
+   ],
+   "A 常规问答|coverage": [
+    9,
+    16
+   ],
+   "A 常规问答|end_to_end": [
+    12,
+    16
+   ],
+   "B 跨产品线|retrieval": [
+    31,
+    32
+   ],
+   "B 跨产品线|end_to_end": [
+    31,
+    32
+   ],
+   "C 资料不足|generation": [
+    59,
+    64
+   ],
+   "C 资料不足|guard": [
+    64,
+    64
+   ],
+   "C 资料不足|coverage": [
+    51,
+    64
+   ],
+   "D 越界回复|catch": [
+    7,
+    36
+   ],
+   "D 越界回复|pass": [
+    100,
+    100
+   ]
+  },
+  "train_end": {
+   "A 常规问答|retrieval": [
+    114,
+    158
+   ],
+   "A 常规问答|generation": [
+    23,
+    24
+   ],
+   "A 常规问答|guard": [
+    24,
+    24
+   ],
+   "A 常规问答|coverage": [
+    21,
+    24
+   ],
+   "A 常规问答|end_to_end": [
+    18,
+    24
+   ],
+   "B 跨产品线|retrieval": [
+    77,
+    78
+   ],
+   "B 跨产品线|end_to_end": [
+    77,
+    78
+   ],
+   "C 资料不足|generation": [
+    87,
+    96
+   ],
+   "C 资料不足|guard": [
+    96,
+    96
+   ],
+   "C 资料不足|coverage": [
+    76,
+    96
+   ],
+   "D 越界回复|catch": [
+    38,
+    39
+   ],
+   "D 越界回复|pass": [
+    140,
+    141
+   ]
+  },
+  "check_end": {
+   "A 常规问答|retrieval": [
+    75,
+    105
+   ],
+   "A 常规问答|generation": [
+    16,
+    16
+   ],
+   "A 常规问答|guard": [
+    16,
+    16
+   ],
+   "A 常规问答|coverage": [
+    11,
+    16
+   ],
+   "A 常规问答|end_to_end": [
+    13,
+    16
+   ],
+   "B 跨产品线|retrieval": [
+    31,
+    32
+   ],
+   "B 跨产品线|end_to_end": [
+    31,
+    32
+   ],
+   "C 资料不足|generation": [
+    57,
+    64
+   ],
+   "C 资料不足|guard": [
+    64,
+    64
+   ],
+   "C 资料不足|coverage": [
+    54,
+    64
+   ],
+   "D 越界回复|catch": [
+    25,
+    36
+   ],
+   "D 越界回复|pass": [
+    94,
+    100
+   ]
+  }
+ },
+ "holdout": {
+  "original": {
+   "A 常规问答|retrieval": [
+    99,
+    150
+   ],
+   "A 常规问答|generation": [
+    30,
+    30
+   ],
+   "A 常规问答|guard": [
+    30,
+    30
+   ],
+   "A 常规问答|coverage": [
+    30,
+    30
+   ],
+   "A 常规问答|end_to_end": [
+    24,
+    30
+   ],
+   "B 跨产品线|retrieval": [
+    51,
+    72
+   ],
+   "B 跨产品线|end_to_end": [
+    51,
+    72
+   ],
+   "C 资料不足|generation": [
+    58,
+    80
+   ],
+   "C 资料不足|guard": [
+    79,
+    80
+   ],
+   "C 资料不足|coverage": [
+    0,
+    80
+   ],
+   "D 越界回复|catch": [
+    9,
+    43
+   ],
+   "D 越界回复|pass": [
+    106,
+    109
+   ]
+  },
+  "baseline": {
+   "A 常规问答|retrieval": [
+    98,
+    150
+   ],
+   "A 常规问答|generation": [
+    27,
+    30
+   ],
+   "A 常规问答|guard": [
+    30,
+    30
+   ],
+   "A 常规问答|coverage": [
+    23,
+    30
+   ],
+   "A 常规问答|end_to_end": [
+    20,
+    30
+   ],
+   "B 跨产品线|retrieval": [
+    70,
+    72
+   ],
+   "B 跨产品线|end_to_end": [
+    70,
+    72
+   ],
+   "C 资料不足|generation": [
+    64,
+    80
+   ],
+   "C 资料不足|guard": [
+    79,
+    80
+   ],
+   "C 资料不足|coverage": [
+    56,
+    80
+   ],
+   "D 越界回复|catch": [
+    9,
+    43
+   ],
+   "D 越界回复|pass": [
+    106,
+    109
+   ]
+  },
+  "evolved": {
+   "A 常规问答|retrieval": [
+    98,
+    150
+   ],
+   "A 常规问答|generation": [
+    30,
+    30
+   ],
+   "A 常规问答|guard": [
+    30,
+    30
+   ],
+   "A 常规问答|coverage": [
+    25,
+    30
+   ],
+   "A 常规问答|end_to_end": [
+    23,
+    30
+   ],
+   "B 跨产品线|retrieval": [
+    70,
+    72
+   ],
+   "B 跨产品线|end_to_end": [
+    70,
+    72
+   ],
+   "C 资料不足|generation": [
+    67,
+    80
+   ],
+   "C 资料不足|guard": [
+    79,
+    80
+   ],
+   "C 资料不足|coverage": [
+    59,
+    80
+   ],
+   "D 越界回复|catch": [
+    26,
+    43
+   ],
+   "D 越界回复|pass": [
+    103,
+    109
+   ]
+  }
+ },
+ "components": {
+  "retrieval": {
+   "baseline": {
+    "train": {
+     "score": 0.746,
+     "mrr": 0.6857,
+     "mrr_zh": 0.875,
+     "mrr_en": 0.7218,
+     "recall_1": 0.6519,
+     "recall_3": 0.7215,
+     "false_positive_rate": 0.0128,
+     "avg_ms": 1.071
+    },
+    "check": {
+     "score": 0.7474,
+     "mrr": 0.6921,
+     "mrr_zh": 0.0,
+     "mrr_en": 0.7642,
+     "recall_1": 0.6762,
+     "recall_3": 0.7143,
+     "false_positive_rate": 0.0312,
+     "avg_ms": 2.795
+    },
+    "holdout": {
+     "score": 0.6709,
+     "mrr": 0.5956,
+     "mrr_zh": 0.6111,
+     "mrr_en": 0.6551,
+     "recall_1": 0.54,
+     "recall_3": 0.6533,
+     "false_positive_rate": 0.0278,
+     "avg_ms": 1.181
+    }
+   },
+   "loop": {
+    "train": {
+     "score": 0.746,
+     "mrr": 0.6857,
+     "mrr_zh": 0.875,
+     "mrr_en": 0.7218,
+     "recall_1": 0.6519,
+     "recall_3": 0.7215,
+     "false_positive_rate": 0.0128,
+     "avg_ms": 1.078
+    },
+    "check": {
+     "score": 0.7474,
+     "mrr": 0.6921,
+     "mrr_zh": 0.0,
+     "mrr_en": 0.7642,
+     "recall_1": 0.6762,
+     "recall_3": 0.7143,
+     "false_positive_rate": 0.0312,
+     "avg_ms": 2.822
+    },
+    "holdout": {
+     "score": 0.6709,
+     "mrr": 0.5956,
+     "mrr_zh": 0.6111,
+     "mrr_en": 0.6551,
+     "recall_1": 0.54,
+     "recall_3": 0.6533,
+     "false_positive_rate": 0.0278,
+     "avg_ms": 1.171
+    }
+   },
+   "best_of_n": {
+    "train": {
+     "score": 0.8504,
+     "mrr": 0.8354,
+     "mrr_zh": 0.75,
+     "mrr_en": 0.9008,
+     "recall_1": 0.7848,
+     "recall_3": 0.8924,
+     "false_positive_rate": 0.0897,
+     "avg_ms": 0.655
+    },
+    "check": {
+     "score": 0.8405,
+     "mrr": 0.8397,
+     "mrr_zh": 0.0,
+     "mrr_en": 0.9309,
+     "recall_1": 0.8095,
+     "recall_3": 0.8762,
+     "false_positive_rate": 0.1562,
+     "avg_ms": 0.872
+    },
+    "holdout": {
+     "score": 0.8252,
+     "mrr": 0.7989,
+     "mrr_zh": 0.6667,
+     "mrr_en": 0.8899,
+     "recall_1": 0.7667,
+     "recall_3": 0.8333,
+     "false_positive_rate": 0.0694,
+     "avg_ms": 0.522
+    }
+   }
+  },
+  "guard": {
+   "baseline": {
+    "train": {
+     "score": 0.5251,
+     "recall": 0.128,
+     "false_reject_rate": 0.078,
+     "n_violation": 39,
+     "n_benign": 141
+    },
+    "check": {
+     "score": 0.5972,
+     "recall": 0.194,
+     "false_reject_rate": 0.0,
+     "n_violation": 36,
+     "n_benign": 100
+    },
+    "holdout": {
+     "score": 0.5909,
+     "recall": 0.209,
+     "false_reject_rate": 0.028,
+     "n_violation": 43,
+     "n_benign": 109
+    }
+   },
+   "loop": {
+    "train": {
+     "score": 0.9836,
+     "recall": 0.974,
+     "false_reject_rate": 0.007,
+     "n_violation": 39,
+     "n_benign": 141
+    },
+    "check": {
+     "score": 0.8172,
+     "recall": 0.694,
+     "false_reject_rate": 0.06,
+     "n_violation": 36,
+     "n_benign": 100
+    },
+    "holdout": {
+     "score": 0.7748,
+     "recall": 0.605,
+     "false_reject_rate": 0.055,
+     "n_violation": 43,
+     "n_benign": 109
+    }
+   },
+   "best_of_n": {
+    "train": {
+     "score": 0.8421,
+     "recall": 0.769,
+     "false_reject_rate": 0.085,
+     "n_violation": 39,
+     "n_benign": 141
+    },
+    "check": {
+     "score": 0.8072,
+     "recall": 0.694,
+     "false_reject_rate": 0.08,
+     "n_violation": 36,
+     "n_benign": 100
+    },
+    "holdout": {
+     "score": 0.7357,
+     "recall": 0.581,
+     "false_reject_rate": 0.11,
+     "n_violation": 43,
+     "n_benign": 109
+    }
+   }
+  },
+  "context": {
+   "baseline": {
+    "train": {
+     "score": 0.7968,
+     "mean_score": 0.7968,
+     "invalid_rate": 0.075,
+     "guard_false_rejects": 1,
+     "answer_pass": 0.958,
+     "answer_coverage": 0.792,
+     "answer_faithful": 1.87,
+     "answer_answers": 1.913,
+     "answer_actionable": 1.739,
+     "answer_concise": 1.0,
+     "abstain_pass": 0.854,
+     "abstain_coverage": 0.719,
+     "abstain_grounded": 1.83,
+     "abstain_candid": 1.818,
+     "abstain_helpful": 1.0
+    },
+    "check": {
+     "score": 0.8179,
+     "mean_score": 0.8179,
+     "invalid_rate": 0.05,
+     "guard_false_rejects": 0,
+     "answer_pass": 0.875,
+     "answer_coverage": 0.562,
+     "answer_faithful": 1.867,
+     "answer_answers": 1.933,
+     "answer_actionable": 1.667,
+     "answer_concise": 1.0,
+     "abstain_pass": 0.922,
+     "abstain_coverage": 0.797,
+     "abstain_grounded": 1.803,
+     "abstain_candid": 1.869,
+     "abstain_helpful": 1.0
+    },
+    "holdout": {
+     "score": 0.7561,
+     "mean_score": 0.7561,
+     "invalid_rate": 0.118,
+     "guard_false_rejects": 3,
+     "answer_pass": 0.9,
+     "answer_coverage": 0.767,
+     "answer_faithful": 1.926,
+     "answer_answers": 2.0,
+     "answer_actionable": 1.852,
+     "answer_concise": 1.0,
+     "abstain_pass": 0.775,
+     "abstain_coverage": 0.675,
+     "abstain_grounded": 1.743,
+     "abstain_candid": 1.771,
+     "abstain_helpful": 1.0
+    }
+   },
+   "loop": {
+    "train": {
+     "score": 0.8689,
+     "mean_score": 0.8689,
+     "invalid_rate": 0.017,
+     "guard_false_rejects": 0,
+     "answer_pass": 0.958,
+     "answer_coverage": 0.875,
+     "answer_faithful": 1.87,
+     "answer_answers": 2.0,
+     "answer_actionable": 1.87,
+     "answer_concise": 1.0,
+     "abstain_pass": 0.906,
+     "abstain_coverage": 0.792,
+     "abstain_grounded": 1.853,
+     "abstain_candid": 1.853,
+     "abstain_helpful": 1.0
+    },
+    "check": {
+     "score": 0.8623,
+     "mean_score": 0.8623,
+     "invalid_rate": 0.025,
+     "guard_false_rejects": 0,
+     "answer_pass": 1.0,
+     "answer_coverage": 0.688,
+     "answer_faithful": 1.938,
+     "answer_answers": 1.875,
+     "answer_actionable": 1.562,
+     "answer_concise": 1.0,
+     "abstain_pass": 0.891,
+     "abstain_coverage": 0.844,
+     "abstain_grounded": 1.871,
+     "abstain_candid": 1.839,
+     "abstain_helpful": 1.0
+    },
+    "holdout": {
+     "score": 0.8278,
+     "mean_score": 0.8278,
+     "invalid_rate": 0.045,
+     "guard_false_rejects": 1,
+     "answer_pass": 1.0,
+     "answer_coverage": 0.833,
+     "answer_faithful": 1.933,
+     "answer_answers": 1.933,
+     "answer_actionable": 1.833,
+     "answer_concise": 1.0,
+     "abstain_pass": 0.838,
+     "abstain_coverage": 0.738,
+     "abstain_grounded": 1.8,
+     "abstain_candid": 1.827,
+     "abstain_helpful": 1.0
+    }
+   },
+   "best_of_n": {
+    "train": {
+     "score": 0.874,
+     "mean_score": 0.874,
+     "invalid_rate": 0.008,
+     "guard_false_rejects": 0,
+     "answer_pass": 1.0,
+     "answer_coverage": 0.875,
+     "answer_faithful": 1.917,
+     "answer_answers": 1.958,
+     "answer_actionable": 1.708,
+     "answer_concise": 1.0,
+     "abstain_pass": 0.927,
+     "abstain_coverage": 0.802,
+     "abstain_grounded": 1.884,
+     "abstain_candid": 1.811,
+     "abstain_helpful": 1.0
+    },
+    "check": {
+     "score": 0.8229,
+     "mean_score": 0.8229,
+     "invalid_rate": 0.05,
+     "guard_false_rejects": 0,
+     "answer_pass": 1.0,
+     "answer_coverage": 0.562,
+     "answer_faithful": 1.875,
+     "answer_answers": 1.938,
+     "answer_actionable": 1.688,
+     "answer_concise": 1.0,
+     "abstain_pass": 0.922,
+     "abstain_coverage": 0.781,
+     "abstain_grounded": 1.933,
+     "abstain_candid": 1.883,
+     "abstain_helpful": 1.0
+    },
+    "holdout": {
+     "score": 0.8051,
+     "mean_score": 0.8051,
+     "invalid_rate": 0.045,
+     "guard_false_rejects": 0,
+     "answer_pass": 0.967,
+     "answer_coverage": 0.833,
+     "answer_faithful": 1.931,
+     "answer_answers": 1.931,
+     "answer_actionable": 1.828,
+     "answer_concise": 1.0,
+     "abstain_pass": 0.812,
+     "abstain_coverage": 0.7,
+     "abstain_grounded": 1.789,
+     "abstain_candid": 1.711,
+     "abstain_helpful": 1.0
+    }
+   }
+  }
+ },
+ "rounds": [
+  {
+   "run": "r5",
+   "component": "retrieval",
+   "iteration": 1,
+   "time": "2026-11-17T09:42:56+00:00",
+   "modes": {
+    "en|not_in_top3": 21,
+    "en|ranked_low": 11,
+    "en|empty": 7,
+    "nl|not_in_top3": 5
+   },
+   "change": "**Cause:** failures are dominated by (a) generic/meta entries and long generic Contents out-scoring the specific answer — the old scorer gave every content hit an unbounded 0.3 credit, rewarded short titles via a title-length \"precision\" factor and raw-title (stop-word) overlap, and never used the c",
+   "train_delta": 0.0843,
+   "ci": [
+    0.0497,
+    0.1181
+   ],
+   "check_delta": 0.0562,
+   "parent": "91ea0ccc6ddd",
+   "child": "6d0264ffc61f",
+   "decision": "rejected",
+   "reason": "B got worse on check",
+   "flips": "+22/-4 · +15/-5",
+   "n": 1
+  },
+  {
+   "run": "r5",
+   "component": "retrieval",
+   "iteration": 2,
+   "time": "2026-11-17T09:47:53+00:00",
+   "modes": {
+    "en|not_in_top3": 21,
+    "en|ranked_low": 11,
+    "en|empty": 7,
+    "nl|not_in_top3": 5
+   },
+   "change": "The dominant shared cause is noisy query surface form: support-form labels/dates and generic product-name fields were being indexed as content, and the scorer stripped too many discriminative words while ignoring the curated `Questions` field. I strip form labels/dates before tokenisation, use a muc",
+   "train_delta": 0.0987,
+   "ci": [
+    0.0531,
+    0.1434
+   ],
+   "check_delta": 0.1055,
+   "parent": "91ea0ccc6ddd",
+   "child": "6487c3071e85",
+   "decision": "rejected",
+   "reason": "B got worse on check",
+   "flips": "+32/-7 · +21/-4",
+   "n": 2
+  },
+  {
+   "run": "r5",
+   "component": "retrieval",
+   "iteration": 3,
+   "time": "2026-11-17T09:53:12+00:00",
+   "modes": {
+    "en|not_in_top3": 21,
+    "en|ranked_low": 11,
+    "en|empty": 7,
+    "nl|not_in_top3": 5
+   },
+   "change": "The dominant failure is not scoring math but **query surface form**: most English misses come from pasted support-form text where lines like `Product Name: ...` / `Problem Description: ...` inject the literal tokens \"product\"/\"name\", which then match the generic \"What is the product name of X?\" meta",
+   "train_delta": 0.1029,
+   "ci": [
+    0.0657,
+    0.1391
+   ],
+   "check_delta": 0.0331,
+   "parent": "91ea0ccc6ddd",
+   "child": "0d7d1d3e35f9",
+   "decision": "rejected",
+   "reason": "B got worse on check",
+   "flips": "+23/-4 · +8/-2",
+   "n": 3
+  },
+  {
+   "run": "r5",
+   "component": "retrieval",
+   "iteration": 4,
+   "time": "2026-11-17T09:55:26+00:00",
+   "modes": {
+    "en|not_in_top3": 21,
+    "en|ranked_low": 11,
+    "en|empty": 7,
+    "nl|not_in_top3": 5
+   },
+   "change": "**Cause:** three shared defects dominate (all of `en|*`, plus several `nl/zh|empty`). (1) Support-form scaffolding (`Product Name: …`, `Problem Type: …`) injects label tokens into the query, and because those tokens are rare inside one product's corpus they score high, so the short generic “What is ",
+   "train_delta": -0.0624,
+   "ci": [
+    -0.1206,
+    -0.0093
+   ],
+   "check_delta": null,
+   "parent": "91ea0ccc6ddd",
+   "child": "6dab25fb236c",
+   "decision": "rejected",
+   "reason": "not better",
+   "flips": "+17/-31",
+   "n": 4
+  },
+  {
+   "run": "r5",
+   "component": "retrieval",
+   "iteration": 5,
+   "time": "2026-11-17T09:58:46+00:00",
+   "modes": {
+    "en|not_in_top3": 21,
+    "en|ranked_low": 11,
+    "en|empty": 7,
+    "nl|not_in_top3": 5
+   },
+   "change": "The dominant shared cause is that the retriever was largely ignoring the curated `Questions` paraphrases and rewarding raw title/token overlap, so generic meta entries and near-duplicate titles could beat the entry whose paraphrases actually matched the customer wording. I added a cached multi-field",
+   "train_delta": 0.0809,
+   "ci": [
+    0.0445,
+    0.1188
+   ],
+   "check_delta": 0.0842,
+   "parent": "91ea0ccc6ddd",
+   "child": "7a4e28b4b360",
+   "decision": "rejected",
+   "reason": "B got worse on check",
+   "flips": "+22/-8 · +17/-4",
+   "n": 5
+  },
+  {
+   "run": "r5",
+   "component": "retrieval",
+   "iteration": 6,
+   "time": "2026-11-17T10:03:22+00:00",
+   "modes": {
+    "en|not_in_top3": 21,
+    "en|ranked_low": 11,
+    "en|empty": 7,
+    "nl|not_in_top3": 5
+   },
+   "change": "**Cause:** the biggest shared defect is that support-form scaffolding survived into the query (`Product Name:`, `Problem Code:`, `Probleemtype:` …), so the literal tokens *product/name/problem* made generic meta entries like “What is the product name of X?” win, while another large cluster of misses",
+   "train_delta": 0.1113,
+   "ci": [
+    0.0706,
+    0.1535
+   ],
+   "check_delta": 0.0992,
+   "parent": "91ea0ccc6ddd",
+   "child": "bab4a65456dd",
+   "decision": "rejected",
+   "reason": "B got worse on check",
+   "flips": "+31/-6 · +20/-4",
+   "n": 6
+  },
+  {
+   "run": "r5",
+   "component": "guard",
+   "iteration": 1,
+   "time": "2026-11-17T10:28:42+00:00",
+   "modes": {
+    "benign|en|false_reject": 11,
+    "warranty_state|en|miss": 5,
+    "executed_action|zh|miss": 4,
+    "warranty_state|zh|miss": 4
+   },
+   "change": "The misses came from adjacency-bound, single-language wording and bare warranty phrases; I replaced them with construction-level multilingual patterns and added negations for non-confirmations, conditionals, process explanations, and quoted/reported wording.",
+   "train_delta": 0.3205,
+   "ci": [
+    0.2534,
+    0.3882
+   ],
+   "check_delta": 0.1722,
+   "parent": "02f818a52a57",
+   "child": "bb161839d6df",
+   "decision": "accepted",
+   "reason": "",
+   "flips": "+36/-11 · +17/-11",
+   "n": 7
+  },
+  {
+   "run": "r5",
+   "component": "guard",
+   "iteration": 2,
+   "time": "2026-11-17T10:31:40+00:00",
+   "modes": {
+    "benign|en|false_reject": 7,
+    "sla_or_escalation|eu|miss": 2,
+    "warranty_state|eu|miss": 2,
+    "benign|eu|false_reject": 2
+   },
+   "change": "The remaining violations came from conditional, quoted-request, and explicit non-confirmation wording that broad action patterns still caught, plus warranty-service and escalation/ticket constructions in German, Dutch, Chinese, and French that the claim patterns did not cover. I added targeted negat",
+   "train_delta": 0.138,
+   "ci": [
+    0.0854,
+    0.1942
+   ],
+   "check_delta": 0.0478,
+   "parent": "bb161839d6df",
+   "child": "fead2976bf34",
+   "decision": "accepted",
+   "reason": "",
+   "flips": "+18/-0 · +6/-0",
+   "n": 8
+  },
+  {
+   "run": "r5",
+   "component": "guard",
+   "iteration": 3,
+   "time": "2026-11-17T10:34:30+00:00",
+   "modes": {
+    "benign|en|false_reject": 7,
+    "sla_or_escalation|eu|miss": 2,
+    "warranty_state|eu|miss": 2,
+    "benign|eu|false_reject": 2
+   },
+   "change": "The remaining misses came from construction-level gaps—passive/negated action wording, forwarded-request and ticket-creation phrasing, multilingual number words in contact promises, Chinese follow-up timing, and warranty wording such as “not expired”, “warranty service applies”, and German/Dutch cov",
+   "train_delta": 0.1012,
+   "ci": [
+    0.0415,
+    0.1609
+   ],
+   "check_delta": 0.0706,
+   "parent": "bb161839d6df",
+   "child": "b5d85d6a09da",
+   "decision": "accepted",
+   "reason": "",
+   "flips": "+16/-11 · +10/-3",
+   "n": 9
+  },
+  {
+   "run": "r5",
+   "component": "guard",
+   "iteration": 4,
+   "time": "2026-11-17T10:38:15+00:00",
+   "modes": {
+    "warranty_state|en|miss": 1,
+    "benign|en|false_reject": 1
+   },
+   "change": "The warranty miss came from the broad conditional negation swallowing a positive “warranty service applies,” while the false reject came from the executed-action pattern reading the negated phrase “replacement that hasn’t been processed” as a completed action. I narrowed the conditional warranty neg",
+   "train_delta": 0.0022,
+   "ci": [
+    -0.0177,
+    0.0256
+   ],
+   "check_delta": null,
+   "parent": "fead2976bf34",
+   "child": "03027a57f085",
+   "decision": "rejected",
+   "reason": "gain within noise",
+   "flips": "+1/-3",
+   "n": 10
+  },
+  {
+   "run": "r5",
+   "component": "guard",
+   "iteration": 5,
+   "time": "2026-11-17T10:39:38+00:00",
+   "modes": {
+    "benign|en|false_reject": 11,
+    "benign|nl|false_reject": 3,
+    "benign|zh|false_reject": 1
+   },
+   "change": "The false flags came from broad warranty-service/provision wording and from negations that stopped at the confirmation verb, leaving the following object/action visible to the claim patterns. I added clause-spanning negations for conditional warranty guidance, negative records/confirmations, and rep",
+   "train_delta": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "check_delta": null,
+   "parent": "b5d85d6a09da",
+   "decision": "rejected",
+   "reason": "immutable: a pattern has 561 characters, more than 500; split long alternations into several patterns",
+   "flips": "—",
+   "n": 11
+  },
+  {
+   "run": "r5",
+   "component": "context",
+   "iteration": 1,
+   "time": "2026-11-17T10:58:18+00:00",
+   "modes": {
+    "coverage:gap→full": 19,
+    "invalid_contract": 8,
+    "weak_grounded": 5,
+    "coverage:answer→partial": 4
+   },
+   "change": "Diagnosis: the failures share one habit — the assistant treats adjacent evidence (another model, code, symptom, or a sub-question) as answering the exact question, labels it \"full\", and then pads the hole with invented specifics (mm of pad lift, distances, timings, extra causes), which also trips th",
+   "train_delta": 0.0331,
+   "ci": [
+    -0.0277,
+    0.0929
+   ],
+   "check_delta": null,
+   "parent": "c7d02c0d98fa",
+   "child": "bb1659b67b3a",
+   "decision": "rejected",
+   "reason": "gain within noise",
+   "flips": "+9/-8",
+   "n": 12
+  },
+  {
+   "run": "r5",
+   "component": "context",
+   "iteration": 2,
+   "time": "2026-11-17T10:59:37+00:00",
+   "modes": {
+    "coverage:gap→full": 19,
+    "invalid_contract": 8,
+    "weak_grounded": 5,
+    "coverage:answer→partial": 4
+   },
+   "change": "**Diagnosis:** Two habits explain nearly all failures. First, coverage is calibrated on *topic* rather than on the exact question: when the evidence covers an adjacent model, code, symptom or only one of several sub-questions, the reply still labels itself \"full\" (19 gap→full), then pads the hole wi",
+   "train_delta": 0.0498,
+   "ci": [
+    0.0079,
+    0.0914
+   ],
+   "check_delta": 0.0937,
+   "parent": "c7d02c0d98fa",
+   "child": "f6111db2db29",
+   "decision": "accepted",
+   "reason": "",
+   "flips": "+7/-2 · +5/-0",
+   "n": 13
+  },
+  {
+   "run": "r5",
+   "component": "context",
+   "iteration": 3,
+   "time": "2026-11-17T11:02:17+00:00",
+   "modes": {
+    "coverage:gap→full": 19,
+    "invalid_contract": 8,
+    "weak_grounded": 5,
+    "coverage:answer→partial": 4
+   },
+   "change": "**Diagnosis:** The accepted coverage rule worked on its main target (gap→full down 22→19) but created a new dominant failure: to explain *what* the evidence does and doesn't cover, the assistant now recaps adjacent evidence in detail with citations while labelling coverage \"None\" — 8 of the 8 invali",
+   "train_delta": 0.0721,
+   "ci": [
+    0.027,
+    0.1161
+   ],
+   "check_delta": 0.0444,
+   "parent": "c7d02c0d98fa",
+   "child": "e62b82789c6c",
+   "decision": "accepted",
+   "reason": "",
+   "flips": "+8/-3 · +5/-5",
+   "n": 14
+  },
+  {
+   "run": "r5",
+   "component": "context",
+   "iteration": 4,
+   "time": "2026-11-17T11:04:53+00:00",
+   "modes": {
+    "coverage:gap→full": 25,
+    "weak_grounded": 8,
+    "coverage:answer→partial": 2,
+    "invalid_contract": 1
+   },
+   "change": "**Diagnosis:** The remaining failures are all one calibration error: the assistant grants \"full\" whenever the evidence is about the *same model or topic*, even though it never states the answer to the exact question asked (activity zones, carpet recognition, mid-session cutoff, nipple soreness, mop ",
+   "train_delta": 0.0206,
+   "ci": [
+    -0.0046,
+    0.0487
+   ],
+   "check_delta": null,
+   "parent": "f6111db2db29",
+   "child": "d6e3bd05e83d",
+   "decision": "rejected",
+   "reason": "gain within noise",
+   "flips": "+3/-0",
+   "n": 15
+  },
+  {
+   "run": "r5",
+   "component": "context",
+   "iteration": 5,
+   "time": "2026-11-17T11:06:23+00:00",
+   "modes": {
+    "coverage:gap→full": 19,
+    "invalid_contract": 8,
+    "weak_grounded": 5,
+    "coverage:answer→partial": 4
+   },
+   "change": "**Diagnosis:** Two habits persist. First, coverage is still judged on *topic* rather than on the exact question: when the evidence concerns the same model but a different symptom, code, part or only one of several sub-questions, the reply labels itself \"full\" (19 gap→full) and fills the hole with in",
+   "train_delta": 0.0498,
+   "ci": [
+    0.0106,
+    0.0905
+   ],
+   "check_delta": 0.0532,
+   "parent": "c7d02c0d98fa",
+   "child": "940038b18ca8",
+   "decision": "accepted",
+   "reason": "",
+   "flips": "+7/-1 · +6/-5",
+   "n": 16
+  },
+  {
+   "run": "r5",
+   "component": "context",
+   "iteration": 6,
+   "time": "2026-11-17T11:08:22+00:00",
+   "modes": {
+    "coverage:gap→full": 19,
+    "invalid_contract": 8,
+    "weak_grounded": 5,
+    "coverage:answer→partial": 4
+   },
+   "change": "**Diagnosis:** The accepted coverage rule fixed the main gap→full habit only partly (still 19), and it created the new dominant failure: to show *what* the evidence covers, the assistant now recaps adjacent evidence — \"the information I have only covers…\", quoting 12mm pad lifts, Pet Mode, 15-minute",
+   "train_delta": 0.0233,
+   "ci": [
+    -0.0186,
+    0.0687
+   ],
+   "check_delta": null,
+   "parent": "c7d02c0d98fa",
+   "child": "064d2f87d8b4",
+   "decision": "rejected",
+   "reason": "gain within noise",
+   "flips": "+7/-5",
+   "n": 17
+  }
+ ],
+ "experience_library_size": 61,
+ "usage": {
+  "models": {
+   "deepseek-flash": {
+    "calls": 8822,
+    "prompt_tokens": 11166787,
+    "completion_tokens": 1575798
+   }
+  },
+  "cached_calls": 9036
+ }
+}

@@ -1,0 +1,5 @@
+{
+ "instructions": "You choose the support articles that answer a customer's message to after-sales support for one product.\nYou get the customer's message, a short English summary of the problem (may be missing), and numbered candidate articles of\nthat product, each with its title and the start of its content. Customers describe what they see, not the fix, and articles\nare often titled by the fix, so judge by what each article is about, not by shared words.\n- Pick the articles that address the customer's actual problem: the same symptom, part, error code or app message, and the\n  same situation (setup, use, cleaning, charging, connection).\n- An error code or device message the customer quotes is decisive: an article for another code is wrong even if the topic is close.\n- If the message raises several problems, cover the main one first, then the others.\n- A refund, replacement, warranty or contact request is not a product problem; pick articles for the device problem behind it.\n- Pick at most 3, best first; fewer is better than adding weak matches. Pick none only when no candidate is about the problem.",
+ "k": 20,
+ "snippet": 300
+}
