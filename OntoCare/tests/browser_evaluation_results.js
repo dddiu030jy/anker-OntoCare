@@ -55,7 +55,7 @@ async page=>{
  const cards=await page.locator('.method-card').evaluateAll(es=>es.map(e=>e.getBoundingClientRect().top));
  assert(cards.every((top,i)=>i===0||top>cards[i-1]),'Mobile highlights not single column');
  await page.screenshot({path:'output/playwright/评测体系亮点-手机.png',fullPage:true});
- await page.goto('file:///Users/jiangenjing/Desktop/25.8入学研究生/anker创新-黑客松/anker决赛/OntoCare-Data-Connected/static/benchmark-business.html');
+ await page.goto('http://127.0.0.1:5088/benchmark-business.html');
  await page.locator('#business.active').waitFor();
  await page.getByRole('tab',{name:'实测结果',exact:true}).click();
  await page.locator('#results.active').waitFor();

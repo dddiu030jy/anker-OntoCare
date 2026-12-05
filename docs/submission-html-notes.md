@@ -10,8 +10,6 @@
 
 - [源代码](https://static-hackathon.anker-launch.com/api/edit/v2/sessions/dd394ef58f6745a6aaa8545d5706c448/preview/index.html#s4)
 
-- [团队风采](https://static-hackathon.anker-launch.com/api/edit/v2/sessions/dd394ef58f6745a6aaa8545d5706c448/preview/index.html#s5)
-
 （历史临时图片链接已移除，架构图见项目资料。）
 
 决赛作品 · ANKER 首届黑客松挑战赛
@@ -28,7 +26,7 @@ PART 01
 
 ## 基本信息
 
-项目与团队的身份信息，作为评审与联络依据。
+项目的基本信息。
 
 项目名称
 
@@ -41,18 +39,6 @@ PART 01
 团队名称
 
 OntoCare 本体队
-
-组长姓名 / 联系方式
-
-蒋恩晶（队长）｜ 1391648196@qq\.com ｜ 18042474095
-
-团队成员
-
-1. 蒋恩晶【清华大学】— 负责整体方案架构设计、产品设计及路演答辩
-
-2. 叶品驿【浙江工业大学】— 负责 Agent 后端开发
-
-3. 雷景喻【南京大学】— 负责 Agent 评测、前端页面开发
 
 PART 02
 
@@ -747,94 +733,6 @@ PART 04
 安全声明
 
 本项目代码仓库、文档及链接中不包含明文 API Key、账号密码等敏感凭证，也不包含安克 SDK 完整源码或通信协议信息。
-
-PART 05
-
-## 团队风采展示
-
-认识一下做出这个项目的人。
-
-### 团队成员
-
-#### 三所高校，三种专长。
-
-融合产品与业务、系统工程、Agent 算法与评测能力，将业务规则转化为可运行、可验证的 AI 产品。
-
-（历史临时图片链接已移除，架构图见项目资料。）
-
-（历史临时图片链接已移除，架构图见项目资料。）
-
-产品与业务
-
-# 蒋恩晶 队长
-
-清华大学深圳国际研究生院
-
-硕士
-
-[GitHub ↗](https://github.com/jiangenjing)[小红书 ↗](https://xhslink.cn/o/Aym0oPhPO59)
-
-曾赴加州大学伯克利分校交换，具有追踪海外 GTM 实习经历，关注用户需求、AI Agent 应用与产品落地。
-
-本次负责
-
-整体方案架构设计、产品设计及路演答辩；Service / Decision Ontology 设计、售后规则建模与业务场景验证。
-
-代表作品
-
-- [ServiceMind 客服 Agent ↗](https://github.com/jiangenjing/servicemind-agent-demo)
-
-- [AI＋能源商业方案 ↗](https://github.com/jiangenjing/shell-hangzhou-ai-energy-brain)
-
-（历史临时图片链接已移除，架构图见项目资料。）
-
-工程集成与系统实现
-
-# 叶品驿
-
-浙江工业大学 · 健行学院
-
-通信工程 · 本科生
-
-[GitHub ↗](https://github.com/ye056343-collab)[小红书 · 吟 ↗](https://xhslink.cn/o/2h8YnsbnMNE)
-
-小红书号：902102864
-
-研究与实践涉及无线通信、边缘计算、深度强化学习和 ROS 机器人，注重算法与工程系统的结合。
-
-本次负责
-
-Agent 后端开发：模型 API、案件状态管理、规则运行时、Tool Calling 与前后端联调。
-
-代表作品
-
-- [UAV\-MEC 仿真项目 ↗](https://github.com/ye056343-collab/yep)
-
-- ROS 室内服务机器人相关工程实践
-
-（历史临时图片链接已移除，架构图见项目资料。）
-
-Agent 算法与数据评测
-
-# 雷景喻
-
-南京大学
-
-管理科学与工程 · 硕士
-
-[GitHub ↗](https://github.com/dddiu030jy)
-
-本科毕业于中央民族大学应用统计学专业，曾任美团数据分析实习生，关注大模型智能体、自动建模与优化。
-
-本次负责
-
-Agent 评测与前端页面开发：知识检索、模拟数据集、Golden Case、规则断言与决策追踪评测。
-
-代表作品
-
-- [LitReview Agent ↗](https://github.com/dddiu030jy/literature-review-agent)
-
-协作流程需求定义→本体建模→系统开发→数据评测→迭代优化
 
 基于本体论与自进化闭环的经营归因智能客服系统 · OntoCare 本体队
 

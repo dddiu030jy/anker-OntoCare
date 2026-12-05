@@ -38,7 +38,7 @@ async page=>{
  assert(!mobile.overflow,'Mobile horizontal overflow');
  mobile.rects.slice(1).forEach((r,i)=>assert(r.top>mobile.rects[i].bottom&&r.x===mobile.rects[0].x,'Mobile cards not stacked'));
  await page.screenshot({path:'output/playwright/业务约束基线-手机.png',fullPage:true});
- await page.goto('file:///Users/jiangenjing/Desktop/25.8入学研究生/anker创新-黑客松/anker决赛/OntoCare-Data-Connected/static/benchmark-business.html');
+ await page.goto('http://127.0.0.1:5088/benchmark-business.html');
  await page.locator('#business.active').waitFor();
  assert(await page.locator('script[src],link[rel="stylesheet"]').count()===0,'Offline edition depends on external libraries');
  assert(await page.locator('.business-metric').count()===20,'Offline metrics absent');

@@ -32,7 +32,7 @@ async page=>{
  assert(!mobile.overflow&&mobile.panel>=mobile.graph,'Mobile layout broken');
  await page.screenshot({path:'output/playwright/Ontology-Trace-手机.png',fullPage:true});
  await page.keyboard.press('Escape');assert(!(await page.locator('#drawerWrap').isVisible()),'Close broken');
- await page.goto('file:///Users/jiangenjing/Desktop/25.8入学研究生/anker创新-黑客松/anker决赛/OntoCare-Data-Connected/static/benchmark-principles.html');
+ await page.goto('http://127.0.0.1:5088/benchmark-principles.html');
  await page.locator('#archRecorded').click();await page.locator('.tg-svg').waitFor();
  assert(await page.locator('script[src]').count()===0,'Offline dependency');
  assert(errors.length===0,errors.join(';'));

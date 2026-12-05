@@ -7,7 +7,7 @@ OUT=ROOT/'benchmark'
 SOURCE=ROOT/'evaluation/source-snapshot.json'
 S=json.loads(SOURCE.read_text());OLD=json.loads((ROOT/'evaluation/ontocare-test-suite.json').read_text())
 WORKBOOK=ROOT.parent/'黑客松智能服务赛题资料.xlsx'
-METHOD=Path('/Users/jiangenjing/Downloads/任务：为 OntoCare 安克智能客服 Agent 构建完整 Benchmark 评测体系.md')
+METHOD=Path.home()/'Downloads/任务：为 OntoCare 安克智能客服 Agent 构建完整 Benchmark 评测体系.md'
 if METHOD.exists(): (ROOT/'docs/evaluation/benchmark/任务：为 OntoCare 安克智能客服 Agent 构建完整 Benchmark 评测体系.md').write_text(METHOD.read_text())
 method=(ROOT/'docs/evaluation/benchmark/任务：为 OntoCare 安克智能客服 Agent 构建完整 Benchmark 评测体系.md').read_text()
 if WORKBOOK.exists():assert hashlib.sha256(WORKBOOK.read_bytes()).hexdigest()==OLD['metadata']['source_workbook_sha256']
